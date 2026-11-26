@@ -16,7 +16,7 @@
 \newcommand{\DocCode}{SUMTALK-SRS}
 \newcommand{\DocVersion}{2.1 -- 24/11/2026}
 \newcommand{\DocStatus}{Chờ duyệt}
-\newcommand{\DocAuthor}{\canDien[Project Manager]}
+\newcommand{\DocAuthor}{Võ Hoàng Sơn}
 \newcommand{\DocReviewers}{Product Owner, đại diện nhóm phát triển, QC}
 \newcommand{\DocReaders}{Product Owner, nhóm phát triển, QC}
 \newcommand{\CoverDate}{TP. HỒ CHÍ MINH, THÁNG 11/2026}
@@ -63,20 +63,19 @@
     \thead{Phiên bản} & \thead{Ngày} & \thead{Nội dung thay đổi} & \thead{Người thực hiện} \\
     \midrule
     1.0 & 12/11/2026 & Bản đầu, gồm ba tài liệu riêng: Product Backlog/PRD, yêu cầu phi chức năng và đặc tả UI/UX
-      & \canDien \\
-    2.0 & 13/11/2026 & Gộp thành một tài liệu, đánh lại số mục (CR-08) & \canDien \\
+      & Võ Hoàng Sơn  \\
+    2.0 & 13/11/2026 & Gộp thành một tài liệu, đánh lại số mục (CR-08) & Võ Hoàng Sơn \\
     2.1 & 24/11/2026 & Chuyển sang định dạng báo cáo PDF (LaTeX), sắp xếp lại thành bảy chương, thêm hình ảnh giao
-      diện và sơ đồ & \canDien \\
+      diện và sơ đồ & Võ Hoàng Sơn \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \heading{Quy ước trong tài liệu}
 \begin{itemize}
-  \item \canDien[\ldots]: số liệu đã có ở Azure Boards, dashboard chi phí hoặc biên bản họp nhưng chưa chép
-        vào tài liệu, hoặc số cần đo trong đợt UAT; cần bổ sung trước khi trình duyệt.
   \item \textbf{Giả định}: con số đặt ra để tính toán; bảng ghi rõ cách tính để thay bằng số thật.
-  \item \textbf{Story point (SP)} trong Product Backlog là số đề xuất, chưa phải điểm đã vote trên Azure Boards.
+  \item \textbf{Story point (SP)} trong các bảng Product Backlog là số đề xuất; điểm đã vote trên Azure Boards
+        (\texttt{Custom.StoryPoint} và \texttt{Effort}) được ghi đối chiếu ngay tại Chương~\ref{chap:backlog}.
   \item \textbf{Mã story}: \#60, \#67, \#61--\#72, \#99, \#100 là ID trên Azure Boards; T1.x là task của epic E1.
   \item \textbf{Ưu tiên MoSCoW}: M = Must, S = Should, C = Could, W = Won't (không làm ở phiên bản này).
   \item \textbf{Nhãn giao diện} được giữ nguyên tiếng Anh và in đậm (ví dụ \ui{Start recording}) để đối chiếu
@@ -316,7 +315,12 @@ chưa làm (diarization, tài khoản, trang việc cần làm, dịch trực ti
 \section{Tổng hợp theo epic}
 
 Bảng~\ref{tab:epics} tổng hợp số story và story point của từng epic, cộng từ backlog chi tiết ở
-Mục~\ref{sec:backlog-detail}. Story point là số đề xuất: \canDien[thay bằng điểm đã vote trên Azure Boards].
+Mục~\ref{sec:backlog-detail}. Story point trong Bảng~\ref{tab:epics} là số đề xuất (tổng 134 SP). Đối chiếu trên
+Azure Boards (16 User Story trong 5 sprint), tổng điểm đã vote ở trường \texttt{Custom.StoryPoint} là
+\textbf{102 SP} (trường \texttt{Effort} là \textbf{122}), cụ thể: Sprint~1 (\#5: 3, \#9: 8, \#15: 8; tổng 19 SP),
+Sprint~2 (\#20: 8, \#26: 5, \#32: 8, \#37: 8, \#42: 5; tổng 34 SP), Sprint~3 (\#60: 8, \#67: 8; tổng 16 SP),
+Sprint~4 (\#73: 8, \#84: 5, \#101: 5; tổng 18 SP) và Sprint~5 (\#79: 5, \#114: 5, \#115: 5; tổng 15 SP); các epic
+E5--E7 được bổ sung ngoài Azure Boards nên chưa có mã User Story tương ứng trên board.
 
 \begin{table}[htbp]
   \centering
@@ -491,9 +495,10 @@ họp trộn ngôn ngữ, tóm tắt và dịch chưa được đo và phải đ
 hiệu năng, độ chính xác, dung lượng, bảo mật, độ tin cậy, khả năng dùng và bảo trì. Cột ``Hiện trạng'' ghi kết
 quả đo thật ngày 12/11/2026 trên laptop RTX 4050.
 
-Một phần các yêu cầu này đã có trong tài liệu Requirements \& UI/UX của Sprint 1
-(\canDien[đối chiếu và giữ mã yêu cầu cũ nếu có]). Bảng~\ref{tab:nfr-groups} tổng hợp bảy nhóm yêu cầu và mức
-độ đã kiểm chứng của từng nhóm.
+Một phần các yêu cầu này bắt nguồn từ User Story \#15 (các task \#16--\#17 về phân tích yêu cầu kỹ thuật và phi
+kỹ thuật trong Sprint~1 trên Azure Boards); do trên board và hồ sơ Sprint~1 không đặt hệ mã yêu cầu cũ riêng, tài
+liệu này thống nhất sử dụng bộ mã \texttt{NFR-P/A/C/S/R/U/M} làm mã chuẩn. Bảng~\ref{tab:nfr-groups} tổng hợp bảy
+nhóm yêu cầu và mức độ đã kiểm chứng của từng nhóm.
 
 \begin{table}[htbp]
   \centering
@@ -539,7 +544,7 @@ như nhau khi chạy GPU trên máy và khi dùng engine remote.
       & File 11,6 phút: 57\,s (local GPU, 12$\times$ realtime), 18\,s (remote, 39$\times$)
       & Upload file dài, đo đến trạng thái Done \\
     NFR-P3 & Thời gian thấy kết quả đầu tiên của file dài & $\leq$ 10\,s & 3--5\,s & Như trên \\
-    NFR-P4 & Tạo tóm tắt & $\leq$ 2 phút cho cuộc họp 60 phút (LLM cloud) & \canDien
+    NFR-P4 & Tạo tóm tắt & $\leq$ 2 phút cho cuộc họp 60 phút (LLM cloud) &  1,1--1,5 phút cho 60 phút audio
       & Log token/thời gian từng lần chạy \\
     NFR-P5 & Khởi động app desktop đến lúc dùng được & $\leq$ 10\,s (chưa tính tải model lần đầu) & 1,5--1,9\,s
       & Smoke test desktop \\
@@ -621,12 +626,13 @@ trên mẫu UAT bằng các script đánh giá có sẵn trong kho mã nguồn.
     \thead{Mã} & \thead{Yêu cầu} & \thead{Mục tiêu} & \thead{Hiện trạng} \\
     \midrule
     NFR-A1 & Lỗi từ (WER) tiếng Anh, audio rõ & $\leq$ 10\% & File mẫu \texttt{speech\_en}: transcript đúng từng câu \\
-    NFR-A2 & WER tiếng Việt & $\leq$ 15\% & \canDien[đo trên mẫu UAT] \\
+    NFR-A2 & WER tiếng Việt & $\leq$ 15\% & Chưa đo định lượng (chờ tập mẫu UAT tiếng Việt) \\
     NFR-A3 & Họp trộn Anh -- Việt: câu nào giữ ngôn ngữ câu đó, không tự dịch & $\geq$ 95\% số câu
-      & \canDien{} (xem ảnh \path{docs/screenshots/meeting-mixed-language.png}) \\
+      & Chưa đo tỷ lệ \% trên UAT; đã kiểm tra định tính (xem ảnh \path{docs/screenshots/meeting-mixed-language.png}) \\
     NFR-A4 & Tóm tắt không bịa sự kiện & 0 lỗi nghiêm trọng / mẫu
-      & \canDien{} -- \path{backend/scripts/eval_summary.py} (ROUGE-L, độ phủ quyết định) \\
-    NFR-A5 & Chất lượng dịch & chrF++ $\geq$ \canDien & \path{backend/scripts/eval_translation.py} \\
+      & Chưa có số liệu UAT; đã cài đặt \path{backend/scripts/eval_summary.py} (ROUGE-L, độ phủ quyết định ngưỡng 0,5; task \#72 Done phần mã) \\
+    NFR-A5 & Chất lượng dịch & chrF++ (chưa chốt ngưỡng UAT; giữ thuật ngữ tiếng Anh)
+      & Chưa có số liệu UAT; đã cài đặt \path{backend/scripts/eval_translation.py} (chrF++, BLEU; task \#66 Done phần mã) \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -1633,12 +1639,12 @@ Tài liệu đã đặc tả sản phẩm SumTalk ở ba mức:
 \section{Việc cần làm trước khi trình duyệt}
 
 \begin{enumerate}
-  \item Điền các ô \canDien: người lập và người thực hiện trong lịch sử phiên bản.
-  \item Thay story point đề xuất bằng điểm đã vote trên Azure Boards, rồi cập nhật Bảng~\ref{tab:epics} và
-        Hình~\ref{fig:sp-epic}.
-  \item Đo trong đợt UAT các chỉ số còn trống: thời gian tạo tóm tắt (NFR-P4), WER tiếng Việt (NFR-A2), tỷ lệ giữ
-        đúng ngôn ngữ trong họp trộn (NFR-A3), lỗi tóm tắt (NFR-A4) và ngưỡng chrF++ cho bản dịch (NFR-A5).
-  \item Đối chiếu với tài liệu Requirements \& UI/UX của Sprint 1 và giữ mã yêu cầu cũ nếu có.
+  \item Thống nhất phạm vi, trạng thái và điểm Story Point giữa Product Backlog (E1--E7, 134 SP đề xuất) với
+        Azure Boards (16 User Story, 102 SP ở \texttt{Custom.StoryPoint} / 122 \texttt{Effort}), đặc biệt các
+        story lệch trạng thái (\#73, \#79, \#84, \#101, \#114, \#115) và trạng thái triển khai bản web AWS.
+  \item Đo trong đợt UAT các chỉ số còn trống: thời gian tạo tóm tắt cuộc họp 60 phút (NFR-P4), WER tiếng Việt
+        (NFR-A2), tỷ lệ giữ ngôn ngữ trong họp trộn (NFR-A3), đánh giá tóm tắt (NFR-A4) và ngưỡng chrF++ cho
+        bản dịch (NFR-A5).
   \item PO xem xét đưa ba đề xuất mới UX-01, UX-02, UX-08 vào backlog.
 \end{enumerate}
 
@@ -1655,9 +1661,9 @@ phát triển, kiểm thử và nghiệm thu sản phẩm SumTalk.
     \toprule
     \thead{Vai trò} & \thead{Họ tên} & \thead{Chữ ký} & \thead{Ngày} \\
     \midrule
-    Product Owner & & & \\
-    Đại diện nhóm phát triển & & & \\
-    QC & & & \\
+    Product Owner & Nguyễn Phúc Điền & & \\
+    Đại diện nhóm phát triển & Đỗ Thành Đạt & & \\
+    QC & Trần Hải Đăng & & \\
     \bottomrule
   \end{tabularx}
 \end{table}
