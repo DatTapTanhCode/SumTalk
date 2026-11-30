@@ -1,0 +1,17 @@
+﻿story,sprint,title,ac_tasks,test_tasks,e2e_vs_ac
+5,Sprint 1,Set up the technical foundation,0,0,0
+9,Sprint 1,"Research and benchmark AI Models for TTS, translation, and summarization",0,3,0
+15,Sprint 1,Analyze user requirements and design UI/UX flow,0,0,0
+20,Sprint 2,Record a meeting in the browser,0,1,0
+26,Sprint 2,Upload an existing audio file,0,0,0
+32,Sprint 2,Transcribe a meeting in the original language,0,0,0
+37,Sprint 2,See the live transcript while recording,0,1,0
+42,Sprint 2,View and export a meeting transcript,0,0,0
+60,Sprint 3,Translate a transcript into my language,1,2,1
+67,Sprint 3,Get a summary of the recording,1,2,1
+73,Sprint 4,Sign in and keep my meetings private,1,1,0
+79,Sprint 5,Get the action items of a meeting,1,1,0
+84,Sprint 4,See a live translation while recording,1,1,0
+101,Sprint 4,Correct mistakes in the transcript,1,1,1
+114,Sprint 5,Share a meeting with my team,1,1,1
+115,Sprint 5,Organize my meetings with names and tags,1,1,1

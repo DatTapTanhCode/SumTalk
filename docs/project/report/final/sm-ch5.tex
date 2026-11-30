@@ -1,0 +1,327 @@
+% =============================================================================
+%  Báo cáo cuối kỳ - Chương 5: mục 5.2 và 5.3
+%  Người viết: Trần Phan Đăng Khôi (SM)
+%  Số liệu: Azure Boards ngày 30/11/2026 (docs/project/data/azure-devops-2026-11-30.tsv),
+%           tính bằng docs/project/tools/devops_stats.py; CSV cho slide ở docs/project/data/part2/
+% =============================================================================
+
+\section{Tổng hợp Story Point theo sprint}
+\label{sec:sp-summary}
+
+\textbf{Kết luận:} nhóm hoàn thành \textbf{92/102 SP (90,2\%)} trên board. Sprint 1-3 xong toàn bộ cam kết;
+Sprint 4 chuyển 5 SP sang Sprint 5; Sprint 5 đóng lại với 10 SP chưa xong dù code đã gần xong.
+
+Story Point cam kết của một sprint là tổng điểm các story nằm trong sprint đó khi lập kế hoạch, kể cả story sau
+đó bị chuyển đi; story chuyển tiếp được tính cam kết ở cả hai sprint. Số liệu được tổng hợp trong
+Bảng~\ref{tab:sp-summary}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Story Point cam kết, hoàn thành và chuyển tiếp theo sprint}
+  \label{tab:sp-summary}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}l*{8}{>{\raggedleft\arraybackslash}X}@{}}
+    \toprule
+    \thead{Sprint} & \thead{Ngày} & \thead{Story} & \thead{Cam kết} & \thead{Nhận vào} & \thead{Hoàn thành} & \thead{Chuyển đi} & \thead{\% xong} & \thead{SP/\allowbreak ngày} \\
+    \midrule
+    Sprint 1 & 14 & 3 & 19 & 0 & 19 & 0  & 100,0 & 1,36 \\
+    Sprint 2 & 14 & 5 & 34 & 0 & 34 & 0  & 100,0 & 2,43 \\
+    Sprint 3 & 11 & 2 & 16 & 0 & 16 & 0  & 100,0 & 1,45 \\
+    Sprint 4 & 10 & 4 & 23 & 0 & 18 & 5  &  78,3 & 1,80 \\
+    Sprint 5 & 14 & 3 & 15 & 5 &  5 & 10 &  33,3 & 0,36 \\
+    \midrule
+    \textbf{Dự án} & 63 & 16 & \textbf{102} & & \textbf{92} & \textbf{10} & \textbf{90,2} & 1,46 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cột ``Nhận vào'' là điểm chuyển tiếp từ sprint trước; dòng ``Dự án'' tính story \#79 một lần. Velocity (SP hoàn
+thành) lần lượt là 19, 34, 16, 18 và 5. Trung bình Sprint 1-4 là \textbf{21,75 SP/sprint}, Sprint 2-4 là
+22,7 SP/sprint. Vì độ dài sprint khác nhau (10-14 ngày), cột SP/ngày so sánh công bằng hơn.
+
+\begin{itemize}
+  \item \textbf{Sprint 2 có velocity cao nhất} (34 SP, 2,43 SP/ngày). Đây là sprint làm các tính năng lõi ghi
+        âm, upload và phiên âm, đã được chuẩn bị từ benchmark ở Sprint 1.
+  \item \textbf{Sprint 3 thấp} (16 SP) vì chỉ có 11 ngày, story được đưa vào sprint muộn 4 ngày (23/10) và hai
+        story AI cần nhiều giờ trên mỗi điểm (Bảng~\ref{tab:sp-per-story}).
+  \item \textbf{Sprint 4 chuyển tiếp story \#79} (action item, 5 SP): mới xong 1/5 task (\#80) khi hết 10 ngày.
+        Story này xong ngày 25/11 ở Sprint 5.
+  \item \textbf{Sprint 5 chỉ đóng được \#79.} Hai story \#114 (chia sẻ) và \#115 (sắp xếp cuộc họp) còn
+        In Progress khi sprint kết thúc ngày 27/11, dù task test end-to-end của cả hai đã Done ngày 26/11 và
+        Remaining Work của các task còn mở chỉ còn tổng cộng 2 giờ. Các task phát triển nằm ở cột Testing và
+        Ready for Release mà chưa được chuyển sang Done, nên story không đóng được.
+\end{itemize}
+
+Bảng~\ref{tab:sp-summary} chỉ tính story trên board. Ba epic E5-E7 (29 SP theo tài liệu 02) làm theo yêu cầu thay
+đổi nhưng không có story trên board (Mục~\ref{sec:devops-org}), nên velocity thực của nhóm cao hơn số trong bảng.
+
+\section{Thu thập dữ liệu Azure DevOps và phân tích thống kê}
+\label{sec:devops-analysis}
+
+\textbf{Kết luận:} đến 30/11/2026, nhóm ghi \textbf{262 giờ} công trên board, tương đương
+\textbf{26.200.000 VND} theo đơn giá 100.000 VND/giờ. Giờ thực tế vượt ước lượng 9\%, Development chiếm 59\%
+effort, và kỷ luật cập nhật board cải thiện rõ từ Sprint 3.
+
+\subsection{Cách thu thập dữ liệu}
+
+Dữ liệu được lấy trực tiếp qua REST API của Azure DevOps ngày 30/11/2026: truy vấn WIQL lấy toàn bộ 104 work item
+của project, API work item lấy các trường, và API lịch sử (\textit{updates}) để biết khi nào Story Point và
+iteration được thay đổi. Bản xuất lưu trong repo tại \path{docs/project/data/azure-devops-2026-11-30.tsv}. Mọi
+bảng và biểu đồ trong Mục~\ref{sec:sp-summary} và mục này được tính lại được bằng
+\path{docs/project/tools/devops_stats.py}; script ghi các bảng ra \path{docs/project/data/part2/} để dùng cho slide.
+
+Các trường dùng để tính toán:
+
+\begin{itemize}
+  \item \textbf{Story:} Iteration, State, Story Point (điểm chốt), Effort (ước lượng ban đầu), tag
+        \texttt{carry-over}.
+  \item \textbf{Task:} Original Estimate, Completed Work, Remaining Work, Activity, Effort Type, Actual Start,
+        Actual End, Closed Date, Parent.
+  \item \textbf{Lịch sử:} ngày tạo work item và ngày nhập Story Point, để kiểm tra board được lập trước hay sau
+        khi sprint chạy.
+\end{itemize}
+
+Số giờ theo sprint khớp với \docref{06}{Báo cáo kết thúc dự án}~\cite{pcr} (28; 76; 64,5; 50,5; 43 giờ thực tế và
+67; 61; 49; 38 giờ kế hoạch). Tài liệu 06 ghi giờ kế hoạch Sprint 2 trên board là 73; phần chênh 6 giờ chính là
+task \#36 (đo WER) đã bị chuyển sang Removed, nên báo cáo này dùng 67 giờ.
+
+\subsection{Velocity và burndown}
+
+Hình~\ref{fig:velocity} đặt Story Point cam kết cạnh Story Point hoàn thành của từng sprint.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar, bar width=11pt, width=0.9\linewidth, height=6.4cm,
+        ymin=0, ymax=40, enlarge x limits=0.15,
+        symbolic x coords={S1,S2,S3,S4,S5}, xtick=data,
+        ylabel={Story Point},
+        nodes near coords, every node near coord/.append style={font=\scriptsize},
+        legend pos=north east, legend cell align=left,
+        legend style={font=\small,draw=gray!40},
+        tick label style={font=\small},
+        grid=major, grid style={gray!25}, xmajorgrids=false,
+        /pgf/number format/.cd, use comma, 1000 sep={.}]
+      \addplot[fill=chartgray!45, draw=chartgray] coordinates {(S1,19) (S2,34) (S3,16) (S4,23) (S5,15)};
+      \addlegendentry{Cam kết}
+      \addplot[fill=primaryblue, draw=primaryblue] coordinates {(S1,19) (S2,34) (S3,16) (S4,18) (S5,5)};
+      \addlegendentry{Hoàn thành (velocity)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Story Point cam kết và hoàn thành theo sprint}
+  \label{fig:velocity}
+\end{figure}
+
+Board không có Remaining Work theo ngày cho Sprint 1-4 (trường này chỉ được dùng từ Sprint 5), nên biểu đồ
+burndown trên Azure không dùng được. Burndown trong Hình~\ref{fig:burndown} được dựng lại từ dữ liệu task: giờ
+còn lại cuối mỗi ngày bằng tổng Original Estimate của sprint trừ ước lượng của các task đã có ngày Actual End
+(nếu thiếu thì dùng Closed Date). Sprint 1 không có ước lượng nên không vẽ.
+
+\begin{figure}[htbp]
+  \centering
+  \pgfplotsset{bd/.style={width=\linewidth, height=5.2cm, xmin=0, ymin=0,
+      xlabel={Ngày trong sprint}, ylabel={Giờ còn lại},
+      label style={font=\footnotesize}, tick label style={font=\footnotesize},
+      title style={font=\small\bfseries}, grid=major, grid style={gray!25}}}
+  \begin{minipage}{0.49\linewidth}
+    \begin{tikzpicture}
+      \begin{axis}[bd, title={Sprint 2 (67 giờ)}, xmax=14, ymax=72]
+        \addplot[thick, dashed, chartgray] coordinates {(0,67) (14,0)};
+        \addplot[very thick, primaryblue, mark=*, mark size=1.2pt] coordinates
+          {(0,67) (1,57) (2,48) (3,42) (4,33) (5,27) (6,23) (7,23) (8,23) (9,18) (10,10) (11,6) (12,3) (13,0) (14,0)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}
+    \begin{tikzpicture}
+      \begin{axis}[bd, title={Sprint 3 (61 giờ)}, xmax=11, ymax=66]
+        \addplot[thick, dashed, chartgray] coordinates {(0,61) (11,0)};
+        \addplot[very thick, primaryblue, mark=*, mark size=1.2pt] coordinates
+          {(0,61) (1,61) (2,52) (3,49) (4,49) (5,46) (6,46) (7,37) (8,37) (9,29) (10,25) (11,0)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+
+  \medskip
+  \begin{minipage}{0.49\linewidth}
+    \begin{tikzpicture}
+      \begin{axis}[bd, title={Sprint 4 (49 giờ)}, xmax=10, ymax=54]
+        \addplot[thick, dashed, chartgray] coordinates {(0,49) (10,0)};
+        \addplot[very thick, primaryblue, mark=*, mark size=1.2pt] coordinates
+          {(0,49) (1,49) (2,49) (3,49) (4,33) (5,33) (6,33) (7,23) (8,15) (9,15) (10,0)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}
+    \begin{tikzpicture}
+      \begin{axis}[bd, title={Sprint 5 (38 giờ)}, xmax=14, ymax=42]
+        \addplot[thick, dashed, chartgray] coordinates {(0,38) (14,0)};
+        \addplot[very thick, primaryblue, mark=*, mark size=1.2pt] coordinates
+          {(0,38) (1,38) (2,38) (3,35) (4,34) (5,32) (6,32) (7,32) (8,32) (9,32) (10,32) (11,32) (12,27) (13,23) (14,23)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Burndown giờ Sprint 2-5, dựng lại từ ngày hoàn thành task (nét đứt: đường lý tưởng)}
+  \label{fig:burndown}
+\end{figure}
+
+Bốn biểu đồ cho bốn kiểu chạy sprint khác nhau:
+
+\begin{itemize}
+  \item \textbf{Sprint 2} nằm dưới đường lý tưởng gần như suốt sprint và về 0 trước một ngày. Đây là sprint
+        nhịp đều nhất.
+  \item \textbf{Sprint 3} nằm trên đường lý tưởng suốt sprint, còn 25 giờ (41\%) vào ngày áp chót rồi mới về
+        0 ở ngày cuối. Story được đưa vào sprint ngày 23/10 và các task phát triển chính cùng đóng ngày 30/10.
+  \item \textbf{Sprint 4} đứng yên 3 ngày đầu: sprint bắt đầu 02/11 nhưng task lập kế hoạch và các task phát
+        triển đầu tiên chỉ bắt đầu từ 05/11; sau đó nhóm đuổi kịp và về 0 đúng hạn.
+  \item \textbf{Sprint 5} gần như không giảm từ 18/11 đến 24/11 và kết thúc còn 23 giờ ước lượng ở 7 task chưa
+        Done. Thực tế các task này chỉ còn 2 giờ Remaining Work; khoảng chênh là việc đã làm nhưng chưa qua được
+        bước Testing và Ready for Release.
+\end{itemize}
+
+Ở cấp dự án, Story Point còn lại giảm từ 102 xuống 83, 49, 33, 15 và 10 sau mỗi sprint. Với velocity trung bình
+21,75 SP/sprint, 10 SP còn lại tương đương nửa sprint, và phần lớn là bước nghiệm thu chứ không phải code.
+
+\subsection{Effort và chi phí}
+
+Chi phí nhân công được tính từ giờ thực tế trên board nhân với đơn giá 100.000 VND/giờ, cùng đơn giá với tài
+liệu 03 và 06. Bảng~\ref{tab:cost-sprint} tổng hợp theo sprint.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Giờ ước lượng, giờ thực tế và chi phí theo sprint}
+  \label{tab:cost-sprint}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}l*{6}{>{\raggedleft\arraybackslash}X}@{}}
+    \toprule
+    \thead{Sprint} & \thead{Task} & \thead{Ước lượng (h)} & \thead{Thực tế (h)} & \thead{TT/ƯL} & \thead{Chi phí (VND)} & \thead{Giờ/SP xong} \\
+    \midrule
+    Sprint 1 & 12 & -  & 28   & -    &  2.800.000 & 1,47 \\
+    Sprint 2 & 21 & 67 & 76   & 1,13 &  7.600.000 & 2,24 \\
+    Sprint 3 & 19 & 61 & 64,5 & 1,06 &  6.450.000 & 4,03 \\
+    Sprint 4 & 18 & 49 & 50,5 & 1,03 &  5.050.000 & 2,81 \\
+    Sprint 5 & 14 & 38 & 43   & 1,13 &  4.300.000 & - \\
+    \midrule
+    \textbf{Tổng} & \textbf{84} & \textbf{215} & \textbf{262} & \textbf{1,09} & \textbf{26.200.000} & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Tỉ lệ TT/ƯL của dòng tổng chỉ tính Sprint 2-5 (234 giờ thực tế trên 215 giờ ước lượng). Cột ``Giờ/SP xong'' chia
+giờ của cả sprint cho velocity, nên Sprint 4 bị đội lên vì có 5 giờ của task \#80 thuộc story \#79 xong ở sprint
+sau; Sprint 5 không tính vì mới xong 5 SP.
+
+\heading{Chi phí cho một task và một Story Point}
+
+Có 81 task có ghi giờ thực tế. Trung bình một task mất \textbf{3,23 giờ (khoảng 323.000 VND)}, trung vị 3 giờ,
+ít nhất 1 giờ, nhiều nhất 8 giờ (\#11 chuẩn bị dữ liệu benchmark, \#33 dựng dịch vụ speech-to-text, \#41 đo độ
+trễ live). Phân bố: 26 task từ 2 giờ trở xuống, 30 task 2-3 giờ, 19 task 3-5 giờ và 6 task trên 5 giờ. Tính theo
+14 story đã xong, mỗi Story Point tốn \textbf{2,33 giờ (233.000 VND)}; story đắt nhất là \#60 dịch transcript và
+\#67 tóm tắt (2.650.000 và 2.700.000 VND). Chi phí chi tiết từng story nằm trong
+\path{docs/project/data/part2/cost_by_story.csv}.
+
+\heading{Effort theo loại công việc}
+
+Bảng~\ref{tab:effort-activity} chia 262 giờ theo trường Activity, kèm tỉ lệ thực tế trên ước lượng của từng
+loại (chỉ các task có ước lượng).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effort và độ chính xác ước lượng theo loại công việc}
+  \label{tab:effort-activity}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+    \toprule
+    \thead{Activity} & \thead{Giờ thực tế} & \thead{Tỉ lệ} & \thead{Task có ước lượng} & \thead{TT/ƯL} \\
+    \midrule
+    Development   & 154,5 & 59,0\% & 42 & 1,08 \\
+    Testing       &  54   & 20,6\% & 13 & 1,11 \\
+    Requirements  &  33,5 & 12,8\% & 12 & 1,10 \\
+    Documentation &  13   &  5,0\% &  3 & 1,00 \\
+    Design        &   7   &  2,7\% &  2 & 1,17 \\
+    \midrule
+    \textbf{Tổng} & \textbf{262} & \textbf{100\%} & \textbf{72} & \textbf{1,09} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Testing chiếm khoảng 1/5 effort và Requirements khoảng 1/8, phần lớn đến từ khuôn ``viết acceptance criteria rồi
+test theo acceptance criteria'' áp dụng từ Sprint 3. Tám task điều phối không thuộc story nào (lập kế hoạch,
+theo dõi impediment, refine backlog, nghiệm thu, regression test) chiếm 19 giờ, tức \textbf{7,3\%} effort. Hầu
+hết loại công việc bị ước lượng thấp một chút (Documentation khớp); Design lệch nhiều nhất nhưng chỉ có 2 task.
+
+\subsection{Truy vết yêu cầu và kiểm thử}
+
+Bảng~\ref{tab:traceability} đếm task viết acceptance criteria và task kiểm thử dưới mỗi story, gom theo hai giai
+đoạn.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Story có task acceptance criteria và task kiểm thử}
+  \label{tab:traceability}
+  \small
+  \begin{tabularx}{\linewidth}{@{}LQ{1.8cm}Q{3cm}Q{2.6cm}Q{3.2cm}@{}}
+    \toprule
+    \thead{Giai đoạn} & \thead{Story} & \thead{Có task acceptance criteria} & \thead{Có task kiểm thử} & \thead{Test ghi rõ ``theo acceptance criteria''} \\
+    \midrule
+    Sprint 1-2 & 8 & 0/8 & 3/8 & 0/8 \\
+    Sprint 3-5 & 8 & 8/8 & 8/8 & 5/8 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Từ Sprint 3, mọi story đều có ít nhất một task acceptance criteria của BA và một task kiểm thử của QC; ba story
+còn lại (\#73, \#79, \#84) được kiểm thử bằng test phân quyền, test trên cuộc họp mẫu và đo độ trễ. Kết quả test
+và lỗi chi tiết nằm ở Chương~6.
+
+\subsection{Kỷ luật cập nhật board}
+
+Bảng~\ref{tab:timeliness} so sánh ngày tạo work item với ngày bắt đầu sprint.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Work item được tạo chậm nhất một ngày sau khi sprint bắt đầu}
+  \label{tab:timeliness}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+    \toprule
+    \thead{Sprint} & \thead{Work item} & \thead{Tạo đúng hạn} & \thead{Trễ nhiều nhất (ngày)} \\
+    \midrule
+    Sprint 1 & 15 &  0 (0\%)     &  7 \\
+    Sprint 2 & 27 &  0 (0\%)     & 12 \\
+    Sprint 3 & 21 & 14 (66,7\%)  &  4 \\
+    Sprint 4 & 21 & 21 (100\%)   &  1 \\
+    Sprint 5 & 17 & 17 (100\%)   &  0 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ở Sprint 1 và 2, board được nhập lại sau khi việc đã làm: toàn bộ 27 work item của Sprint 2 được tạo ngày 07/10,
+hai ngày trước khi sprint kết thúc. Từ Sprint 4, mọi work item có mặt trên board trước hoặc ngay ngày đầu sprint.
+Đây là thay đổi quy trình đo được rõ nhất qua 5 sprint, và là dữ liệu đầu vào cho phần Retrospective ở Chương~7.
+
+\subsection{Giới hạn của dữ liệu}
+
+\begin{itemize}
+  \item Không có capacity theo người và theo sprint, nên chưa tính được mức tải so với năng lực.
+  \item Sprint 1 không có giờ ước lượng; ba task Sprint 1 (\#7, \#8, \#18) không có giờ thực tế.
+  \item Story Point Sprint 1-4 được nhập vào cuối sprint, nên board không xác nhận được thời điểm Planning Poker.
+  \item 47/72 task có giờ thực tế bằng đúng giờ ước lượng; sai số ước lượng thực có thể lớn hơn 9\%.
+  \item Không có work item Bug, và epic E5-E7 không có story, nên số lỗi và phần việc theo yêu cầu thay đổi không
+        đo được từ board.
+\end{itemize}
+
+\subsection{Các điểm chính cho phần trình bày}
+
+\begin{enumerate}
+  \item Hoàn thành 92/102 SP (90,2\%); Sprint 1-3 đạt 100\% cam kết; velocity trung bình 21,75 SP/sprint.
+  \item 262 giờ, 26,2 triệu VND; một task trung bình 3,23 giờ (323.000 VND), một Story Point 2,33 giờ.
+  \item Giờ thực tế vượt ước lượng 9\%, sai số theo sprint giảm từ 13\% (Sprint 2) xuống 3\% (Sprint 4).
+  \item Từ Sprint 3, 100\% story có acceptance criteria và test theo yêu cầu (Sprint 1-2: 0\%).
+  \item Board được lập đúng hạn tăng từ 0\% (Sprint 1-2) lên 100\% (Sprint 4-5).
+  \item Điểm yếu còn lại: luồng Testing → Ready for Release → Done chậm làm Sprint 5 không đóng được 2 story;
+        công việc theo yêu cầu thay đổi (E5-E7) nằm ngoài board.
+\end{enumerate}

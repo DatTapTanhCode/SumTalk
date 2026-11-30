@@ -1,0 +1,105 @@
+id	type	sprint	state	who	title	parent	task_sp	story_sp	effort	oe	cw	rw	activity	efftype	scope	astart	aend	act	closed	tags	created
+3	Task	Backlog	To Do	KHÔI	Meeting note																2026-09-17
+4	Task	Backlog	To Do	KHÔI	Sprint goal																2026-09-17
+5	User Story	Sprint 1	Done	ĐIỀN	Set up the technical foundation			3	3						In Scope				2026-10-08	sprint-1	2026-09-18
+6	Task	Sprint 1	Done	ĐẠT	Set Up Project Repository	5					3		Development	Coordination	In Scope	2026-09-14	2026-09-17		2026-10-08	sprint-1	2026-09-18
+7	Task	Sprint 1	Done	ĐIỀN	Select and configure the technology stack	5	3						Design	Delivery	In Scope	2026-09-11	2026-09-11	2026-09-25	2026-10-08	sprint-1	2026-09-18
+8	Task	Sprint 1	Done	DUY	Set up development and deployment environment	5							Deployment	Delivery	In Scope	2026-09-12	2026-09-12		2026-10-08	sprint-1	2026-09-18
+9	User Story	Sprint 1	Done	ĐĂNG	Research and benchmark AI Models for TTS, translation, and summarization			8	20						In Scope				2026-10-08	sprint-1	2026-09-18
+10	Task	Sprint 1	Done	SƠN	Research candidate AI models	9	3				3		Requirements	Delivery	In Scope	2026-09-11	2026-09-30	2026-09-25	2026-10-08	sprint-1	2026-09-18
+11	Task	Sprint 1	Done	NHẬT	Prepare benchmark dataset	9	4				8		Testing	Delivery	In Scope	2026-09-11	2026-09-11		2026-10-08	sprint-1	2026-09-18
+12	Task	Sprint 1	Done	NHẬT	Define benchmark criteria and test scenarios	9	2				2		Requirements	Delivery	In Scope	2026-09-11	2026-09-11		2026-10-08	sprint-1	2026-09-18
+13	Task	Sprint 1	Done	HÀO	Run AI model benchmark	9	3				3		Testing	Delivery	In Scope	2026-09-13	2026-09-13		2026-10-08	sprint-1	2026-09-18
+14	Task	Sprint 1	Done	SƠN	Compare results and select suitable models	9	3				2		Testing	Delivery	In Scope	2026-09-11	2026-09-30	2026-09-25	2026-10-08	sprint-1	2026-09-18
+15	User Story	Sprint 1	Done	KHÔI	Analyze user requirements and design UI/UX flow			8	8						In Scope				2026-10-08	sprint-1	2026-09-18
+16	Task	Sprint 1	Done	HÀO	Analyze Technical User Requirements	15	2				2		Requirements	Delivery	In Scope	2026-09-11	2026-09-11		2026-10-08	sprint-1	2026-09-18
+17	Task	Sprint 1	Done	ĐẠT	Analyze non-technical user requirements	15					3		Documentation	Coordination	In Scope	2026-09-12	2026-09-14		2026-10-08	sprint-1	2026-09-18
+18	Task	Sprint 1	Done	DUY	Design the overall screen flow	15	3						Design	Coordination	In Scope	2026-09-16	2026-09-16	2026-09-25	2026-10-08	sprint-1	2026-09-18
+19	Task	Sprint 1	Done	ĐĂNG	Document detailed user flows	15	2				2		Documentation	Delivery	In Scope	2026-09-13	2026-09-13		2026-09-25	sprint-1	2026-09-18
+20	User Story	Sprint 2	Done	ĐIỀN	Record a meeting in the browser			8	8						In Scope				2026-10-08	sprint-2; v1	2026-10-07
+21	Task	Sprint 2	Done	ĐẠT	Build the recording screen (start / pause / stop / timer)	20				3	3		Development	Delivery	In Scope	2026-09-26	2026-09-28		2026-10-08	sprint-2	2026-10-07
+22	Task	Sprint 2	Done	ĐĂNG	Capture microphone audio (AudioWorklet 16 kHz PCM)	20				3	5		Development	Delivery	In Scope	2026-09-26	2026-09-26		2026-10-08	sprint-2	2026-10-07
+23	Task	Sprint 2	Done	SƠN	Upload the recording in chunks with retry	20	4			4	5		Development	Delivery	In Scope	2026-09-26	2026-09-26		2026-10-08	sprint-2	2026-10-07
+24	Task	Sprint 2	Done	KHÔI	Save the recording as a new meeting (finalize)	20				3	3		Development	Delivery	In Scope	2026-09-28	2026-09-28		2026-10-08	sprint-2	2026-10-07
+25	Task	Sprint 2	Done	NHẬT	Test recording on Chrome / Edge / Firefox	20	2			2	2		Testing	Delivery	In Scope	2026-09-26	2026-09-26		2026-10-08	sprint-2	2026-10-07
+26	User Story	Sprint 2	Done	HÀO	Upload an existing audio file			5	8						In Scope				2026-10-08	reference-story; sprint-2; v1	2026-10-07
+27	Task	Sprint 2	Done	DUY	Build the upload screen (drag & drop)	26				3	3		Development	Delivery	In Scope	2026-09-27	2026-09-27		2026-10-08	sprint-2	2026-10-07
+28	Task	Sprint 2	Done	ĐIỀN	Check file type and size	26				1	1		Development	Delivery	In Scope	2026-09-26	2026-09-26		2026-10-08	sprint-2	2026-10-07
+29	Task	Sprint 2	Done	ĐẠT	Resumable chunked upload to storage	26				4	3		Development	Delivery	In Scope	2026-10-01	2026-10-01		2026-10-08	sprint-2	2026-10-07
+30	Task	Sprint 2	Done	ĐĂNG	Convert audio to one standard format (16 kHz mono WAV)	26				2	2		Development	Delivery	In Scope	2026-10-06	2026-10-06		2026-10-08	sprint-2	2026-10-07
+31	Task	Sprint 2	Done	SƠN	Create a meeting from the file and show processing status	26	3			3	3		Development	Delivery	In Scope	2026-09-27	2026-09-27		2026-10-08	sprint-2	2026-10-07
+32	User Story	Sprint 2	Done	KHÔI	Transcribe a meeting in the original language			8	13						In Scope			2026-10-08	2026-10-23	sprint-2; v1	2026-10-07
+33	Task	Sprint 2	Done	NHẬT	Set up the speech-to-text service (faster-whisper GPU/CPU)	32	5			5	8		Development	Delivery	In Scope	2026-10-04	2026-10-04		2026-10-08	sprint-2	2026-10-07
+34	Task	Sprint 2	Done	HÀO	Detect the language of each utterance (EN / VI / mixed)	32	3			3	4		Development	Delivery	In Scope	2026-10-04	2026-10-05		2026-10-08	sprint-2	2026-10-07
+35	Task	Sprint 2	Done	DUY	Final transcription pipeline with progress	32				5	5		Development	Delivery	In Scope	2026-10-05	2026-10-05		2026-10-08	sprint-2	2026-10-07
+36	Task	Sprint 2	Removed	ĐẠT	Measure accuracy on EN / VI / mixed test audio (WER)	32				6			Testing	Delivery	In Scope	2026-10-08		2026-10-08			2026-10-07
+37	User Story	Sprint 2	Done	ĐIỀN	See the live transcript while recording			8	8						In Scope				2026-10-08	sprint-2; v1	2026-10-07
+38	Task	Sprint 2	Done	ĐĂNG	Live transcription of incoming chunks (sentence commit)	37				6	6		Development	Delivery	In Scope	2026-09-28	2026-09-29		2026-10-08	sprint-2	2026-10-07
+39	Task	Sprint 2	Done	SƠN	Show the sentence being spoken (partial text)	37	3			3	3		Development	Delivery	In Scope	2026-09-29	2026-09-29		2026-10-08	sprint-2	2026-10-07
+40	Task	Sprint 2	Done	KHÔI	Live transcript panel on the recording screen	37				3	3		Development	Delivery	Internal Fix	2026-09-27	2026-09-27		2026-10-08	sprint-2	2026-10-07
+41	Task	Sprint 2	Done	NHẬT	Measure live latency and fix issues	37	8			6	8		Testing	Delivery	In Scope	2026-09-28	2026-09-30		2026-10-08	sprint-2	2026-10-07
+42	User Story	Sprint 2	Done	HÀO	View and export a meeting transcript			5	5						In Scope				2026-10-08	sprint-2; v1	2026-10-07
+43	Task	Sprint 2	Done	DUY	Build the meeting list with status	42				2	2		Development	Delivery	In Scope	2026-10-07	2026-10-07		2026-10-08	sprint-2	2026-10-07
+44	Task	Sprint 2	Done	ĐẠT	Meeting detail page with audio synced to transcript	42				3	4		Development	Delivery	In Scope	2026-10-07	2026-10-08		2026-10-08	sprint-2	2026-10-07
+45	Task	Sprint 2	Done	ĐIỀN	Export transcript (TXT / SRT / VTT)	42				2	2		Development	Delivery	In Scope	2026-10-06	2026-10-06		2026-10-08	sprint-2	2026-10-07
+46	Task	Sprint 2	Done	ĐĂNG	Rename and delete a meeting	42				1	1		Development	Delivery	In Scope	2026-10-07	2026-10-07		2026-10-08	sprint-2	2026-10-07
+52	Task	Backlog	To Do		Sprint 2 review and retrospective report							4	Documentation								2026-10-07
+59	Task	Sprint 3	Done	KHÔI	Sprint 3 review and retrospective report					4	4		Documentation	Coordination	In Scope	2026-10-23	2026-10-28	2026-10-23	2026-10-28	sprint-3	2026-10-07
+60	User Story	Sprint 3	Done	ĐẠT	Translate a transcript into my language			8	8						In Scope			2026-10-23	2026-10-30	sprint-3; v3	2026-10-07
+61	Task	Sprint 3	Done	HÀO	Set up the translation model chosen in the AI benchmark	60				3	3		Design	Delivery	In Scope	2026-10-19	2026-10-21		2026-10-23	sprint-3	2026-10-07
+62	Task	Sprint 3	Done	ĐẠT	Store translations per segment and add the API	60				3	3		Development	Delivery	In Scope	2026-10-21	2026-10-24	2026-10-23	2026-10-24	sprint-3	2026-10-07
+63	Task	Sprint 3	Done	ĐẠT	Translation step after transcription, with progress	60				5	6		Development	Delivery	In Scope	2026-10-22	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-07
+64	Task	Sprint 3	Done	DUY	Target language picker and side-by-side Translation tab	60				4	3		Development	Delivery	In Scope	2026-10-29	2026-10-29	2026-10-23	2026-10-29	sprint-3	2026-10-07
+65	Task	Sprint 3	Done	DUY	Export the translated transcript (TXT / SRT)	60				2	2		Development	Delivery	In Scope	2026-10-23	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-07
+66	Task	Sprint 3	Done	ĐĂNG	Evaluate translation quality on EN / VI / mixed samples	60				4	4		Testing	Delivery	In Scope	2026-10-22	2026-10-26	2026-10-23	2026-10-26	sprint-3	2026-10-07
+67	User Story	Sprint 3	Done	NHẬT	Get a summary of the recording			8	8						In Scope			2026-10-23	2026-10-30	sprint-3; v3	2026-10-07
+68	Task	Sprint 3	Done	NHẬT	Set up the summary model chosen in the AI benchmark and write the prompt	67				3	4		Design	Delivery	In Scope	2026-10-19	2026-10-21	2026-10-23	2026-10-23	sprint-3	2026-10-07
+69	Task	Sprint 3	Done	NHẬT	Handle long transcripts (split, summarize, merge)	67				5	5		Development	Delivery	In Scope	2026-10-21	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-07
+70	Task	Sprint 3	Done	HÀO	Summary step after transcription, storage and API	67				4	5		Development	Delivery	In Scope	2026-10-21	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-07
+71	Task	Sprint 3	Done	DUY	Summary tab on the meeting page with Regenerate	67				3	3		Development	Delivery	In Scope	2026-10-20	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-07
+72	Task	Sprint 3	Done	ĐĂNG	Evaluate summary quality on sample meetings	67				3	3		Testing	Delivery	In Scope	2026-10-22	2026-10-26	2026-10-23	2026-10-26	sprint-3	2026-10-07
+73	User Story	Sprint 4	Done	NHẬT	Sign in and keep my meetings private			8	8						In Scope			2026-11-06	2026-11-12	sprint-4; v3	2026-10-07
+74	Task	Sprint 4	Done	NHẬT	Accounts and sign-in API (hashed passwords, tokens)	73				5	5		Development	Delivery	In Scope	2026-11-05	2026-11-06	2026-11-05	2026-11-12	sprint-4	2026-10-07
+75	Task	Sprint 4	Done	ĐẠT	Sign up and sign in screens	73				3	3		Development	Delivery	In Scope	2026-11-06	2026-11-09	2026-11-06	2026-11-12	sprint-4	2026-10-07
+76	Task	Sprint 4	Done	NHẬT	Limit meetings, audio and exports to their owner	73				3	3		Development	Delivery	In Scope	2026-11-09	2026-11-10	2026-11-09	2026-11-12	sprint-4	2026-10-07
+77	Task	Sprint 4	Done	ĐĂNG	Access control tests	73				3	3		Testing	Delivery	In Scope	2026-11-09	2026-11-10	2026-11-09	2026-11-12	sprint-4	2026-10-07
+79	User Story	Sprint 5	Done	HÀO	Get the action items of a meeting			5	5						In Scope			2026-11-13	2026-11-25	carry-over; sprint-4; sprint-5; v4	2026-10-07
+80	Task	Sprint 4	Done	HÀO	Extract action items as structured data (owner, due date)	79				4	5		Development	Delivery	In Scope	2026-11-05	2026-11-06	2026-11-05	2026-11-12	sprint-4	2026-10-07
+81	Task	Sprint 5	Done	DUY	Action item list linked to transcript time	79				3	5		Development	Delivery	In Scope	2026-11-05		2026-11-13	2026-11-25	carry-over; sprint-4; sprint-5	2026-10-07
+82	Task	Sprint 5	Done	ĐẠT	Export summary and action items (Markdown / TXT)	79				2	3		Development	Delivery	In Scope			2026-11-16	2026-11-25	carry-over; sprint-4; sprint-5	2026-10-07
+83	Task	Sprint 5	Done	ĐĂNG	Test action items on sample meetings	79				2	2		Testing	Delivery	In Scope			2026-11-16	2026-11-18	carry-over; sprint-4; sprint-5	2026-10-07
+84	User Story	Sprint 4	Done	ĐẠT	See a live translation while recording			5	5						In Scope			2026-11-06	2026-11-12	sprint-4; v4	2026-10-07
+85	Task	Sprint 4	Done	ĐẠT	Translate live sentences as they are committed	84				4	4		Development	Delivery	In Scope	2026-11-05	2026-11-06	2026-11-05	2026-11-12	sprint-4	2026-10-07
+86	Task	Sprint 4	Done	DUY	Show the live translation under each line	84				3	3		Development	Delivery	In Scope	2026-11-06	2026-11-09	2026-11-06	2026-11-12	sprint-4	2026-10-07
+87	Task	Sprint 4	Done	ĐĂNG	Measure live translation latency	84				2	2		Testing	Delivery	In Scope	2026-11-09	2026-11-09	2026-11-09	2026-11-12	sprint-4	2026-10-07
+94	Task	Sprint 3	Done	KHÔI	Sprint 3 planning, daily scrums and impediment log					2	2		Documentation	Coordination	In Scope	2026-10-19	2026-10-28	2026-10-23	2026-10-28	sprint-3	2026-10-23
+95	Task	Sprint 3	Done	SƠN	Write acceptance criteria and reference summaries for sample meetings	67				3	3		Requirements	Delivery	In Scope	2026-10-19	2026-10-21	2026-10-23	2026-10-23	sprint-3	2026-10-23
+96	Task	Sprint 3	Done	SƠN	Write acceptance criteria and reference translations for EN / VI / mixed samples	60				3	2.5		Requirements	Delivery	In Scope	2026-10-20	2026-10-22		2026-10-23	sprint-3	2026-10-23
+97	Task	Sprint 3	Done	ĐIỀN	Review acceptance criteria and accept Sprint 3 stories at the review					2	2		Requirements	Coordination	In Scope	2026-10-22	2026-10-28	2026-10-23	2026-10-28	sprint-3	2026-10-23
+98	Task	Sprint 3	Done	ĐIỀN	Refine and estimate the Sprint 4 backlog (#79, #84, #73)					2	3		Requirements	Coordination	In Scope	2026-10-22	2026-10-26	2026-10-23	2026-10-26	sprint-3	2026-10-23
+99	Task	Sprint 3	Done	ĐĂNG	Test the summary feature end to end against the acceptance criteria	67				3	4		Testing	Delivery	In Scope	2026-10-23	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-23
+100	Task	Sprint 3	Done	ĐĂNG	Test transcript translation end to end against the acceptance criteria	60				3	3		Testing	Delivery	In Scope	2026-10-23	2026-10-30	2026-10-23	2026-10-30	sprint-3	2026-10-23
+101	User Story	Sprint 4	Done	HÀO	Correct mistakes in the transcript			5	5						In Scope			2026-11-06	2026-11-12	sprint-4; v4	2026-11-03
+102	Task	Sprint 4	Done	SƠN	Write acceptance criteria and test cases for transcript editing	101				2	2		Requirements	Delivery	In Scope	2026-11-05	2026-11-12	2026-11-05	2026-11-12	sprint-4	2026-11-03
+103	Task	Sprint 4	Done	HÀO	Save edited transcript lines (keep original, revert) and refresh their translation	101				4	3.5		Development	Delivery	In Scope	2026-11-06	2026-11-12	2026-11-06	2026-11-12	sprint-4	2026-11-03
+104	Task	Sprint 4	Done	DUY	Edit a transcript line on the meeting page (edited marker, revert, outdated summary notice)	101				3	3		Development	Delivery	In Scope	2026-11-09	2026-11-12	2026-11-09	2026-11-12	sprint-4	2026-11-03
+105	Task	Sprint 4	Done	ĐĂNG	Test transcript editing end to end against the acceptance criteria	101				2	3		Testing	Delivery	In Scope	2026-11-11	2026-11-12	2026-11-11	2026-11-12	sprint-4	2026-11-03
+106	Task	Sprint 4	Done	SƠN	Write acceptance criteria and access test cases for sign-in and privacy	73				2	2		Requirements	Delivery	In Scope	2026-11-09	2026-11-09	2026-11-09	2026-11-12	sprint-4	2026-11-03
+107	Task	Sprint 5	Done	SƠN	Write acceptance criteria and reference action items for sample meetings	79				3	4		Requirements	Delivery	In Scope	2026-11-09		2026-11-13	2026-11-16	carry-over; sprint-4; sprint-5	2026-11-03
+108	Task	Sprint 4	Done	SƠN	Write acceptance criteria for live translation	84				1	1		Requirements	Delivery	In Scope	2026-11-11	2026-11-12	2026-11-11	2026-11-12	sprint-4	2026-11-03
+109	Task	Sprint 4	Done	ĐĂNG	Sprint 4 regression test of all features before the review					3	3		Testing	Delivery	In Scope	2026-11-12	2026-11-12	2026-11-12	2026-11-12	sprint-4	2026-11-03
+110	Task	Sprint 4	Done	KHÔI	Sprint 4 planning, daily scrums and impediment log					2	2		Documentation	Coordination	In Scope	2026-11-05	2026-11-06	2026-11-05	2026-11-06	sprint-4	2026-11-03
+111	Task	Sprint 4	Done	ĐIỀN	Set the Sprint 4 goal and prioritise the Sprint 4 backlog					1	1		Requirements	Coordination	In Scope	2026-11-05	2026-11-06	2026-11-05	2026-11-06	sprint-4	2026-11-03
+112	Task	Sprint 4	Done	ĐIỀN	Review acceptance criteria and accept Sprint 4 stories at the review					2	2		Requirements	Coordination	In Scope	2026-11-06	2026-11-10	2026-11-06	2026-11-10	sprint-4	2026-11-03
+114	User Story	Sprint 5	In Progress		Share a meeting with my team			5	5						In Scope			2026-11-17		sprint-5; v5	2026-11-13
+115	User Story	Sprint 5	In Progress		Organize my meetings with names and tags			5	5						In Scope			2026-11-17		sprint-5; v5	2026-11-13
+116	Task	Sprint 5	Ready for Release	SƠN	Write acceptance criteria and test cases for sharing a meeting	114				2	3	0	Requirements	Delivery	In Scope			2026-11-16		sprint-5	2026-11-13
+117	Task	Sprint 5	Ready for Release	NHẬT	Share link API: create, turn off and open a read-only shared meeting	114				5	6	0	Development	Delivery	In Scope			2026-11-16		sprint-5	2026-11-13
+118	Task	Sprint 5	Testing	DUY	Share dialog on the meeting page (create, copy, turn off link, include audio)	114				3	4	0	Development	Delivery	In Scope			2026-11-16		sprint-5	2026-11-13
+119	Task	Sprint 5	Testing	ĐẠT	Read-only shared meeting page	114				4	4	0	Development	Delivery	In Scope			2026-11-17		sprint-5	2026-11-13
+120	Task	Sprint 5	Done	ĐĂNG	Test meeting sharing end to end against the acceptance criteria	114				2	2		Testing	Delivery	In Scope			2026-11-18	2026-11-26	sprint-5	2026-11-13
+121	Task	Sprint 5	Done	SƠN	Write acceptance criteria and test cases for organizing meetings	115				1	1		Requirements	Delivery	In Scope			2026-11-16	2026-11-17	sprint-5	2026-11-13
+122	Task	Sprint 5	Ready for Release	HÀO	Meeting name and tags API with filter, search and sort	115				4	3	1	Development	Delivery	In Scope			2026-11-17		sprint-5	2026-11-13
+123	Task	Sprint 5	Ready for Release	ĐẠT	Rename a meeting and edit its tags	115				2	2	0	Development	Delivery	In Scope			2026-11-17		sprint-5	2026-11-13
+124	Task	Sprint 5	Testing	DUY	Filter, search and sort bar on the meeting list	115				3	2	1	Development	Delivery	In Scope			2026-11-17		sprint-5	2026-11-13
+125	Task	Sprint 5	Done	ĐĂNG	Test organizing meetings end to end against the acceptance criteria	115				2	2		Testing	Delivery	In Scope			2026-11-18	2026-11-26	sprint-5	2026-11-13

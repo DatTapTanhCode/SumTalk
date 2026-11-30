@@ -1,0 +1,6 @@
+﻿activity,tasks,estimated,actual,actual_over_estimate
+Design,2,6.0,7.0,1.17
+Development,42,140.0,151.5,1.08
+Documentation,3,8.0,8.0,1.0
+Requirements,12,24.0,26.5,1.1
+Testing,13,37.0,41.0,1.11
