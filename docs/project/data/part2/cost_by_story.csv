@@ -1,0 +1,17 @@
+﻿parent,sprint,title,story_sp,tasks,estimated,actual,hours_per_sp,cost_vnd,state
+5.0,Sprint 1,Set up the technical foundation,3.0,3,0.0,3.0,1.0,300000,Done
+9.0,Sprint 1,"Research and benchmark AI Models for TTS, translation, and summarization",8.0,5,0.0,18.0,2.25,1800000,Done
+15.0,Sprint 1,Analyze user requirements and design UI/UX flow,8.0,4,0.0,7.0,0.88,700000,Done
+20.0,Sprint 2,Record a meeting in the browser,8.0,5,15.0,18.0,2.25,1800000,Done
+26.0,Sprint 2,Upload an existing audio file,5.0,5,13.0,12.0,2.4,1200000,Done
+32.0,Sprint 2,Transcribe a meeting in the original language,8.0,3,13.0,17.0,2.12,1700000,Done
+37.0,Sprint 2,See the live transcript while recording,8.0,4,18.0,20.0,2.5,2000000,Done
+42.0,Sprint 2,View and export a meeting transcript,5.0,4,8.0,9.0,1.8,900000,Done
+60.0,Sprint 3,Translate a transcript into my language,8.0,8,27.0,26.5,3.31,2650000,Done
+67.0,Sprint 3,Get a summary of the recording,8.0,7,24.0,27.0,3.38,2700000,Done
+73.0,Sprint 4,Sign in and keep my meetings private,8.0,5,16.0,16.0,2.0,1600000,Done
+79.0,Sprint 5,Get the action items of a meeting,5.0,5,14.0,19.0,3.8,1900000,Done
+84.0,Sprint 4,See a live translation while recording,5.0,4,10.0,10.0,2.0,1000000,Done
+101.0,Sprint 4,Correct mistakes in the transcript,5.0,4,11.0,11.5,2.3,1150000,Done
+114.0,Sprint 5,Share a meeting with my team,5.0,5,16.0,19.0,3.8,1900000,In Progress
+115.0,Sprint 5,Organize my meetings with names and tags,5.0,5,12.0,10.0,2.0,1000000,In Progress

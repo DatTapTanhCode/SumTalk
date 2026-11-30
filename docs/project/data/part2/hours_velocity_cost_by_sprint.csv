@@ -1,0 +1,6 @@
+﻿sprint,days,tasks,tasks_done,hours_estimated,hours_actual,actual_over_estimate,cost_vnd,velocity_sp,hours_per_sp
+Sprint 1,14,12,12,,28.0,,2800000,19.0,1.47
+Sprint 2,14,21,21,67.0,76.0,1.13,7600000,34.0,2.24
+Sprint 3,11,19,19,61.0,64.5,1.06,6450000,16.0,4.03
+Sprint 4,10,18,18,49.0,50.5,1.03,5050000,18.0,2.81
+Sprint 5,14,14,7,38.0,43.0,1.13,4300000,5.0,8.6

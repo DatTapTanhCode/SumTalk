@@ -1,0 +1,9 @@
+﻿id,sprint,who,title,oe,cw
+22,Sprint 2,ĐĂNG,Capture microphone audio (AudioWorklet 16 kHz PCM),3.0,5.0
+81,Sprint 5,DUY,Action item list linked to transcript time,3.0,5.0
+33,Sprint 2,NHẬT,Set up the speech-to-text service (faster-whisper GPU/CPU),5.0,8.0
+82,Sprint 5,ĐẠT,Export summary and action items (Markdown / TXT),2.0,3.0
+105,Sprint 4,ĐĂNG,Test transcript editing end to end against the acceptance criteria,2.0,3.0
+98,Sprint 3,ĐIỀN,"Refine and estimate the Sprint 4 backlog (#79, #84, #73)",2.0,3.0
+116,Sprint 5,SƠN,Write acceptance criteria and test cases for sharing a meeting,2.0,3.0
+44,Sprint 2,ĐẠT,Meeting detail page with audio synced to transcript,3.0,4.0

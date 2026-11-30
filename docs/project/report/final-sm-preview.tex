@@ -1,0 +1,42 @@
+% =============================================================================
+%  Bản xem trước phần SM (Khôi) của báo cáo cuối kỳ - chỉ để biên dịch kiểm tra.
+%  Build: latexmk final-sm-preview.tex   (pdfLaTeX, output in build/)
+%  Khi ghép báo cáo cuối kỳ: \input các file trong final/ vào đúng chương.
+% =============================================================================
+\documentclass[12pt,a4paper]{report}
+\usepackage{sumtalk-report}
+\input{sumtalk-info}
+
+\newcommand{\DocTitle}{BÁO CÁO CUỐI KỲ}
+\newcommand{\DocTitleNormal}{Báo cáo cuối kỳ}
+\newcommand{\DocTitleEn}{Final Report - Scrum Master sections (preview)}
+\newcommand{\DocRunningTitle}{Báo cáo cuối kỳ}
+\newcommand{\DocCode}{SUMTALK-FINAL-SM}
+\newcommand{\DocVersion}{0.1 - 30/11/2026}
+\newcommand{\DocStatus}{Bản nháp}
+\newcommand{\DocAuthor}{Trần Phan Đăng Khôi}
+\newcommand{\DocReviewers}{Product Owner, Class Scrum Master}
+\newcommand{\DocReaders}{Cả nhóm}
+\newcommand{\CoverDate}{TP. HỒ CHÍ MINH, THÁNG 11/2026}
+\hypersetup{pdftitle={SumTalk - Báo cáo cuối kỳ (phần SM)},pdfauthor={Nhóm SumTalk}}
+
+\begin{document}
+\makereportcover
+\tableofcontents
+
+\input{final/sm-roster-contribution}
+
+\setcounter{chapter}{3}
+\chapter{Lập kế hoạch, ước lượng và quản lý rủi ro}
+\input{final/sm-ch4}
+
+\chapter{Thực thi sprint, thu thập dữ liệu và phân tích định lượng}
+\setcounter{section}{1}
+\input{final/sm-ch5}
+
+\begin{thebibliography}{9}
+  \bibitem{srs} Nhóm SumTalk, \emph{Đặc tả yêu cầu phần mềm} (tài liệu 02), \path{docs/project/02-software-requirements-specification.md}.
+  \bibitem{pmp} Nhóm SumTalk, \emph{Kế hoạch quản lý dự án} (tài liệu 03), \path{docs/project/03-project-management-plan.md}.
+  \bibitem{pcr} Nhóm SumTalk, \emph{Báo cáo kết thúc dự án} (tài liệu 06), \path{docs/project/06-project-closure-report.md}.
+\end{thebibliography}
+\end{document}
