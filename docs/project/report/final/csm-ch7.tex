@@ -1,0 +1,251 @@
+% =============================================================================
+%  Báo cáo cuối kỳ - Chương 7: Sprint Retrospective và cải tiến liên tục (Part 3)
+%  Người viết: Đỗ Thành Đạt (Class SM); mục 7.4 cùng Trần Hải Đăng (QC)
+%  Số liệu: docs/project/tools/retro_stats.py (CSV ở docs/project/data/part3/) và
+%           docs/project/tools/devops_stats.py (CSV ở docs/project/data/part2/).
+%  Tên các "Scrum pitfall" là cách gọi phổ biến; đối chiếu với danh sách trong slide môn học.
+% =============================================================================
+
+\textbf{Kết luận:} nhóm cải thiện rõ ở đầu vào của sprint (board lập đúng hạn từ 0\% lên 100\%, story có acceptance
+criteria từ 0/8 lên 8/8) và ở việc tích hợp code (từ một lên tám tài khoản có commit trong sprint). Đầu ra của sprint
+chưa cải thiện: tỉ lệ hoàn thành cam kết giảm còn 78,3\% ở Sprint 4 và 33,3\% ở Sprint 5. Các cải tiến được giữ lâu
+nhất là những việc có task và người phụ trách trên board.
+
+\section{Phương pháp Retrospective}
+\label{sec:csm-method}
+
+Phương pháp được chọn là quy trình năm bước của Derby và Larsen~\cite{derby}, với khung Start -- Stop -- Continue ở bước thu thập ý
+kiến. Kế hoạch truyền thông~\cite{pmp} đặt buổi họp ngay sau Sprint Review, dài 45 phút, cả nhóm tham gia, đầu ra là
+một đến ba hành động cải tiến. Bảng~\ref{tab:csm-steps} mô tả từng bước; thời lượng từng
+bước là phân bổ đề xuất. \canDien[nhóm xác nhận sprint nào đã chạy đủ năm bước]
+
+\begin{table}[htbp]
+  \centering
+  \caption{Năm bước của buổi Sprint Retrospective}
+  \label{tab:csm-steps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.4cm}Q{1.4cm}LL@{}}
+    \toprule
+    \thead{Bước} & \thead{Phút} & \thead{Cách làm} & \thead{Đầu ra} \\
+    \midrule
+    1. Set the stage & 5 & Nhắc mục tiêu sprint; rà hành động của lần trước & Trạng thái từng hành động cũ \\
+    2. Gather data & 10 & SM đưa số liệu từ board; mỗi người viết ý Start, Stop, Continue & Danh sách sự kiện và ý kiến \\
+    3. Generate insights & 15 & Gom nhóm, bỏ phiếu, hỏi ``vì sao'' cho vấn đề nhiều phiếu nhất & Nguyên nhân gốc \\
+    4. Decide what to do & 10 & Chọn tối đa ba hành động & Hành động, người phụ trách, hạn, cách đo \\
+    5. Close & 5 & Đọc lại quyết định; SM lưu biên bản & Biên bản và task trên board \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Giới hạn của nguồn dữ liệu}
+
+Hồ sơ Retrospective không đầy đủ: task báo cáo của Sprint 2 (\#52) còn To Do, task của Sprint 3 (\#59) Done nhưng
+không có tệp đính kèm, Sprint 4 và 5 không có task báo cáo. Vì vậy Mục~\ref{sec:csm-problems} dựng lại vấn đề từ số
+liệu khách quan (board, git, pull request) và tóm tắt hồ sơ trong tài liệu 05~\cite{mcr}, không dựa vào trí nhớ. Các
+mục cần nhóm xác nhận được đánh dấu \canDien. Phần phân tích nguyên nhân là nhận định từ số liệu.
+
+\section{Vấn đề nhận ra qua các sprint}
+\label{sec:csm-problems}
+
+Bảng~\ref{tab:csm-problems} liệt kê mười vấn đề, mỗi vấn đề có bằng chứng đo được và được gắn với một lỗi thường gặp
+khi áp dụng Scrum.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}Q{0.8cm}Q{1.3cm}P{3.4cm}P{6.2cm}P{3.0cm}@{}}
+  \caption{Vấn đề theo sprint, bằng chứng và Scrum pitfall tương ứng}\label{tab:csm-problems}\\
+  \toprule
+  \thead{Mã} & \thead{Sprint} & \thead{Vấn đề} & \thead{Bằng chứng} & \thead{Scrum pitfall} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Mã} & \thead{Sprint} & \thead{Vấn đề} & \thead{Bằng chứng} & \thead{Scrum pitfall} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  P1 & 1, 2 & Board được nhập sau khi đã làm & 0/42 work item được tạo trong ngày đầu sprint; trễ nhất 12 ngày. Sprint 1 đóng 11/12 task ngày 08/10, sau khi sprint kết thúc 13 ngày; Sprint 2 đóng cả 21 task trong một ngày & Board để báo cáo, thiếu minh bạch \\
+  P2 & 1, 2 & Story không có acceptance criteria và ít kiểm thử & 0/8 story có task acceptance criteria; 3/8 story có task kiểm thử & Không có Definition of Ready \\
+  P3 & 3, 4 & Việc dồn về cuối sprint & Sprint 3 còn 25/61 giờ vào ngày áp chót; Sprint 4 đóng 15/18 task trong ngày cuối & Mini-waterfall trong sprint \\
+  P4 & 3 & Code tích hợp muộn, qua một máy & Story đóng ngày 30/10, code tóm tắt và dịch vào repo ngày 12/11 (trễ 13 ngày); push bị từ chối 403 (rủi ro R11) & Big-bang integration \\
+  P5 & 4 & Phạm vi tăng ngoài board & CR-03 đến CR-06 thêm 29 SP, không có story, chưa ghi người duyệt (Mục~\ref{sec:csm-change}) & Scope creep, invisible work \\
+  P6 & 4 & Cam kết quá sức & 23 SP cam kết cộng 29 SP ngoài board trong 10 ngày; \#79 mới xong 1/5 task phải chuyển đi & Over-commitment \\
+  P7 & 4 & Done chưa được kiểm chứng bằng sản phẩm & \#73, \#84, \#101 (18 SP) Done trên board nhưng chưa thấy code tương ứng hoặc chỉ thấy một phần; \canDien[nhóm xác nhận] & Weak Definition of Done \\
+  P8 & 3--5 & Acceptance criteria xong sau khi đã bắt đầu code & 0/8 story có acceptance criteria hoàn tất trước ngày bắt đầu task phát triển đầu tiên (\#115 hoàn tất cùng ngày) & Definition of Ready hình thức \\
+  P9 & 4, 5 & Merge không có review ghi nhận & 16/16 pull request (đến 30/11) có 0 review trên GitHub; 14/16 được merge trong vòng 30 phút, 13/16 do chính tài khoản mở PR merge & Bỏ qua Definition of Done \\
+  P10 & 5 & Tắc ở bước Testing và Ready for Release & 7/14 task chưa Done khi hết sprint dù chỉ còn 2 giờ Remaining Work; \#114, \#115 (10 SP) không đóng được & Undone work, thiếu giới hạn WIP \\
+\end{longtable}
+\endgroup
+
+Ba điểm rút ra. \textbf{Thứ nhất}, vấn đề dịch chuyển từ đầu sprint (P1, P2) sang cuối sprint (P9, P10): nhóm đã học
+cách lập kế hoạch trước khi học cách hoàn thành. \textbf{Thứ hai}, P5 và P6 liên quan với nhau: Sprint 4 làm song song
+một backlog ``chính thức'' và một backlog không hiện trên board. \textbf{Thứ ba}, P7 đến P9 có cùng gốc là Definition
+of Done được viết ra~\cite{qtd} nhưng không có bước kiểm tra: tài liệu yêu cầu ít nhất một người khác review và PO xem
+demo, nhưng không có bằng chứng nào được lưu.
+
+Ý kiến bổ sung của thành viên: \canDien[Duy -- kiến trúc và UI], \canDien[Hào -- quy trình và backend]. Phần của Đăng (QC)
+đã có trong \path{final/qc-retro-input.tex}.
+
+\section{Hành động cải tiến}
+\label{sec:csm-actions}
+
+Bảng~\ref{tab:csm-done} gồm các cải tiến \emph{đã thực hiện} và có dấu vết trong board hoặc repo. Cột phụ trách lấy
+theo người được giao task hoặc tài khoản thực hiện.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}Q{0.9cm}P{4.1cm}P{4.4cm}P{2.1cm}P{3.2cm}@{}}
+  \caption{Cải tiến đã thực hiện}\label{tab:csm-done}\\
+  \toprule
+  \thead{Vấn đề} & \thead{Nguyên nhân gốc} & \thead{Hành động} & \thead{Phụ trách} & \thead{Dấu vết} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Vấn đề} & \thead{Nguyên nhân gốc} & \thead{Hành động} & \thead{Phụ trách} & \thead{Dấu vết} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  P1 & Không có task nào cho việc lập kế hoạch, nên việc này không có chủ & A1. Tạo task refine và lập kế hoạch sprint, nhập backlog ngay đầu sprint & Khôi (SM), Điền (PO) & \#94, \#98, \#110, \#111 \\
+  P2 & BA và QC nhận task phát triển, không có task yêu cầu theo story & A2. Mỗi story có task acceptance criteria (BA) và task kiểm thử (QC) & Sơn (BA), Đăng (QC) & \#95--\#96, \#99--\#100, từ Sprint 3 \\
+  P2 & Kiểm thử chỉ theo từng story, không kiểm lại toàn bộ & A3. Thêm regression test trước Sprint Review & Đăng (QC) & \#109 (Sprint 4) \\
+  P4 & Giữ thay đổi trên máy; quyền repo không được kiểm tra từ đầu & A4. Commit theo task, đẩy lên nhánh feature và mở PR; mọi thành viên dùng tài khoản của mình & Đạt (Class SM), cả nhóm & PR \#1--\#16; 8 tài khoản có commit trong Sprint 5 \\
+  P4 & PR gộp quá lớn, khó rà & A5. Lùi \texttt{main} và merge lại theo từng phần & Đạt (Class SM) & PR \#6 tách thành \#7--\#10 (12/11) \\
+  P6 & Story dở dang không được đánh dấu & A6. Chuyển đúng story sang sprint sau, gắn tag \texttt{carry-over} & \canDien[người thực hiện] & \#79, \#81--\#83, \#107 \\
+  P9 & Không ai được chỉ định rà trước khi merge & A7. Rà PR \#12 trước khi merge & Đạt (Class SM) & Commit \texttt{45e7fc2}: gỡ tính năng ngoài phạm vi, sửa tiêu đề tóm tắt, tiêu đề upload và lỗi timing có sẵn của test \\
+\end{longtable}
+\endgroup
+
+Các hành động \emph{chưa thực hiện} được đề xuất cho giai đoạn sau trong Bảng~\ref{tab:csm-open}. Nhóm chỉ chọn việc
+đo được, để buổi Retrospective kế tiếp trả lời được ``đã làm hay chưa''.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hành động cải tiến đề xuất}
+  \label{tab:csm-open}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{1.1cm}LP{2.4cm}P{4.6cm}@{}}
+    \toprule
+    \thead{Vấn đề} & \thead{Hành động} & \thead{Phụ trách (đề xuất)} & \thead{Cách đo} \\
+    \midrule
+    P10 & B1. Giới hạn WIP cột Testing và Ready for Release; chuyển Done ngay khi test đạt & Khôi, Đăng & Số task Remaining Work bằng 0 mà chưa Done khi hết sprint: 0 \\
+    P7 & B2. PO chỉ nhận story khi demo trên bản build từ \texttt{main}; ghi link PR vào story & Điền & 100\% story Done có link PR \\
+    P9 & B3. Bật branch protection: tối thiểu một review và test tự động (CI) đạt & Đạt & 100\% PR có review của người khác \\
+    P8 & B4. Không chuyển task phát triển sang In Progress khi acceptance criteria chưa Done & Sơn & Số story có acceptance criteria xong trước khi code: 100\% \\
+    P5 & B5. Mỗi CR được duyệt phải có story, điểm và người duyệt trước khi làm & Điền, Khôi & 0 CR thiếu story \\
+    P7, P9 & B6. Ghi lỗi QC thành work item Bug gắn với story & Đăng & Số Bug được ghi trên mỗi sprint \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Kết quả đo được trước và sau cải tiến}
+\label{sec:csm-kpi}
+
+Bảng~\ref{tab:csm-kpi} so sánh chỉ số qua năm sprint. Nhóm giữ cả các chỉ số không cải thiện hoặc xấu đi, vì chúng cho
+biết hành động nào chưa hiệu quả.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chỉ số quy trình qua năm sprint}
+  \label{tab:csm-kpi}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L*{5}{Q{1.25cm}}P{2.1cm}@{}}
+    \toprule
+    \thead{Chỉ số} & \thead{S1} & \thead{S2} & \thead{S3} & \thead{S4} & \thead{S5} & \thead{Đánh giá} \\
+    \midrule
+    Work item tạo đúng hạn (\%) & 0 & 0 & 66,7 & 100 & 100 & Cải thiện \\
+    Story có acceptance criteria & 0/3 & 0/5 & 2/2 & 3/3 & 3/3 & Cải thiện \\
+    Story có task kiểm thử & 1/3 & 2/5 & 2/2 & 3/3 & 3/3 & Cải thiện \\
+    Tài khoản git có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
+    Ngày có commit trong sprint & 0 & 1 & 1 & 1 & 5 & Cải thiện \\
+    \midrule
+    Giờ thực tế / ước lượng & -- & 1,13 & 1,06 & 1,03 & 1,13 & Không bền \\
+    Task đóng trong ngày đông nhất (\%) & 91,7 & 100 & 36,8 & 83,3 & 14,3 & Không bền \\
+    Task điều phối, regression (ngoài story) & 0 & 0 & 4 & 4 & 0 & Không bền \\
+    \midrule
+    Story có acceptance criteria xong trước khi code & 0/3 & 0/5 & 0/2 & 0/3 & 0/3 & Chưa đổi \\
+    Work item Bug được ghi & 0 & 0 & 0 & 0 & 0 & Chưa đổi \\
+    Hoàn thành cam kết SP (\%) & 100 & 100 & 100 & 78,3 & 33,3 & Xấu đi \\
+    Task thiếu Actual End & 0/12 & 0/21 & 0/19 & 0/18 & 14/14 & Xấu đi \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Story \#79 được tính ở Sprint 5, sprint mà nó hoàn thành. Số điểm của Sprint 4 phụ thuộc kết quả xác minh P7. Hai số
+0/3 và 0/5 ở Sprint 1--2 là do chưa có acceptance criteria. Sprint 5 đóng rải ra năm ngày khác nhau, nhưng chỉ có 7/14
+task được đóng.
+
+Hình~\ref{fig:csm-kpi} đặt một chỉ số đầu vào cạnh một chỉ số đầu ra để thấy hai xu hướng ngược nhau.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.9\linewidth, height=4.8cm, ymin=0, ymax=115,
+        symbolic x coords={S1,S2,S3,S4,S5}, xtick=data, enlarge x limits=0.08,
+        ylabel={\%}, grid=major, grid style={gray!25},
+        legend style={font=\small,draw=gray!40,at={(0.5,-0.18)},anchor=north,legend columns=2},
+        legend cell align=left, tick label style={font=\small},
+        /pgf/number format/.cd, use comma, 1000 sep={.}]
+      \addplot[very thick, primaryblue, mark=*] coordinates {(S1,0) (S2,0) (S3,66.7) (S4,100) (S5,100)};
+      \addlegendentry{Work item tạo đúng hạn}
+      \addplot[very thick, dashed, todored, mark=square*, mark options={solid}]
+        coordinates {(S1,100) (S2,100) (S3,100) (S4,78.3) (S5,33.3)};
+      \addlegendentry{Hoàn thành cam kết SP}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Chất lượng đầu vào và kết quả đầu ra của sprint}
+  \label{fig:csm-kpi}
+\end{figure}
+
+Hai đường này không chứng minh rằng lập kế hoạch tốt hơn làm kết quả kém đi. Mức 100\% của Sprint 1 và 2 ít ý nghĩa
+vì backlog được nhập sau khi đã biết kết quả; khi backlog được nhập trước, cam kết mới thực sự được kiểm tra. Nói cách
+khác, một phần mức giảm là do \textbf{số liệu đã trung thực hơn}. Phần còn lại là vấn đề thật ở P5, P6 và P10.
+
+\heading{Chất lượng sản phẩm và độ tin cậy}
+
+Bộ test backend tăng từ 88 test (12/11) lên 92 (PR \#12) và \textbf{97} ở commit \texttt{9504f4b}, tất cả đạt khi chạy
+lại ngày 01/12/2026. Vì không có work item Bug, nhóm không tính được tỉ lệ lỗi trên mỗi sprint, nên không khẳng định
+``lỗi giảm''. Với kiểm thử theo ca, QC xác
+nhận dùng bản Test Summary v2 ngày 13/11 (24/52 đạt, 28 đang chờ); con số 52/52 của bản v1 đã được sửa ở v2.
+
+\heading{Mức trưởng thành của nhóm}
+
+Bảng~\ref{tab:csm-maturity} chấm mức trưởng thành theo thang: 0 -- chưa làm; 1 -- làm không đều; 2 -- làm ở mọi story
+hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây là đề xuất của Class SM dựa trên số liệu ở trên:
+\canDien[cả nhóm xác nhận điểm]. Phần QC của Mục 7.4 cho
+rằng mức trưởng thành tổng thể chưa đo được bằng số, nên bảng chỉ là thang mô tả.
+
+\begin{table}[H]
+  \centering
+  \caption{Mức trưởng thành theo khía cạnh}
+  \label{tab:csm-maturity}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}Q{1.6cm}Q{1.6cm}L@{}}
+    \toprule
+    \thead{Khía cạnh} & \thead{S1--S2} & \thead{S4--S5} & \thead{Căn cứ} \\
+    \midrule
+    Lập kế hoạch & 0 & 3 & Work item đúng hạn 0\% lên 100\%, có số đo \\
+    Yêu cầu & 0 & 2 & Mọi story có acceptance criteria, nhưng chưa xong trước khi code \\
+    Kiểm thử & 1 & 2 & Mọi story có task kiểm thử, chưa ghi Bug \\
+    Tích hợp code & 0 & 1 & 8 tài khoản có commit; chưa có review ghi nhận và CI \\
+    Minh bạch tiến độ & 0 & 1 & Đóng task rải hơn ở S5, nhưng thiếu Actual End và tắc ở Testing \\
+    Vòng cải tiến & 0 & 1 & Có hành động nhưng thiếu biên bản; S5 không còn task điều phối \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Bài học chính}
+
+\begin{enumerate}
+  \item \textbf{Cải tiến cần một task và một người phụ trách.} A1 và A2 có task nên thay đổi được số liệu ngay. Sprint
+        5 không có task điều phối, thiếu Actual End và không đóng được hai story.
+  \item \textbf{Done là sản phẩm chạy được, không phải trạng thái trên board.} P7 và P10 là hai mặt của một lỗi: có
+        story Done mà chưa thấy code, và có code đã merge mà story chưa Done.
+  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà PR \#12 chặn được một thay đổi ngoài phạm vi và hai lỗi.
+  \item \textbf{Việc ngoài board vẫn chiếm năng lực của nhóm.} 29 SP của Sprint 4 không nằm trong kế hoạch.
+\end{enumerate}

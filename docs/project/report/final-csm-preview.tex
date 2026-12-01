@@ -1,0 +1,50 @@
+% =============================================================================
+%  Bản xem trước phần Class SM (Đạt) của báo cáo cuối kỳ - chỉ để biên dịch kiểm tra.
+%  Build: latexmk final-csm-preview.tex   (pdfLaTeX, output in build/)
+%  Khi ghép báo cáo cuối kỳ: \input các file csm-*.tex trong final/ vào đúng chương.
+% =============================================================================
+\documentclass[12pt,a4paper]{report}
+\usepackage{sumtalk-report}
+\input{sumtalk-info}
+
+\newcommand{\DocTitle}{BÁO CÁO CUỐI KỲ}
+\newcommand{\DocTitleNormal}{Báo cáo cuối kỳ}
+\newcommand{\DocTitleEn}{Final Report - Class Scrum Master sections (preview)}
+\newcommand{\DocRunningTitle}{Báo cáo cuối kỳ}
+\newcommand{\DocCode}{SUMTALK-FINAL-CSM}
+\newcommand{\DocVersion}{0.1 - 01/12/2026}
+\newcommand{\DocStatus}{Bản nháp}
+\newcommand{\DocAuthor}{Đỗ Thành Đạt}
+\newcommand{\DocReviewers}{Product Owner, Scrum Master, QC}
+\newcommand{\DocReaders}{Cả nhóm}
+\newcommand{\CoverDate}{TP. HỒ CHÍ MINH, THÁNG 12/2026}
+\hypersetup{pdftitle={SumTalk - Báo cáo cuối kỳ (phần Class SM)},pdfauthor={Nhóm SumTalk}}
+
+\begin{document}
+\makereportcover
+\tableofcontents
+
+\setcounter{chapter}{4}
+\chapter{Thực thi sprint, thu thập dữ liệu và phân tích định lượng}
+\setcounter{section}{4}
+\input{final/csm-ch5-5}
+
+\setcounter{chapter}{6}
+\chapter{Sprint Retrospective và cải tiến liên tục}
+\label{chap:retro}
+\input{final/csm-ch7}
+
+\begin{thebibliography}{9}
+  \bibitem{pid} Nhóm SumTalk, \emph{Hồ sơ khởi động dự án} (tài liệu 01), \path{docs/project/01-project-initiation.md}.
+  \bibitem{pmp} Nhóm SumTalk, \emph{Kế hoạch quản lý dự án} (tài liệu 03), \path{docs/project/03-project-management-plan.md}.
+  \bibitem{qtd} Nhóm SumTalk, \emph{Chất lượng và kiểm thử} (tài liệu 04), \path{docs/project/04-quality-and-test.md}.
+  \bibitem{mcr} Nhóm SumTalk, \emph{Báo cáo theo dõi và kiểm soát} (tài liệu 05), \path{docs/project/05-monitoring-and-control-report.md}.
+  \bibitem{pcr} Nhóm SumTalk, \emph{Báo cáo kết thúc dự án} (tài liệu 06), \path{docs/project/06-project-closure-report.md}.
+  \bibitem{derby} E. Derby and D. Larsen, \emph{Agile Retrospectives: Making Good Teams Great}, Pragmatic Bookshelf, 2006.
+\end{thebibliography}
+
+\appendix
+\setcounter{chapter}{2}
+\chapter{Biên bản Sprint Retrospective mẫu}
+\input{final/csm-appendix-c}
+\end{document}
