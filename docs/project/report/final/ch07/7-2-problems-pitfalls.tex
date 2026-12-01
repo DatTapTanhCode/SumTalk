@@ -8,4 +8,42 @@
 \section{Các vấn đề nhận diện qua các sprint (Scrum Pitfalls)}
 \label{sec:problems-pitfalls}
 
-\canDien[Mục 7.2 (Đạt - Class SM): Tổng hợp các vấn đề kỹ thuật và quy trình qua Sprint 1--5, ánh xạ sang các Scrum Pitfalls phổ biến (cập nhật board trễ, thiếu acceptance criteria ở Sprint 1--2, phạm vi ngoài board, nghẽn luồng Testing sang Done ở Sprint 5)]
+Bảng~\ref{tab:ch7-problems} liệt kê mười vấn đề, mỗi vấn đề có bằng chứng đo được và được gắn với một lỗi thường gặp
+khi áp dụng Scrum.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}Q{0.8cm}Q{1.3cm}P{3.4cm}P{6.2cm}P{3.0cm}@{}}
+  \caption{Vấn đề theo sprint, bằng chứng và Scrum pitfall tương ứng}\label{tab:ch7-problems}\\
+  \toprule
+  \thead{Mã} & \thead{Sprint} & \thead{Vấn đề} & \thead{Bằng chứng} & \thead{Scrum pitfall} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Mã} & \thead{Sprint} & \thead{Vấn đề} & \thead{Bằng chứng} & \thead{Scrum pitfall} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  P1 & 1, 2 & Board được nhập sau khi đã làm & 0/42 work item được tạo trong ngày đầu sprint; trễ nhất 12 ngày. Sprint 1 đóng 11/12 task ngày 08/10, sau khi sprint kết thúc 13 ngày; Sprint 2 đóng cả 21 task trong một ngày & Board để báo cáo, thiếu minh bạch \\
+  P2 & 1, 2 & Story không có acceptance criteria và ít kiểm thử & 0/8 story có task acceptance criteria; 3/8 story có task kiểm thử & Không có Definition of Ready \\
+  P3 & 3, 4 & Việc dồn về cuối sprint & Sprint 3 còn 25/61 giờ vào ngày áp chót; Sprint 4 đóng 15/18 task trong ngày cuối & Mini-waterfall trong sprint \\
+  P4 & 3 & Code tích hợp muộn, qua một máy & Story đóng ngày 30/10, code tóm tắt và dịch vào repo ngày 12/11 (trễ 13 ngày); push bị từ chối 403 (rủi ro R11) & Big-bang integration \\
+  P5 & 4 & Phạm vi tăng ngoài board & CR-03 đến CR-06 thêm 29 SP, không có story, chưa ghi người duyệt (Mục~\ref{sec:change-control}) & Scope creep, invisible work \\
+  P6 & 4 & Cam kết quá sức & 23 SP cam kết cộng 29 SP ngoài board trong 10 ngày; \#79 mới xong 1/5 task phải chuyển đi & Over-commitment \\
+  P7 & 4 & Done chưa được kiểm chứng bằng sản phẩm & \#73, \#84, \#101 (18 SP) Done trên board nhưng chưa thấy code tương ứng hoặc chỉ thấy một phần; \canDien[nhóm xác nhận] & Weak Definition of Done \\
+  P8 & 3--5 & Acceptance criteria xong sau khi đã bắt đầu code & 0/8 story có acceptance criteria hoàn tất trước ngày bắt đầu task phát triển đầu tiên (\#115 hoàn tất cùng ngày) & Definition of Ready hình thức \\
+  P9 & 4, 5 & Merge không có review ghi nhận & 16/16 pull request (đến 30/11) có 0 review trên GitHub; 14/16 được merge trong vòng 30 phút, 13/16 do chính tài khoản mở PR merge & Bỏ qua Definition of Done \\
+  P10 & 5 & Tắc ở bước Testing và Ready for Release & 7/14 task chưa Done khi hết sprint dù chỉ còn 2 giờ Remaining Work; \#114, \#115 (10 SP) không đóng được & Undone work, thiếu giới hạn WIP \\
+\end{longtable}
+\endgroup
+
+Ba điểm rút ra. \textbf{Thứ nhất}, vấn đề dịch chuyển từ đầu sprint (P1, P2) sang cuối sprint (P9, P10): nhóm đã học
+cách lập kế hoạch trước khi học cách hoàn thành. \textbf{Thứ hai}, P5 và P6 liên quan với nhau: Sprint 4 làm song song
+một backlog ``chính thức'' và một backlog không hiện trên board. \textbf{Thứ ba}, P7 đến P9 có cùng gốc là Definition
+of Done được viết ra~\cite{qtd} nhưng không có bước kiểm tra: tài liệu yêu cầu ít nhất một người khác review và PO xem
+demo, nhưng không có bằng chứng nào được lưu.
+
+Ý kiến bổ sung của thành viên: \canDien[Duy -- kiến trúc và UI], \canDien[Hào -- quy trình và backend]. Phần của Đăng (QC)
+đã có trong Mục~\ref{sec:qc-retro-input}.
