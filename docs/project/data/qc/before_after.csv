@@ -1,0 +1,4 @@
+﻿metric,before_n,before_total,before_pct,after_n,after_total,after_pct,change_percentage_points
+Stories with explicit AC task,0,8,0.0,8,8,100.0,100.0
+Stories with Testing task,3,8,37.5,8,8,100.0,62.5
+Stories with E2E against AC task,0,8,0.0,5,8,62.5,62.5

@@ -1,0 +1,27 @@
+% Standalone vector chart for reuse in the final slide deck.
+% Build in this folder: latexmk -pdf -outdir=build qc-before-after.tex
+\documentclass[border=12pt]{standalone}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{slate}{HTML}{61738A}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=20pt,width=14cm,height=8cm,ymin=0,ymax=120,clip=false,
+  title={Requirements and testing traceability: before and after},ylabel={Share of stories (\%)},
+  xtick={0,1,2},xticklabels={AC task,Testing task,E2E against AC task},
+  nodes near coords,/pgf/number format/use period,
+  legend style={at={(0.5,-0.17)},anchor=north,legend columns=2,column sep=8pt,font=\small},
+  ymajorgrids=true,grid style={gray!15},enlarge x limits=0.23]
+\addplot[fill=slate!45,draw=none] table[x expr=\coordindex,y=before_pct,col sep=comma]{../data/qc/before_after.csv};
+\addplot[fill=teal,draw=none] table[x expr=\coordindex,y=after_pct,col sep=comma]{../data/qc/before_after.csv};
+\legend{Sprints 1--2 (8 stories),Sprints 3--5 (8 stories)}
+\node[anchor=north,font=\footnotesize,align=center] at (rel axis cs:0.5,-0.32)
+  {Source: Azure Boards, 30 Nov 2026; data/qc/before\_after.csv.\\
+   Measures task presence on the board; does not measure product defect reduction.};
+\end{axis}
+\end{tikzpicture}
+\end{document}

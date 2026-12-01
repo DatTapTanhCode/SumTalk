@@ -23,3 +23,7 @@ chất lượng, theo dõi và kết thúc. Mỗi tài liệu có bảng thông 
 Tài liệu kỹ thuật liên quan (không nằm trong bộ này): [README](../../README.md),
 [ARCHITECTURE](../ARCHITECTURE.md), [hướng dẫn deploy AWS](../deploy/AWS-EC2-S3.md),
 [test case Sprint 3](../testing/sprint3-test-cases.md).
+
+Final report contributions: [Trần Hải Đăng's QC handoff (English)](../../operation/qc-deliverables.md)
+covers Section 3.4, Chapter 6, input to Sections 7.2/7.4, Appendix B, Part 2/3 slides and source evidence
+(cutoff: 1 December 2026).

@@ -1,5 +1,10 @@
 # Quality & Test Document – Chất lượng và kiểm thử
 
+> **Historical version dated 13 November 2026.** The English QC contribution to the final report,
+> with a 1 December 2026 cutoff, is available in [Trần Hải Đăng's handoff](../../operation/qc-deliverables.md):
+> Chapter 6, DoR/DoD, before/after analysis, Appendix B and slides. It reconciles workbook v2 with the
+> 30 November Azure Boards snapshot. Results and blanks below retain their historical date.
+
 | | |
 |---|---|
 | Dự án | SumTalk – ghi âm, phiên âm, tóm tắt và dịch biên bản cuộc họp |

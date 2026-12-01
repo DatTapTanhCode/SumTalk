@@ -1,0 +1,314 @@
+{
+  "GA-01": {
+    "objective": "Record a meeting in the browser",
+    "steps": "Click Record, speak a few sentences, then click Stop and save.",
+    "expected": "Text appears while speaking; the complete meeting is saved.",
+    "notes": "Run in Chrome and Edge. Passed in earlier sprints; rerun after the Sprint 4 change to sending audio every second."
+  },
+  "GA-02": {
+    "objective": "Record microphone and online meeting audio together (Zoom, Meet, Teams)",
+    "steps": "Select Microphone + meeting audio, then record.",
+    "expected": "The recording contains both your voice and other participants.",
+    "notes": "Passed in earlier sprints; rerun after the Sprint 4 change to sending audio every second."
+  },
+  "GA-03": {
+    "objective": "Preserve the recording during a network outage",
+    "steps": "Disconnect the network during recording, then reconnect.",
+    "expected": "Recording continues offline; queued audio uploads automatically after reconnection without missing chunks.",
+    "notes": "Passed in earlier sprints; rerun after the Sprint 4 change to sending audio every second."
+  },
+  "GA-04": {
+    "objective": "Preserve captured audio after an abrupt stop",
+    "steps": "Stop recording before the system has received all data.",
+    "expected": "Audio captured so far is saved and transcribed.",
+    "notes": ""
+  },
+  "GA-05": {
+    "objective": "Handle an empty recording without hanging",
+    "steps": "Record without speaking.",
+    "expected": "The system displays a clear error and does not hang.",
+    "notes": ""
+  },
+  "UP-01": {
+    "objective": "Create a meeting from an existing recording",
+    "steps": "Choose Upload and select an audio file.",
+    "expected": "A new meeting is created and transcribed.",
+    "notes": "Server checks passed. Browser checks: Passed in earlier sprints; rerun after the Sprint 4 change to sending audio every second."
+  },
+  "UP-02": {
+    "objective": "Reject non-audio files",
+    "steps": "Select an invalid file type, such as a Word document or image.",
+    "expected": "The file is rejected immediately before any upload to the server.",
+    "notes": "Passed in earlier sprints; rerun after the Sprint 4 change to sending audio every second."
+  },
+  "UP-03": {
+    "objective": "Handle a corrupted audio file",
+    "steps": "Upload a corrupted audio file.",
+    "expected": "A clear, understandable error is displayed.",
+    "notes": ""
+  },
+  "UP-04": {
+    "objective": "Re-transcribe and delete a meeting",
+    "steps": "Click Re-transcribe, then delete the meeting.",
+    "expected": "The transcript is regenerated; the meeting is permanently deleted.",
+    "notes": ""
+  },
+  "UP-05": {
+    "objective": "Split long recordings appropriately",
+    "steps": "Upload a long recording.",
+    "expected": "The system splits at silence rather than in the middle of speech.",
+    "notes": ""
+  },
+  "LV-01": {
+    "objective": "Display stable live text",
+    "steps": "Speak continuously while recording.",
+    "expected": "Text is committed only when sufficiently stable; unfinished speech remains pending.",
+    "notes": ""
+  },
+  "LV-02": {
+    "objective": "Skip silent intervals",
+    "steps": "Record with intervals in which nobody speaks.",
+    "expected": "Silent intervals are not submitted for processing and do not generate spurious text.",
+    "notes": ""
+  },
+  "LV-03": {
+    "objective": "Retain the final sentence when recording stops",
+    "steps": "Click Stop immediately after the last sentence.",
+    "expected": "The complete final sentence is committed to the transcript.",
+    "notes": ""
+  },
+  "LV-04": {
+    "objective": "Use server processing on a machine without a local speech model",
+    "steps": "Use a machine without an installed speech recognition model.",
+    "expected": "Live text still appears; rate limits trigger retries and invalid credentials produce a clear error.",
+    "notes": ""
+  },
+  "S-01": {
+    "objective": "Generate a summary automatically after transcription",
+    "steps": "Upload a file, wait for Ready and open the Summary tab.",
+    "expected": "A Summarizing message appears, followed automatically by the summary without further clicks.",
+    "notes": ""
+  },
+  "S-02": {
+    "objective": "Include all summary sections",
+    "steps": "Inspect a completed summary.",
+    "expected": "Overview, Key points, Decisions, Action items and Open questions are present; empty sections are explicitly marked.",
+    "notes": ""
+  },
+  "S-03": {
+    "objective": "Choose Vietnamese or English for the summary",
+    "steps": "Regenerate in English, then Vietnamese; repeat for a mixed English/Vietnamese meeting.",
+    "expected": "The selected language is used; English terms such as API, deploy and sprint are preserved.",
+    "notes": "Automation checks the output language; QC checks terminology preservation."
+  },
+  "S-04": {
+    "objective": "Avoid fabricated summary content",
+    "steps": "Compare the summary with the original transcript using a real AI model.",
+    "expected": "No people, numbers, dates or decisions absent from the meeting are introduced.",
+    "notes": ""
+  },
+  "S-05": {
+    "objective": "Summarize a meeting lasting at least one hour",
+    "steps": "Upload a recording lasting at least 60 minutes.",
+    "expected": "Summary generation completes without an error.",
+    "notes": ""
+  },
+  "S-06": {
+    "objective": "Confirm summary regeneration",
+    "steps": "Click Regenerate and select a language.",
+    "expected": "Confirmation is requested before replacement; confirming replaces the old summary, while Cancel preserves it.",
+    "notes": ""
+  },
+  "S-07": {
+    "objective": "Prevent regeneration while summarizing",
+    "steps": "Attempt to click Regenerate during summary generation.",
+    "expected": "Regenerate is disabled and the system rejects duplicate generation requests.",
+    "notes": "Automation checks rejection of duplicate jobs; the disabled UI button is inspected during the demo."
+  },
+  "S-08": {
+    "objective": "Report AI summary failures clearly",
+    "steps": "Simulate an unresponsive AI model.",
+    "expected": "After about 30 seconds, a summary-generation failure message appears with Try again; the spinner does not continue indefinitely.",
+    "notes": ""
+  },
+  "S-09": {
+    "objective": "Retry after the AI service recovers",
+    "steps": "Restore the AI connection and click Try again.",
+    "expected": "The summary is generated without repeating transcription.",
+    "notes": ""
+  },
+  "S-10": {
+    "objective": "Refresh the summary after re-transcription",
+    "steps": "Re-transcribe a meeting that already has a summary.",
+    "expected": "The summary is regenerated from the new transcript.",
+    "notes": ""
+  },
+  "S-11": {
+    "objective": "View summaries on a phone",
+    "steps": "Open the summary on a narrow phone screen.",
+    "expected": "Sections stack in one column, all buttons are reachable and no horizontal scrolling is needed.",
+    "notes": ""
+  },
+  "T-01": {
+    "objective": "Select a translation language",
+    "steps": "Open the Translation tab and the Translate to list.",
+    "expected": "At least Vietnamese and English are offered; selecting a language starts translation.",
+    "notes": "Sprint 3 automated browser execution has no recorded result; a rerun is required."
+  },
+  "T-02": {
+    "objective": "Translate every line and show progress",
+    "steps": "Translate an English meeting into Vietnamese and wait for completion.",
+    "expected": "A percentage progress bar appears while processing; every line has a translation when finished.",
+    "notes": ""
+  },
+  "T-03": {
+    "objective": "Preserve lines already in the target language",
+    "steps": "Translate an English meeting into English, or Vietnamese into Vietnamese.",
+    "expected": "Lines remain unchanged with an already English/Vietnamese label and require no AI call.",
+    "notes": ""
+  },
+  "T-04": {
+    "objective": "Assess translation quality",
+    "steps": "Translate a mixed English/Vietnamese meeting using a real AI model.",
+    "expected": "Translation is natural and preserves terminology and proper names.",
+    "notes": ""
+  },
+  "T-05": {
+    "objective": "Align original and translated text side by side",
+    "steps": "View a translation on a desktop screen.",
+    "expected": "Original and Translation columns align by sentence; clicking a timestamp plays audio from that point.",
+    "notes": "Sprint 3 automated browser execution has no recorded result; a rerun is required."
+  },
+  "T-06": {
+    "objective": "View translations on a phone",
+    "steps": "Repeat the translation-view check on a phone screen.",
+    "expected": "Each original sentence appears directly above its translation.",
+    "notes": ""
+  },
+  "T-07": {
+    "objective": "Persist translations without rerunning the job",
+    "steps": "Reload the page (F5) and open the Translation tab.",
+    "expected": "The saved translation appears immediately without another translation run.",
+    "notes": ""
+  },
+  "T-08": {
+    "objective": "Export translated text as TXT",
+    "steps": "Choose Export, Text (.txt), then open the file in Notepad.",
+    "expected": "Vietnamese accents display correctly; each line includes a timestamp and translated text.",
+    "notes": "Automation checks file content; QC opens it in Notepad."
+  },
+  "T-09": {
+    "objective": "Export subtitles as SRT",
+    "steps": "Choose Export, Subtitles (.srt), then open the subtitles with the audio in VLC.",
+    "expected": "Subtitles are synchronized with the audio.",
+    "notes": ""
+  },
+  "T-10": {
+    "objective": "Export bilingual text and subtitles",
+    "steps": "Export the bilingual TXT and SRT variants.",
+    "expected": "Each original sentence appears above its translation.",
+    "notes": ""
+  },
+  "T-11": {
+    "objective": "Recover from AI translation failures",
+    "steps": "Simulate an unresponsive AI service and select a translation language.",
+    "expected": "A translation-stopped message and Try again appear; export is disabled, and retry translates only missing content.",
+    "notes": ""
+  },
+  "T-12": {
+    "objective": "Prevent translation before the transcript is ready",
+    "steps": "Open the Translation tab before transcription completes.",
+    "expected": "The tab explains that translation becomes available once the transcript is ready.",
+    "notes": ""
+  },
+  "DT-01": {
+    "objective": "Start the desktop application quickly",
+    "steps": "Open SumTalk on Windows.",
+    "expected": "Startup completes within 10 seconds.",
+    "notes": "Measured at 1.4–1.9 seconds."
+  },
+  "DT-02": {
+    "objective": "Access the microphone",
+    "steps": "Allow microphone access in the app.",
+    "expected": "The app receives microphone input.",
+    "notes": ""
+  },
+  "DT-03": {
+    "objective": "Capture system meeting audio",
+    "steps": "Enable system-audio recording.",
+    "expected": "The app captures audio playing on the computer.",
+    "notes": ""
+  },
+  "DT-04": {
+    "objective": "Stop background processes when the app closes",
+    "steps": "Close the application window.",
+    "expected": "The app and its backend stop completely without remaining background processes.",
+    "notes": ""
+  },
+  "DT-05": {
+    "objective": "Verify basic desktop isolation",
+    "steps": "Run the automated internal application checks.",
+    "expected": "The embedded web page cannot access local files or the host system.",
+    "notes": ""
+  },
+  "DT-06": {
+    "objective": "Verify the installed v0.4 package",
+    "steps": "Install v0.4, rebuilt on 12 November 2026, and run the checks above.",
+    "expected": "All eight smoke checks pass (8/8).",
+    "notes": ""
+  },
+  "WB-01": {
+    "objective": "Run the web app with HTTPS and sign-in",
+    "steps": "Start the web deployment locally with Docker and open it in a browser.",
+    "expected": "The site is accessible over HTTPS and requires sign-in.",
+    "notes": "All eight checks passed in the local deployment."
+  },
+  "WB-02": {
+    "objective": "Store and play recordings in cloud storage",
+    "steps": "Finalize a meeting with cloud storage enabled.",
+    "expected": "The audio file is transferred to cloud storage and remains playable.",
+    "notes": "Tested with a simulated cloud environment."
+  },
+  "WB-03": {
+    "objective": "Back up data to cloud storage",
+    "steps": "Run a backup.",
+    "expected": "Data are backed up to cloud storage.",
+    "notes": ""
+  },
+  "WB-04": {
+    "objective": "Require valid credentials for external integrations",
+    "steps": "Call the integration endpoint with and without a key.",
+    "expected": "Requests without a key are rejected; a valid key allows the transcript response.",
+    "notes": ""
+  },
+  "WB-05": {
+    "objective": "Deploy the web app to AWS",
+    "steps": "Deploy to an AWS server and perform a smoke check.",
+    "expected": "Users can access the app over the Internet.",
+    "notes": "Outstanding before v1.0 acceptance."
+  },
+  "TB-01": {
+    "objective": "Use the app on Android and iPhone",
+    "steps": "Record audio and inspect results on a phone.",
+    "expected": "Core functions are usable.",
+    "notes": "Known limitation: the iPhone microphone stops on screen lock; see the Known limitations sheet."
+  },
+  "TB-02": {
+    "objective": "Use the app in Firefox and Safari",
+    "steps": "Open SumTalk in Firefox and Safari.",
+    "expected": "Core functions are usable.",
+    "notes": ""
+  },
+  "TB-03": {
+    "objective": "Conduct web UAT with real users",
+    "steps": "Have trial users use the AWS web deployment for one week.",
+    "expected": "Users complete their work without serious defects.",
+    "notes": "Requires the AWS web deployment first (WB-05)."
+  },
+  "TB-04": {
+    "objective": "Measure Vietnamese speech recognition accuracy",
+    "steps": "Measure accuracy on recordings from trial users.",
+    "expected": "Vietnamese word error rate does not exceed 15%.",
+    "notes": "Outstanding before v1.0 acceptance."
+  }
+}

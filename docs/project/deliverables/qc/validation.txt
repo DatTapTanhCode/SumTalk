@@ -1,0 +1,37 @@
+SumTalk QC validation — dated quality summary reconciliation
+2026-12-01 (Asia/Bangkok)
+
+PASS: Evidence script parses
+PASS: Rebuilt evidence is identical
+PASS: Reported automation suites remain 88/88, 8/8, 8/8 and 8/8
+PASS: Historical automation results retain their 12 November date and evidence level
+PASS: All 23 manual cases are recorded as executed, with 27 November team confirmation
+PASS: Manual execution completion has not been converted into invented pass/fail counts
+PASS: 16/16 Testing work items are Done
+PASS: Testing effort remains 54 hours
+PASS: All 52 translated cases remain available
+PASS: Original archived case statuses remain 24 Passed / 28 Pending
+PASS: Before/after traceability figures are unchanged
+PASS: Unavailable defect rate and manual pass count remain explicitly unknown
+PASS: Source hash verified: docs/project/data/azure-devops-2026-11-30.tsv
+PASS: Source hash verified: TEST_SUMMARY_13112026_SumTalk_v2.xlsx
+PASS: Source hash verified: docs/testing/sprint3-test-cases.md
+PASS: Source hash verified: docs/project/04-quality-and-test.md
+PASS: Source hash verified: docs/project/06-project-closure-report.md
+PASS: Clean LaTeX compilation: report/build/final-qc-preview.log
+PASS: Clean LaTeX compilation: slides/build/qc-slides.log
+PASS: Export matches build: qc-report.pdf
+PASS: qc-report.pdf: 25 pages
+PASS: Export matches build: qc-slides.pdf
+PASS: qc-slides.pdf: 6 pages
+PASS: Slide summary shows reconciled figures and N/A for the product defect rate
+PASS: Archived 46.2% workbook completeness is no longer the main presentation headline
+PASS: Handoff and speaker-note links resolve
+PASS: git diff --cached --check (all deliverable files staged)
+VISUAL: Reviewed all 25 report pages after rebuilding; reviewed revised slides 2 and 3. Other slides retain their established layout.
+SCOPE: Main presentation uses dated automation outcomes, 23/23 team-reported manual execution completion and 16/16 Done Testing work items.
+PRESERVED: Archived workbook case outcomes and original source evidence were not rewritten.
+LIMIT: Manual case-level pass/fail counts, product defect rate, MTTR and DRE remain unavailable.
+LIMIT: No fresh application, browser, desktop or real-model tests were performed during this documentation reconciliation.
+LIMIT: The instructor name still needs to be supplied by the report compiler.
+PASS: Generated CSV files use LF endings; parsed cell contents are unchanged and regeneration is reproducible.
