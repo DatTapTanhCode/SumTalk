@@ -1,0 +1,17 @@
+﻿id,type,sprint,state,who,title,parent,task_sp,story_sp,effort,oe,cw,rw,activity,efftype,scope,astart,aend,act,closed,tags,created
+11,Task,Sprint 1,Done,NHẬT,Prepare benchmark dataset,9,4,,,,8,,Testing,Delivery,In Scope,2026-09-11,2026-09-11,,2026-10-08,sprint-1,2026-09-18
+13,Task,Sprint 1,Done,HÀO,Run AI model benchmark,9,3,,,,3,,Testing,Delivery,In Scope,2026-09-13,2026-09-13,,2026-10-08,sprint-1,2026-09-18
+14,Task,Sprint 1,Done,SƠN,Compare results and select suitable models,9,3,,,,2,,Testing,Delivery,In Scope,2026-09-11,2026-09-30,2026-09-25,2026-10-08,sprint-1,2026-09-18
+25,Task,Sprint 2,Done,NHẬT,Test recording on Chrome / Edge / Firefox,20,2,,,2,2,,Testing,Delivery,In Scope,2026-09-26,2026-09-26,,2026-10-08,sprint-2,2026-10-07
+41,Task,Sprint 2,Done,NHẬT,Measure live latency and fix issues,37,8,,,6,8,,Testing,Delivery,In Scope,2026-09-28,2026-09-30,,2026-10-08,sprint-2,2026-10-07
+66,Task,Sprint 3,Done,ĐĂNG,Evaluate translation quality on EN / VI / mixed samples,60,,,,4,4,,Testing,Delivery,In Scope,2026-10-22,2026-10-26,2026-10-23,2026-10-26,sprint-3,2026-10-07
+72,Task,Sprint 3,Done,ĐĂNG,Evaluate summary quality on sample meetings,67,,,,3,3,,Testing,Delivery,In Scope,2026-10-22,2026-10-26,2026-10-23,2026-10-26,sprint-3,2026-10-07
+77,Task,Sprint 4,Done,ĐĂNG,Access control tests,73,,,,3,3,,Testing,Delivery,In Scope,2026-11-09,2026-11-10,2026-11-09,2026-11-12,sprint-4,2026-10-07
+83,Task,Sprint 5,Done,ĐĂNG,Test action items on sample meetings,79,,,,2,2,,Testing,Delivery,In Scope,,,2026-11-16,2026-11-18,carry-over; sprint-4; sprint-5,2026-10-07
+87,Task,Sprint 4,Done,ĐĂNG,Measure live translation latency,84,,,,2,2,,Testing,Delivery,In Scope,2026-11-09,2026-11-09,2026-11-09,2026-11-12,sprint-4,2026-10-07
+99,Task,Sprint 3,Done,ĐĂNG,Test the summary feature end to end against the acceptance criteria,67,,,,3,4,,Testing,Delivery,In Scope,2026-10-23,2026-10-30,2026-10-23,2026-10-30,sprint-3,2026-10-23
+100,Task,Sprint 3,Done,ĐĂNG,Test transcript translation end to end against the acceptance criteria,60,,,,3,3,,Testing,Delivery,In Scope,2026-10-23,2026-10-30,2026-10-23,2026-10-30,sprint-3,2026-10-23
+105,Task,Sprint 4,Done,ĐĂNG,Test transcript editing end to end against the acceptance criteria,101,,,,2,3,,Testing,Delivery,In Scope,2026-11-11,2026-11-12,2026-11-11,2026-11-12,sprint-4,2026-11-03
+109,Task,Sprint 4,Done,ĐĂNG,Sprint 4 regression test of all features before the review,,,,,3,3,,Testing,Delivery,In Scope,2026-11-12,2026-11-12,2026-11-12,2026-11-12,sprint-4,2026-11-03
+120,Task,Sprint 5,Done,ĐĂNG,Test meeting sharing end to end against the acceptance criteria,114,,,,2,2,,Testing,Delivery,In Scope,,,2026-11-18,2026-11-26,sprint-5,2026-11-13
+125,Task,Sprint 5,Done,ĐĂNG,Test organizing meetings end to end against the acceptance criteria,115,,,,2,2,,Testing,Delivery,In Scope,,,2026-11-18,2026-11-26,sprint-5,2026-11-13

@@ -1,0 +1,9 @@
+﻿feature,total,passed,failed,pending
+1. Ghi âm cuộc họp,5,2,0,3
+2. Tải file ghi âm lên,5,3,0,2
+3. Chữ hiện trực tiếp khi đang nói,4,4,0,0
+4. Tóm tắt cuộc họp,11,2,0,9
+5. Dịch biên bản,12,3,0,9
+6. Ứng dụng máy tính (desktop),6,6,0,0
+7. Bản web & lưu trữ đám mây,5,4,0,1
+8. Thiết bị khác & người dùng thật,4,0,0,4

@@ -1,0 +1,250 @@
+% Chapter 6, Sections 6.1--6.3. Author: Trần Hải Đăng, QC, 2352254.
+% Quantitative sources: data/qc/, rebuilt by tools/qc_evidence.py.
+\section{Quality Plan and ISO 9126 Criteria}
+\label{sec:qc-quality-plan}
+
+\textbf{Finding:} SumTalk uses multiple testing layers and records \textbf{54 Testing hours}, or
+\textbf{20.6\%} of 262 recorded task hours. Available evidence shows improved AC-to-test traceability,
+but does not establish that the product is defect-free or meets every AI quality target.
+
+\subsection{Assessment basis and scope}
+The plan uses the six product-quality characteristics of ISO/IEC 9126-1:2001 as required by the course
+report. ISO has withdrawn this standard; the team uses it as a classification framework and
+\textbf{does not claim ISO certification}. Standard information is available at
+\url{https://www.iso.org/standard/22749.html} (accessed 1 December 2026).
+Specific targets come from SRS Section 2 and the Quality \& Test Document. No aggregate ISO score is invented.
+
+Table~\ref{tab:qc-iso} summarizes the criteria and evidence to retain.
+\begin{table}[htbp]
+\centering\caption{Applying the ISO 9126 model to SumTalk}\label{tab:qc-iso}\small
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}LL@{}}
+\toprule
+\thead{Attribute} & \thead{Test criteria} & \thead{Measurement and evidence limits} \\
+\midrule
+Functionality & Recording/upload, transcription, summary, translation and export meet AC; access checks match deployment configuration & pytest API tests, E2E and BA reference comparisons. No real-model Vietnamese WER or chrF++ logs establish language quality. \\
+Reliability & No lost chunks offline; jobs retry, time out and recover; closing the desktop app stops its backend & Offline, recovery and failure/retry tests; monitor done/failed states. No uptime or MTBF time series is available. \\
+Usability & Responsive down to 360 px; clear controls and recovery messages; transcript synchronized with audio & Manual mobile checks, S-11/T-06 and E2E. No satisfaction survey or SUS score is available. \\
+Efficiency & Live latency $\leq$3--5 s; one-hour file $\leq$10 min on GPU; first result $\leq$10 s; startup $\leq$10 s & 12 November performance records on i7-13620H/RTX 4050. An 11.6-minute file does not replace a full 60-minute measurement. \\
+Maintain-\newline ability & Regression tests, lint and type checks; separate STT, LLM and storage modules & pytest, ruff, TypeScript and review after fixes. No coverage percentage or MTTR measurement is available. \\
+Portability & Chrome/Edge, Windows desktop; local/remote and Docker configurations & Browser/Electron Playwright and smoke tests on the release artifact. Firefox/Safari/mobile need manual checks; iOS has a screen-lock limitation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Quality gates: Entry, Implementation and Exit}
+\begin{itemize}
+  \item \textbf{Entry:} the story meets the DoR in Section 3.4; a runnable build, data and environment
+        are available; the test inventory covers AC, risks and relevant NFRs. QC records the commit,
+        browser/OS and use of a real model or mock.
+  \item \textbf{Implementation:} Dev runs unit/API tests and reviews code; QC performs E2E, exploratory
+        and regression testing appropriate to the change. Defects include an ID, severity, reproduction
+        steps, actual/expected results, build, evidence and related story. Fixes undergo retesting and
+        regression testing. Critical/High defects block release.
+  \item \textbf{Exit:} all high-priority tests have run; at least 95\% of executed cases pass; all
+        mandatory AC pass; no Critical/High defects remain open; the PO decides how to address or
+        accept remaining defects. Attach the Test Summary, packaged/web smoke results and release
+        notes. The PO/Sponsor makes the release decision.
+\end{itemize}
+Requiring every mandatory AC to pass prevents a high overall pass rate from concealing a broken main
+flow. These gates consolidate the proposed report checklist; historical evidence is assessed separately
+in Section 6.3.
+
+\subsection{Defect severity and responsibilities}
+Critical defects include data loss, inability to run the app or data exposure; they require immediate
+action and block release. High defects break a main function without a workaround; fix them within the
+sprint and retest before release. Medium defects have a workaround, with timing decided by the PO.
+Low defects concern presentation or wording and enter the backlog. QC records and verifies defects;
+Dev investigates and fixes them; the BA clarifies AC; the SM tracks impediments; and the PO decides
+priority and risk acceptance.
+
+\section{Testing Strategy}
+\label{sec:qc-strategy}
+
+\textbf{Decision:} use mocks for fast, repeatable checks of application behavior, and real models with
+reference samples to assess language quality. Mock results do not establish WER, summary accuracy or
+translation quality. Table~\ref{tab:qc-strategy} describes each testing layer.
+
+\begin{table}[htbp]
+\centering\caption{Testing layers, responsibilities and timing}\label{tab:qc-strategy}\small
+\begin{tabularx}{\linewidth}{@{}P{2.2cm}LP{3.9cm}@{}}
+\toprule
+\thead{Layer} & \thead{Scope and repository examples} & \thead{Owner / timing} \\
+\midrule
+Unit & LocalAgreement, STT parsing, transcript splitting, JSON parsing, map-reduce and retaining same-language segments; \path{backend/tests/test_ai_summary.py}, \path{test_ai_translation.py}, \path{test_live_commit.py} & Dev; when logic changes and before merge. \\
+Integration & FastAPI with a temporary DB, fake STT, mock LLM and S3 moto; APIs, exports, retry, auth and sharing; \path{test_summary_translation_api.py}, \path{test_meeting_sharing.py} & Dev and QC; each relevant integrated build. \\
+E2E & Chrome/Edge with a WAV microphone source; recording, offline and upload; \path{frontend/e2e/sumtalk.spec.ts}, \path{sprint3.spec.ts}, \path{library-sharing.spec.ts} & QC; at sprint end and after main-flow changes. \\
+Desktop & Playwright Electron: window startup, microphone, loopback and clean shutdown; \path{desktop/scripts/smoke-test.js} & Desktop Dev/QC; source and packaged builds before release. \\
+Manual / UAT & 52 workbook cases; 23 summary/translation cases; mobile, UI, terminology and fabricated facts; additional Sprint 5 cases & QC, BA and users; at sprint end and before acceptance. \\
+Performance & Live latency; upload-to-Done and first-result times; app startup; retain configuration and measurement counts & STT Dev/QC; when the model, engine or pipeline changes. \\
+AI quality & EN/VI WER, mixed-language preservation, ROUGE-L, decision coverage, chrF++, BLEU and terminology; check people, numbers, dates and decisions & QC and BA; real models and reference samples after prompt/model changes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Test data and execution design}
+Each story needs main-flow, boundary and failure cases: invalid/corrupted/oversized files, silent audio,
+network loss, job failure and retry, unavailable transcripts, regeneration confirmation, Unicode export
+and SRT. Sharing adds revoked links, read-only pages and optional audio. Search adds tags, inclusive
+date boundaries, sorting and empty results. Details are in Appendix B and the accompanying data files.
+
+AI datasets must include English, Vietnamese and mixed-language samples, verified transcripts and BA
+reference answers. WER is $(S+D+I)/N$ after agreeing text normalization. The SRS thresholds are EN
+$\leq$10\%, VI $\leq$15\% and mixed-language preservation $\geq$95\%. Summaries must contain no serious
+fabricated facts. ROUGE-L and decision coverage support review but do not detect every hallucination;
+chrF++ and BLEU do not replace semantic review. The SRS has no agreed chrF++ threshold, so it cannot yet
+serve as a formal pass/fail gate.
+
+Samples currently in \path{backend/scripts/eval_samples/} are synthetic.
+Running \path{eval_summary.py} or \path{eval_translation.py} with \texttt{--mock} verifies the evaluation
+tool only. The repository contains no real-model logs from which to report language scores for
+ tasks \#66 and \#72.
+
+\subsection{Reproduction and evidence retention}
+In the backend directory, run \texttt{python -m pytest} and
+\texttt{python -m ruff check app tests scripts} in an environment with requirements-dev installed.
+In the frontend directory, run \texttt{npm run typecheck} and \texttt{npm run build} separately,
+then Playwright against the correctly configured server; Sprint 3 requires \texttt{AI\_MOCK=true}.
+Run desktop smoke tests with \texttt{npm test}, adding \texttt{-- --packaged} for the packaged artifact.
+
+Each run records its build/commit, timestamp and timezone, OS/browser, configuration with secrets
+redacted, dataset/model, command, exit code, passed/failed/skipped counts and artifacts. Unexecuted
+cases remain Not Run or Blocked with a reason; a Done task or existing test code does not make a case Passed.
+
+\section{Test Execution Summary and Defect Analytics Across Sprints}
+\label{sec:qc-execution}
+
+\textbf{Finding at the report cutoff:} the closure report dated 27 November confirms that
+\textbf{all 23 summary/translation manual cases were executed}. The 30 November board snapshot
+records \textbf{16/16 Testing tasks Done} and \textbf{54 Testing hours}. These are execution and
+workflow completion measures, not a claim that every case passed. Historical automation results
+and the earlier workbook snapshot are retained with their own dates.
+
+\subsection{Summary for the final presentation}
+Table~\ref{tab:qc-release-summary} separates pass results from execution completion and work-item
+completion. This dated summary should be used in the main presentation; the 13 November workbook
+is an archived case inventory rather than the final execution position.
+\begin{table}[H]
+\centering\caption{Quality evidence available at the 1 December 2026 cutoff}\label{tab:qc-release-summary}\small
+\begin{tabularx}{\linewidth}{@{}LP{2.1cm}P{2.2cm}P{4.4cm}@{}}
+\toprule
+\thead{Measure} & \thead{Result} & \thead{Source date} & \thead{Meaning / evidence level} \\
+\midrule
+Backend automation & 88/88 & 12 Nov & Passed, reported in document 04 \\
+Desktop source smoke & 8/8 & 12 Nov & Passed, reported in document 04 \\
+Desktop packaged smoke & 8/8 & 12 Nov & Passed, reported in document 04 \\
+Local Docker checks & 8/8 & 12 Nov & Passed locally, document 04 \\
+Summary/translation manual cases & 23/23 & 27 Nov & Executed, team confirmation in document 06; pass count not supplied \\
+Testing tasks & 16/16 & 30 Nov & Done on the board; workflow completion \\
+Product defect rate & N/A & 30 Nov & No usable defect history in the export \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The 23-case execution completion rate is $23/23=100\%$, while the manual case pass rate remains
+unavailable. Do not combine different suites or dates into a single test total. Machine-readable
+values, dates and qualifications are retained in \path{data/qc/release_quality_summary.csv}.
+
+\subsection{Sources and reconciliation}
+\begin{itemize}
+  \item \textbf{QA on 12--13 November:} document 04 records automation and performance results;
+        workbook v2 retains case-level status and takes precedence over v1 where they differ.
+        V1 reports 52/52 Passed, whereas v2 marks cases needing reruns or awaiting execution.
+        This corrects reporting quality; it does not show deterioration in the product.
+  \item \textbf{Board on 30 November:} \path{data/azure-devops-2026-11-30.tsv} supplies task status,
+        hours and story traceability. Workbook sprint labels are legacy requirement groupings:
+        recording is labeled Sprint 1 there, while story \#20 belongs to Sprint 2 on the board.
+        These fields must not be conflated.
+  \item \textbf{Closure confirmation on 27 November:} document 06, Section 3.0, confirms completion
+        of E2E checks, 23 QC cases and AWS deployment. This is a team-level confirmation, without
+        case-level actual results and logs superseding the workbook. Document 06 schedules final
+        acceptance minutes for 3 December 2026; they cannot be treated as signed at the 1 December cutoff.
+\end{itemize}
+
+\subsection{Effort and work-item status}
+Table~\ref{tab:qc-sprints} shows Testing tasks by sprint. These hours include Dev/BA work classified as
+Activity=Testing and are not the QC member's personal total.
+\begin{table}[htbp]
+\centering\caption{Testing by sprint, Azure Boards snapshot of 30 November 2026}\label{tab:qc-sprints}\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\thead{Sprint} & \thead{Tasks Done/total} & \thead{Estimate (h)} & \thead{Actual (h)} & \thead{Stories with tests} \\
+\midrule
+1 & 3/3 & -- & 13 & 1/3 \\
+2 & 2/2 & 8 & 10 & 2/5 \\
+3 & 4/4 & 13 & 14 & 2/2 \\
+4 & 4/4 & 10 & 11 & 3/3 \\
+5 & 3/3 & 6 & 6 & 3/3 \\
+\midrule
+\textbf{Total} & \textbf{16/16} & \textbf{37 (S2--S5)} & \textbf{54} & \textbf{11/16} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Sprint 1 lacks estimates, so missing values must not be treated as zero when calculating variance.
+For Sprints 2--5, actual Testing effort is 41 hours against 37 estimated hours, an overrun of 10.8\%.
+Đăng completes 11 Testing tasks across Sprints 3--5, totaling 31 hours; his total across all task types
+is 47 hours, including development in Sprints 1--2. Story \#79 moves from Sprint 4 to Sprint 5; the table
+uses the snapshot's final assignment and does not imply that all effort occurred during Sprint 5.
+
+\subsection{Archived case-level results: 13 November}
+Overall statuses are cached values in workbook v2's sheet \emph{Danh sách kiểm thử} (test case list),
+summarized in Table~\ref{tab:qc-cases}. The original CSV retains automated/manual results, notes and
+source rows; its English companion translates the text without changing evidence or outcomes.
+\begin{table}[htbp]
+\centering\caption{Test cases in workbook v2, snapshot of 13 November 2026}\label{tab:qc-cases}\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\thead{Feature group} & \thead{Total} & \thead{Passed} & \thead{Failed} & \thead{Pending} \\
+\midrule
+Recording & 5 & 2 & 0 & 3 \\
+Upload & 5 & 3 & 0 & 2 \\
+Live transcript & 4 & 4 & 0 & 0 \\
+Summary & 11 & 2 & 0 & 9 \\
+Translation & 12 & 3 & 0 & 9 \\
+Desktop & 6 & 6 & 0 & 0 \\
+Web and cloud & 5 & 4 & 0 & 1 \\
+Other devices and UAT & 4 & 0 & 0 & 4 \\
+\midrule
+\textbf{Total} & \textbf{52} & \textbf{24} & \textbf{0} & \textbf{28} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+In this archived snapshot, the proportion with a Passed/Failed outcome is $24/52=46.2\%$; the pass rate among cases with an outcome
+is $24/(24+0)=100\%$. The denominators answer different questions: the latter does not establish that
+the exit gate is met, because 28 cases are Pending and priorities are not fully classified. Of the
+23 Summary/Translation cases, five are Passed and 18 Pending. Done tasks \#99/\#100 do not justify
+changing these to 23 Passed cases. The later closure report confirms all 23 manual cases were
+executed, but supplies no per-case outcomes. Therefore, 46.2\% describes historical workbook
+documentation completeness and must not be presented as the final execution rate or release pass rate.
+
+Document 04 also reports 88/88 pytest tests, desktop source smoke 8/8, desktop packaged smoke 8/8 and
+eight local Docker checks Passed as of 12 November. These are historical claims from that document,
+not new executions during report preparation. They must not be added to the 52 cases: the suites and
+workbook use different counting units and overlap in scope.
+
+\subsection{Performance and inference limits}
+Document 04, Section 2.3, records mean live sentence-commit latency of 1.93 s and a maximum of 2.31 s.
+An 11.6-minute file takes 17.8 s remotely and 56.7 s on the local GPU; first results appear after 3.1 s
+and 4.6 s respectively; app startup takes 1.4--1.9 s. For 696 s of audio, realtime factors are
+$696/17.8=39.1$ and $696/56.7=12.3$. These compare two processing configurations,
+\textbf{not performance before and after an improvement}. Percentiles, repeated trials and concurrent
+load results are unavailable. One 11.6-minute sample does not establish an SLA or performance for
+every one-hour file.
+
+\subsection{Defect analytics and quality decision}
+The snapshot has zero Bug work items, although the taskboard has a Bug Fix column. There is no
+opened/closed history, severity distribution, reopening history or post-release defect log. Actual
+defect count, defect reduction, MTTR and defect removal efficiency (DRE) are therefore
+\textbf{undetermined}. DRE is the number of defects found before release divided by the total found
+before and after release. Do not plot a decreasing defect curve from zeros or present illustrative
+numbers as actual results.
+
+The four documented limitations L-01--L-04 are: the iOS microphone stopping on screen lock (Medium),
+an unsigned installer (Low), coarse block-level language detection with public remote services (Low),
+and live text splitting during long uninterrupted sentences (Low). They are documented limitations,
+not quantified Bugs closed on the board.
+
+\textbf{Assessment at 1 December 2026:} the team confirms completion of the final checks in document 06;
+however, detailed repository evidence remains insufficient for QC to verify every exit condition
+independently. Before acceptance, attach new E2E logs, actual results for the 23 QC cases, real-model
+quality results and confirmation of no open Critical/High defects, and reconcile the two Sprint 5
+story states. This concerns evidence completion and the owners' decision; it does not assert that
+the checks confirmed by the team never occurred.

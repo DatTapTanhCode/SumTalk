@@ -1,0 +1,165 @@
+% QC slides: Part 2 (frames 1--3), Part 3 (frames 4--5), Q&A (frame 6).
+% Build in this folder: latexmk -pdf -outdir=build qc-slides.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,booktabs,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{143C6E}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{amber}{HTML}{D99020}
+\definecolor{slate}{HTML}{61738A}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{fg=white,bg=teal}
+\setbeamercolor{block body}{fg=navy,bg=teal!6}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hspace{0.5cm}\scriptsize SumTalk / QC · Trần Hải Đăng · 01/12/2026\hfill\insertframenumber/\inserttotalframenumber\hspace{0.5cm}\vspace{0.2cm}}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\newcommand{\source}[1]{\par\vspace{0.15cm}{\tiny\color{slate}Source: #1\par}}
+\title{SumTalk -- Quality \& Defect Analytics}
+\author{Trần Hải Đăng -- 2352254 -- QC}
+\date{01/12/2026}
+\begin{document}
+
+\begin{frame}{Part 2 · Quality: checks based on risk and AC}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\begin{block}{Entry}
+\small Measurable AC; reference data; a testable build and environment.
+\end{block}
+\column{0.31\textwidth}
+\begin{block}{Implementation}
+\small Unit/API $\rightarrow$ E2E $\rightarrow$ manual/real AI; defects have evidence and retests.
+\end{block}
+\column{0.31\textwidth}
+\begin{block}{Exit}
+\small Run all high-priority cases; meet mandatory AC; no open Critical/High defects; PO acceptance.
+\end{block}
+\end{columns}
+\vspace{0.25cm}
+\textbf{ISO 9126:} functionality · reliability · usability · efficiency · maintainability · portability.
+\vspace{0.25cm}
+\begin{itemize}
+\item Mocks test behavior; real models assess content accuracy.
+\item Type checking and Vite build are separate steps in this repository.
+\end{itemize}
+\source{QC report §3.4, §6.1--6.2; SRS §2; ISO/IEC 9126-1:2001 (academic framework, no certification).}
+\end{frame}
+
+\begin{frame}{Part 2 · Execution completed; results retain their source dates}
+\begin{columns}[T]
+\column{0.40\textwidth}
+{\fontsize{34}{38}\selectfont\color{teal}23/23}\par
+\large manual cases executed\par\vspace{0.25cm}
+\small Summary and translation\par
+Team confirmation: 27 Nov\par\vspace{0.2cm}
+\scriptsize Execution completion is 100\%.\par
+A per-case pass count was not supplied.
+\column{0.56\textwidth}
+\begin{block}{Reported automation results · 12 Nov}
+\small
+\begin{tabular}{@{}lr@{}}
+Backend tests & 88/88 Passed \\
+Desktop source smoke & 8/8 Passed \\
+Desktop packaged smoke & 8/8 Passed \\
+Local Docker checks & 8/8 Passed
+\end{tabular}
+\end{block}
+\small These are historical reported results,\par not fresh executions for this report.
+\end{columns}
+\vspace{0.3cm}
+\small The 13 Nov workbook is retained as an archive; it is not the final execution rate.
+\source{Document 04 §2.2 (12 Nov); document 06 §3.0, M3 (27 Nov); data/qc/release\_quality\_summary.csv.}
+\end{frame}
+
+\begin{frame}{Part 2 · 54 Testing hours and measurement limits}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=22pt,width=7.4cm,height=4.8cm,ymin=0,ymax=17,
+  symbolic x coords={S1,S2,S3,S4,S5},xtick=data,ylabel={Testing hours},
+  nodes near coords,ymajorgrids=true,grid style={gray!15},enlarge x limits=0.15]
+\addplot[fill=teal,draw=none] coordinates {(S1,13) (S2,10) (S3,14) (S4,11) (S5,6)};
+\end{axis}
+\end{tikzpicture}
+\column{0.44\textwidth}
+\begin{block}{16/16 Testing tasks Done}
+\small 54/262 hours = 20.6\% of recorded effort.\par
+A Done task is not a case-level outcome.
+\end{block}
+\vspace{0.1cm}
+\textbf{Product defect rate: N/A}\par
+\small The export has no usable defect history; defect reduction, MTTR and DRE cannot be calculated.\par\vspace{0.2cm}
+\small QC \#120/\#125 are Done; stories \#114/\#115 remain In Progress in the snapshot.
+\end{columns}
+\source{Azure Boards, 30 Nov 2026; data/qc/sprint\_quality.csv and testing\_tasks.csv. Hours use snapshot sprint assignments.}
+\end{frame}
+
+\begin{frame}{Part 3 · Testing traceability improves from Sprint 3}
+\begin{columns}[c]
+\column{0.65\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=18pt,width=9.1cm,height=5.3cm,ymin=0,ymax=120,
+  symbolic x coords={AC,Testing,E2E against AC},xtick=data,ylabel={Share of stories (\%)},
+  tick label style={font=\small},nodes near coords,point meta=explicit symbolic,
+  legend style={at={(0.5,-0.2)},anchor=north,legend columns=2,font=\small},
+  ymajorgrids=true,grid style={gray!15},enlarge x limits=0.23]
+\addplot[fill=slate!45,draw=none] coordinates {(AC,0)[0/8] (Testing,37.5)[3/8] (E2E against AC,0)[0/8]};
+\addplot[fill=teal,draw=none] coordinates {(AC,100)[8/8] (Testing,100)[8/8] (E2E against AC,62.5)[5/8]};
+\legend{S1--S2,S3--S5}
+\end{axis}
+\end{tikzpicture}
+\column{0.31\textwidth}
+{\fontsize{29}{33}\selectfont\color{teal}+62.5}\par
+\large percentage points\par\vspace{0.2cm}
+\small stories with a Testing task\par\vspace{0.3cm}
+\scriptsize Eight stories per period.\par
+Measures task presence on the board, not code coverage or defect reduction.
+\end{columns}
+\source{data/qc/before\_after.csv and story\_traceability.csv; story \#79 counted once in Sprint 5.}
+\end{frame}
+
+\begin{frame}{Part 3 · Evidence of actions and next steps}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{block}{Observed on the board}
+\begin{itemize}
+\small
+\item BA separates AC/reference work: \#95, \#96 from Sprint 3.
+\item QC separates AI evaluation and E2E: \#66, \#72, \#99, \#100.
+\item Sprint 4 regression: \#109, three hours, Done.
+\end{itemize}
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Proposed next cycle}
+\begin{itemize}
+\small
+\item QC/Dev record separate Bugs, severity and retest timestamps.
+\item QC retains run IDs, builds, actual results and artifacts.
+\item Đạt reconciles minutes; BA/PO agree AI thresholds and DoD.
+\end{itemize}
+\end{block}
+\end{columns}
+\vspace{0.35cm}
+\textbf{Takeaway:} traceability improved measurably; defect reduction needs more evidence.
+\source{QC report §7.2/§7.4; Azure Boards, 30 Nov. Đạt must reconcile retrospective causes with the minutes.}
+\end{frame}
+
+\begin{frame}{Q\&A · Results and strength of evidence}
+\small
+\begin{description}
+\item[100\% of what?] 23/23 manual cases executed, team-reported on 27 Nov. Execution completion is distinct from the pass rate.
+\item[Zero defects?] Zero separate Bug records; insufficient evidence to establish zero defects.
+\item[AI quality?] Mocks test behavior; WER, chrF++ and content accuracy require real models and references.
+\item[Accepted?] Document 06 confirms final checks; the 3 Dec minutes are later than the 1 Dec report cutoff.
+\item[Reproduce?] Run \texttt{python3 docs/project/tools/qc\_evidence.py}; CSV retains source rows and the manifest records SHA-256 hashes.
+\end{description}
+\vspace{0.2cm}
+\textbf{Deliverables:} LaTeX/PDF report · 52 detailed cases · evidence CSVs · slides and notes.
+\source{QC report §6.3, Appendix B; docs/project/06-project-closure-report.md §3.0.}
+\end{frame}
+\end{document}

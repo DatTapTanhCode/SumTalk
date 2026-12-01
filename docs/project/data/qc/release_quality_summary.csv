@@ -1,0 +1,7 @@
+﻿metric,numerator,denominator,unit,measure,passed,failed,evidence_date,evidence_kind,source,source_section,qualification
+Backend automation,88,88,automated tests,pass_count,88,0,2026-11-12,historical_reported_result,docs/project/04-quality-and-test.md,2.2,Reported in document 04; not freshly rerun
+Desktop source smoke,8,8,smoke checks,pass_count,8,0,2026-11-12,historical_reported_result,docs/project/04-quality-and-test.md,2.2,Reported in document 04; not freshly rerun
+Desktop packaged smoke,8,8,smoke checks,pass_count,8,0,2026-11-12,historical_reported_result,docs/project/04-quality-and-test.md,2.2,Reported in document 04; not freshly rerun
+Local Docker deployment,8,8,deployment checks,pass_count,8,0,2026-11-12,historical_reported_result,docs/project/04-quality-and-test.md,2.2,Reported in document 04; not freshly rerun
+Summary and translation manual execution,23,23,manual cases,execution_completion,,,2026-11-27,team_reported_completion,docs/project/06-project-closure-report.md,"3.0, M3",Execution completed; case-level pass/fail counts not supplied
+Testing task completion,16,16,work items,task_completion,,,2026-11-30,board_snapshot,docs/project/data/azure-devops-2026-11-30.tsv,Activity=Testing,Task completion is not case-level acceptance

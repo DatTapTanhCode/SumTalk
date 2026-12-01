@@ -1,0 +1,53 @@
+{
+  "as_of": "2026-12-01",
+  "board_snapshot": "2026-11-30",
+  "workbook_snapshot": "2026-11-13",
+  "sources": [
+    {
+      "path": "docs/project/data/azure-devops-2026-11-30.tsv",
+      "sha256": "0aee5bf3c1fd267989911f52b6159123d7bb396ebb4411bafa78176f1dcaeb4b"
+    },
+    {
+      "path": "TEST_SUMMARY_13112026_SumTalk_v2.xlsx",
+      "sha256": "577a8ecb087ad9dc9f313e2119453de92594ab7c3be5e5d6ecd6c51cd5994e25"
+    },
+    {
+      "path": "docs/testing/sprint3-test-cases.md",
+      "sha256": "6d2e83fa79e9a82ca784b7638f3cadb33aedb9043f9041b5b140136539176ac9"
+    },
+    {
+      "path": "docs/project/04-quality-and-test.md",
+      "sha256": "4bd6fb99ac4288a2f5b6d1e8619a76bb9e75bbeaf3485445b89ec9daa0941863"
+    },
+    {
+      "path": "docs/project/06-project-closure-report.md",
+      "sha256": "16d7859f788a561b8e4079f82aa85a032f0b3e1ef80159b8cf48ce17f86a2c84"
+    }
+  ],
+  "workbook_cases": 52,
+  "workbook_status_counts": {
+    "Đang chờ": 28,
+    "Đạt": 24
+  },
+  "testing_tasks": 16,
+  "testing_hours": 54.0,
+  "total_task_hours": 262.0,
+  "bugs_recorded": 0,
+  "ac_numbering_warnings": 6,
+  "manual_cases_execution_completed": 23,
+  "manual_case_pass_count": null,
+  "defect_rate": null,
+  "translation": {
+    "language": "en",
+    "path": "docs/project/tools/qc_case_translations.en.json",
+    "sha256": "ee39cdbd9c5f3c78d2b156ca0f786f3e981a753aac58c9f8e3b6afb50975ede0",
+    "note": "English display text; original evidence CSV, workbook and board export are retained."
+  },
+  "limitations": [
+    "No new application tests were executed by this extraction.",
+    "Workbook sprint names are legacy requirement labels; board sprint is authoritative for work allocation.",
+    "A Done testing task is not a case-level pass log.",
+    "Zero Bug work items does not prove zero defects; defect rate, MTTR and DRE are unavailable.",
+    "Closure report contains later team confirmation, not per-case execution evidence."
+  ]
+}

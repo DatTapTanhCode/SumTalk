@@ -1,0 +1,47 @@
+% Build from this folder: latexmk final-qc-preview.tex
+\documentclass[12pt,a4paper]{report}
+\usepackage{sumtalk-report}
+\input{sumtalk-info}
+\usepackage{qc-english}
+\newcommand{\DocTitle}{FINAL REPORT -- QC SECTIONS}
+\newcommand{\DocTitleNormal}{Final Report -- QC Sections}
+\newcommand{\DocTitleEn}{Quality Planning, Testing and Continuous Improvement}
+\newcommand{\DocRunningTitle}{Final Report -- QC Sections}
+\newcommand{\DocCode}{SUMTALK-FINAL-QC}
+\newcommand{\DocVersion}{1.1 -- 1 December 2026 (reconciled summary)}
+\newcommand{\DocStatus}{QC content complete; pending BA, Class SM and PO reconciliation}
+\newcommand{\DocAuthor}{Trần Hải Đăng -- 2352254 (QC)}
+\newcommand{\DocReviewers}{Võ Hoàng Sơn (BA), Đỗ Thành Đạt (Class SM), Product Owner}
+\newcommand{\DocReaders}{Project team}
+\newcommand{\CoverDate}{HO CHI MINH CITY, DECEMBER 2026}
+\hypersetup{pdftitle={SumTalk -- QC report by Trần Hải Đăng},pdfauthor={Trần Hải Đăng}}
+\begin{document}
+\makereportcover
+\chapter*{Document Information}\addcontentsline{toc}{chapter}{Document Information}
+\docinfotable
+\noindent Scope from \path{operation/task-assignment.md}: Section 3.4; Sections 6.1--6.3;
+QC input to Section 7.2; the quality contribution to Section 7.4; and Appendix B.
+QC slides for Parts 2 and 3 are supplied separately. Content cutoff: 1 December 2026;
+board snapshot: 30 November; workbook snapshot: 13 November. Historical figures are not fresh test
+results. This work validates calculations, provenance and document compilation.
+\tableofcontents
+\listoffigures
+\listoftables
+\setcounter{chapter}{2}
+\chapter{Project Management Approach and Team Organization}
+\setcounter{section}{3}
+\input{final/qc-dor-dod}
+\setcounter{chapter}{5}
+\chapter{Software Quality Assurance and Testing}
+\input{final/qc-ch6}
+\chapter{Retrospective and Continuous Performance Improvement}
+\setcounter{section}{1}
+\section{Input to the Analysis of Issues Across Sprints}
+\input{final/qc-retro-input}
+\setcounter{section}{3}
+\input{final/qc-ch7-impact}
+\appendix
+\setcounter{chapter}{1}
+\chapter{Detailed Test Cases and Raw QA Evidence}
+\input{final/qc-appendix-b}
+\end{document}

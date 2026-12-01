@@ -1,0 +1,56 @@
+% English presentation overrides scoped to the QC preview.
+% Other project reports retain their existing Vietnamese shared style.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qc-english}[2026/12/01 English QC report presentation]
+\babelprovide[import]{english}
+\AtBeginDocument{\selectlanguage{english}\fontencoding{T5}\selectfont\def\encodingdefault{T5}\pagestyle{report}}
+\renewcommand{\CourseName}{SOFTWARE PROJECT MANAGEMENT}
+\renewcommand{\CourseNameNormal}{Software Project Management}
+\renewcommand{\Instructor}{[TO BE PROVIDED: instructor name]}
+\fancypagestyle{report}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \fancyhead[L]{\setstretch{1}%
+    \raisebox{-2pt}{\includegraphics[height=0.95cm]{hcmut.png}}\hspace{0.8em}%
+    \parbox[b]{0.85\textwidth}{\ttfamily\bfseries\small Ho Chi Minh City University of Technology -- VNU-HCM\\
+      Faculty of Computer Science and Engineering}}%
+  \fancyfoot[L]{\ttfamily\footnotesize \CourseNameNormal{} -- \AcademicYear}%
+  \fancyfoot[R]{\ttfamily\footnotesize Page \thepage/\pageref*{LastPage}}}
+\renewcommand{\makereportcover}{%
+  \begin{titlepage}
+  \hypersetup{pageanchor=false}\centering
+  {\large VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\par}
+  {\large HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
+  {\large FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
+  \vspace{1.2cm}\includegraphics[width=4cm]{hcmut.png}\par
+  \vspace{1cm}\rule{0.85\linewidth}{0.5pt}\par
+  \vspace{0.5cm}{\bfseries\Large \CourseName\par}
+  \vspace{0.7cm}{\color{titleblue}\bfseries\huge \MakeUppercase{\ProjectName}\par}
+  \vspace{0.25cm}{\color{titleblue}\bfseries\LARGE \DocTitle\par}
+  \vspace{0.2cm}{\large\itshape \DocTitleEn\par}
+  \vspace{0.5cm}\rule{0.85\linewidth}{0.5pt}\par
+  \vspace{0.8cm}
+  \begin{minipage}{0.85\linewidth}\setstretch{1.3}
+    \textbf{Instructor:} \Instructor\par
+    \textbf{Team members:}
+    \begin{enumerate}[leftmargin=2em]\TeamMembers\end{enumerate}
+  \end{minipage}\vfill
+  {\footnotesize\bfseries \CoverDate\par}
+  \end{titlepage}\hypersetup{pageanchor=true}}
+\renewcommand{\docinfotable}{%
+  \begin{table}[H]\centering
+    \begin{tabularx}{0.95\linewidth}{@{}P{3.2cm}L@{}}
+      \toprule
+      Project & \ProjectName{} -- meeting recording, transcription, summary and translation \\
+      Document & \DocTitleNormal{} \\
+      Document code & \DocCode \\
+      Version & \DocVersion \\
+      Status & \DocStatus \\
+      Author & \DocAuthor \\
+      Reviewers & \DocReviewers \\
+      Audience & \DocReaders \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}}
+\endinput
