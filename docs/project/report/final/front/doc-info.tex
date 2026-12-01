@@ -1,0 +1,31 @@
+% =============================================================================
+%  Báo cáo cuối kỳ - Front matter: Thông tin tài liệu & Lịch sử phiên bản
+%  Người phụ trách: Bùi Đoàn Minh Nhật (Dev) - biên tập trang bìa & mục lục
+%  Ghi chú: Cập nhật \Instructor trong ../sumtalk-info.tex và bảng lịch sử tại đây.
+% =============================================================================
+\chapter*{Thông tin tài liệu}
+\addcontentsline{toc}{chapter}{Thông tin tài liệu}
+\label{chap:doc-info}
+
+\docinfotable
+
+\section*{Lịch sử phiên bản}
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\linewidth}{@{}Q{1.6cm}Q{2.3cm}LP{3.4cm}@{}}
+    \toprule
+    \thead{Phiên bản} & \thead{Ngày} & \thead{Nội dung thay đổi} & \thead{Người thực hiện} \\
+    \midrule
+    0.1 & 01/12/2026 & Khởi tạo khung báo cáo cuối kỳ dạng mô-đun; tích hợp phần SM (Khôi) và phần QC (Đăng) & Trần Phan Đăng Khôi, Trần Hải Đăng, Bùi Đoàn Minh Nhật \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Quy ước trong tài liệu}
+\begin{itemize}
+  \item \canDien[\ldots]: nội dung hoặc số liệu đang chờ thành viên phụ trách hoàn thiện từ các tài liệu 01--06,
+        Azure Boards hoặc biên bản họp.
+  \item Tài liệu tham chiếu chéo giữa các phần bằng \texttt{\textbackslash label} và \texttt{\textbackslash ref}
+        có tiền tố theo chương (ví dụ \texttt{tab:ch2-backlog}, \texttt{fig:ch4-gantt}).
+\end{itemize}
