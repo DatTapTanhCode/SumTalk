@@ -11,7 +11,7 @@ sao lưu lên S3. Thời gian làm lần đầu khoảng 45–60 phút.
 
 ```mermaid
 flowchart LR
-  U["Trình duyệt / app desktop"] -- "HTTPS 443" --> C["Caddy<br/>chứng chỉ tự động"]
+  U["Trình duyệt web"] -- "HTTPS 443" --> C["Caddy<br/>chứng chỉ tự động"]
   subgraph EC2["EC2 (Docker Compose)"]
     C --> A["SumTalk app<br/>FastAPI + web app"]
     A --- V[("Volume /data<br/>SQLite, audio đang xử lý,<br/>model Whisper")]
@@ -27,7 +27,7 @@ flowchart LR
 | EC2                                                | `t3.large` (2 vCPU, 8 GB)                                    | `g4dn.xlarge` (T4 16 GB) hoặc `g6.xlarge` (L4 24 GB)                    |
 | AMI                                                | Ubuntu Server 24.04 LTS                                        | Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04/24.04)            |
 | Speech-to-text                                     | Groq`whisper-large-v3-turbo` (hoặc OpenAI `whisper-1`)    | Whisper`large-v3-turbo` chạy trên GPU của máy                          |
-| Làm engine cho app desktop                        | Không                                                         | Có (`STT_SERVER_API_KEYS`), máy khách không phải tải model           |
+| Làm engine STT dùng chung (/v1)                 | Không                                                         | Có (`STT_SERVER_API_KEYS`), máy khách không phải tải model           |
 | Chi phí máy (ước tính, Singapore, chạy 24/7) | khoảng 75–80 USD/tháng                                      | khoảng 530 USD/tháng (g4dn); bật/tắt theo giờ test thì rẻ hơn nhiều |
 | Chi phí STT                                       | Groq khoảng 0.04 USD/giờ audio, OpenAI khoảng 0.36 USD/giờ | Không tốn thêm                                                            |
 
@@ -45,7 +45,7 @@ Region nên chọn **ap-southeast-1 (Singapore)** vì gần Việt Nam. S3 bucke
    chối (403): tài khoản `datanthan` chưa có quyền ghi vào `DatTapTanhCode/SumTalk`. Chủ repo cần thêm tài khoản
    đó làm collaborator, hoặc đăng nhập đúng tài khoản rồi chạy:
    ```bash
-   git push -u origin feature/sprint3-summary-translation feature/desktop-app feature/streaming-stt feature/aws-deploy
+   git push -u origin feature/sprint3-summary-translation feature/streaming-stt feature/aws-deploy
    ```
 
    Nếu repo private, trên EC2 cần thêm deploy key hoặc personal access token. Cách khác là chép code lên bằng
@@ -162,7 +162,7 @@ nano .env
 | `STT_PROVIDER`                                                                             | A:`remote`; B: `local`                                                 |                                                                         |
 | `STT_BASE_URL`, `STT_API_KEY`, `STT_MODEL`                                             | A:`https://api.groq.com/openai/v1`, key Groq, `whisper-large-v3-turbo` | OpenAI:`https://api.openai.com/v1`, `whisper-1`                     |
 | `LIVE_INTERVAL_SEC`                                                                        | A:`1.5`                                                                  | giảm số request khi ghi live, đỡ tốn tiền và đỡ bị rate limit |
-| `STT_SERVER_API_KEYS`                                                                      | B: một hoặc vài chuỗi ngẫu nhiên, cách nhau dấu phẩy              | để app desktop dùng GPU của server                                  |
+| `STT_SERVER_API_KEYS`                                                                      | B: một hoặc vài chuỗi ngẫu nhiên, cách nhau dấu phẩy              | để máy SumTalk khác dùng GPU của server                            |
 | `STORAGE_BACKEND`, `S3_BUCKET`, `S3_REGION`                                            | `s3`, tên bucket, `ap-southeast-1`                                    |                                                                         |
 | `S3_DB_BACKUP_HOURS`                                                                       | `6`                                                                      | `0` = tắt sao lưu                                                   |
 | `AI_MOCK` / `LLM_BASE_URL` / `LLM_API_KEY` / `SUMMARY_MODEL` / `TRANSLATION_MODEL` |                                                                            | `AI_MOCK=true` để demo không cần LLM                              |
@@ -191,9 +191,9 @@ Kiểm tra trên trình duyệt, mở `https://<SITE_ADDRESS>` rồi đăng nh�
 4. Trên AWS Console → S3: sau khi meeting xong, phải có `sumtalk/meetings/<id>/audio.wav`; nút Play vẫn phát
    được (qua presigned URL).
 
-## 10. (Cấu hình B) Dùng server làm engine cho app desktop
+## 10. (Cấu hình B) Dùng server làm engine STT cho máy khác
 
-Trên từng máy cài app SumTalk, mở **File → Settings…** rồi sửa:
+Trên máy SumTalk khác, sửa `backend/.env`:
 
 ```ini
 STT_PROVIDER=remote
@@ -201,9 +201,7 @@ STT_BASE_URL=https://<SITE_ADDRESS>/v1
 STT_API_KEY=<một key trong STT_SERVER_API_KEYS>
 ```
 
-Rồi chọn **File → Restart SumTalk**. Muốn bản cài có sẵn cấu hình này thì khi build trên máy dev chạy:
-`set SUMTALK_DEFAULT_STT_PROVIDER=remote`, `set SUMTALK_DEFAULT_STT_BASE_URL=https://<SITE_ADDRESS>/v1`,
-`set SUMTALK_DEFAULT_STT_API_KEY=<key>`, sau đó `build-desktop.bat`. `/v1` không đi qua trang đăng nhập
+Sau đó khởi động lại server SumTalk trên máy khách. `/v1` không đi qua trang đăng nhập
 mà được bảo vệ bằng key, nên khi lộ key chỉ cần đổi key đó trong `.env` rồi `docker compose up -d`.
 
 ## 11. Cập nhật phiên bản mới

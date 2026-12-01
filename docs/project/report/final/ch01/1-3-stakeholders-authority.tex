@@ -1,10 +1,79 @@
 % =============================================================================
 %  Chương 1 - Mục 1.3: Các bên liên quan và phân quyền dự án
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Mục 2.4 & 2.7)
-%  Quy ước label: sec:ch1-..., tab:ch1-..., fig:ch1-...
 % =============================================================================
 \section{Các bên liên quan và phân quyền dự án}
 \label{sec:stakeholders-authority}
 
-\canDien[Mục 1.3 (Điền - PO): Bảng các bên liên quan (Stakeholders), mức độ ảnh hưởng, cách phối hợp và bảng phân quyền ra quyết định dự án]
+\textbf{Mô hình quản trị:} dự án áp dụng mô hình lai giữa quản trị học thuật và đơn vị tài trợ giả lập, trong đó
+\textbf{MEng. Phan Trung Hieu} (Giảng viên hướng dẫn môn CO3011) đóng vai trò \textbf{Project Sponsor} đại diện
+cho đơn vị tài trợ quy mô 50 nhân sự trong Business Case, tách biệt rõ quyền phê duyệt độc lập với Product Owner
+và Project Manager/Scrum Master (Bảng~\ref{tab:ch1-charter}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thông tin điều lệ dự án (Project Charter)}
+  \label{tab:ch1-charter}
+  \small
+  \begin{tabularx}{0.95\linewidth}{@{}P{5.4cm}L@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Thông tin xác lập} \\
+    \midrule
+    Tên dự án & SumTalk -- ghi âm, phiên âm, tóm tắt và dịch biên bản cuộc họp \\
+    Project Sponsor (đại diện tài trợ) & MEng. Phan Trung Hieu (Giảng viên hướng dẫn CO3011) \\
+    Product Owner (PO) & Nguyễn Phúc Điền \\
+    Project Manager / Scrum Master (SM) & Trần Phan Đăng Khôi \\
+    Class Scrum Master (Class SM) & Đỗ Thành Đạt \\
+    Ngày khởi động (M0) & 11/09/2026 (bàn giao M5: 27/11/2026; nghiệm thu dự kiến: 03/12/2026) \\
+    Tổng ngân sách kế hoạch đề xuất & 34.430.000 VND (bao gồm 10\% dự phòng) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cách bố trí này khắc phục hạn chế của mô hình không có Sponsor trước đây (nơi Project Manager có nguy cơ vừa lập
+kế hoạch vừa tự duyệt thay đổi ngân sách vượt 10\%). Các bên liên quan chính, mức ảnh hưởng và cơ chế phối hợp
+được tổng hợp trong Bảng~\ref{tab:ch1-stakeholders}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các bên liên quan của dự án SumTalk}
+  \label{tab:ch1-stakeholders}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}LP{1.9cm}L@{}}
+    \toprule
+    \thead{Bên liên quan} & \thead{Vai trò / mối quan tâm} & \thead{Ảnh hưởng} & \thead{Kênh làm việc} \\
+    \midrule
+    Project Sponsor (MEng. Phan Trung Hieu) & Duyệt Charter, ngân sách, thay đổi phạm vi/mốc $>$ 10\%, nghiệm thu cuối & Cao & Báo cáo mốc, buổi nghiệm thu \\
+    Product Owner (Nguyễn Phúc Điền) & Ưu tiên Product Backlog, đồng ý Change Request, nghiệm thu story (DoD) & Cao & Sprint Planning, Review, Azure Boards \\
+    Scrum Master / PM (Trần Phan Đăng Khôi) & Lập kế hoạch, theo dõi tiến độ/chi phí, gỡ vướng mắc, đề xuất CR & Cao & Daily, Sprint Planning, Azure Boards \\
+    Class SM (Đỗ Thành Đạt) & Điều phối Retrospective, theo dõi Change Control Log và cải tiến quy trình & Trung bình & Sprint Retrospective, biên bản \\
+    Nhóm phát triển (Duy, Hào, Nhật) & Thiết kế kiến trúc, lập trình backend/frontend, triển khai và kiểm thử đơn vị & Cao & Daily, Pull Request, Code Review \\
+    BA (Võ Hoàng Sơn) & Phân tích yêu cầu, viết acceptance criteria, chuẩn bị mẫu tham chiếu AI & Trung bình & Backlog Refinement, DoR \\
+    QC (Trần Hải Đăng) & Lập kế hoạch chất lượng, test case, chạy E2E/manual, xác minh lỗi & Trung bình & Test Plan, QA sign-off \\
+    Người dùng thử (thư ký, trưởng nhóm) & Tính đúng ngôn ngữ, tóm tắt rõ việc cần làm, dễ dùng và bảo mật & Trung bình & Dùng thử bản web \\
+    Nhà cung cấp hạ tầng \& API & AWS (EC2, S3), Groq/OpenAI, Ollama & Thấp & Theo dõi chi phí, giới hạn gọi API \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Phân quyền ra quyết định giữa các vai trò chủ chốt được quy định rõ trong Bảng~\ref{tab:ch1-authority}. Mọi yêu
+cầu thay đổi phạm vi đều phải đi qua Product Owner và được ghi nhận vào Change Control Log trước khi thực hiện.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ma trận phân quyền ra quyết định dự án}
+  \label{tab:ch1-authority}
+  \small
+  \begin{tabularx}{\linewidth}{@{}LQ{2.2cm}Q{2.2cm}Q{2.2cm}Q{2.2cm}@{}}
+    \toprule
+    \thead{Loại quyết định} & \thead{Sponsor} & \thead{PO} & \thead{PM / SM} & \thead{Nhóm Dev} \\
+    \midrule
+    Phê duyệt Project Charter, ngân sách và nghiệm thu cuối & \textbf{Phê duyệt} & Đề xuất & Lập hồ sơ & -- \\
+    Thay đổi phạm vi, mốc hoặc ngân sách $>$ 10\% & \textbf{Phê duyệt} & Đồng ý & Đề xuất & Tư vấn \\
+    Thêm/bớt hoặc sắp xếp lại story trong backlog & -- & \textbf{Quyết định} & Đề xuất & Tư vấn \\
+    Giải pháp kỹ thuật, kiến trúc và công nghệ & -- & Thông báo & Tư vấn & \textbf{Quyết định} \\
+    Phân công nhiệm vụ, điều phối lịch họp Scrum & -- & -- & \textbf{Quyết định} & Tư vấn \\
+    Chấp nhận story hoàn thành theo Definition of Done & -- & \textbf{Quyết định} & Theo dõi & Trình bày \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

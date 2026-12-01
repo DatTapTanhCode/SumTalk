@@ -1,5 +1,3 @@
-import os
-import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -7,20 +5,6 @@ from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-
-# True inside the packaged desktop app (backend frozen with PyInstaller): the code then lives in a
-# read-only install folder, so data goes to the user's profile instead of next to the code.
-FROZEN = bool(getattr(sys, "frozen", False))
-
-
-def _default_data_dir() -> Path:
-    if FROZEN:
-        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share") / "SumTalk" / "data"
-    return BACKEND_DIR / "data"
-
-
-# backend/.env, then the file the desktop app points to (SUMTALK_ENV_FILE) - later files win.
-_ENV_FILES = tuple(p for p in (BACKEND_DIR / ".env", os.environ.get("SUMTALK_ENV_FILE")) if p)
 
 # Recording chunks are raw PCM in this exact format (the browser converts to it).
 SAMPLE_RATE = 16_000
@@ -31,9 +15,9 @@ CHANNELS = 1
 class Settings(BaseSettings):
     """All settings can be overridden with environment variables or backend/.env."""
 
-    model_config = SettingsConfigDict(env_file=_ENV_FILES, env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
-    data_dir: Path = _default_data_dir()
+    data_dir: Path = BACKEND_DIR / "data"
     frontend_dist: Path = BACKEND_DIR.parent / "frontend" / "dist"
 
     # --- Speech-to-text (faster-whisper) ---
@@ -58,8 +42,8 @@ class Settings(BaseSettings):
     stt_max_retries: int = 3  # on 429 / 5xx / network errors, with backoff
     stt_concurrency: int = 4  # parallel requests when transcribing a long file
     stt_block_sec: float = 30.0  # audio per request, cut at pauses (Whisper works on 30 s windows)
-    # This server's own OpenAI-compatible API (/v1/audio/transcriptions) for desktop apps and other
-    # installs, backed by its local Whisper. Off while empty. Comma-separated keys.
+    # This server's own OpenAI-compatible API (/v1/audio/transcriptions) for other SumTalk installs,
+    # backed by its local Whisper. Off while empty. Comma-separated keys.
     stt_server_api_keys: str = ""
 
     # --- Live transcription while recording ---
@@ -90,7 +74,7 @@ class Settings(BaseSettings):
     s3_db_backup_hours: float = 6.0  # copy the SQLite database to S3 every N hours (0 = off)
 
     # --- Sign-in page (hosted test server) ---
-    # Off while either is empty (local, LAN and desktop use). The hash is bcrypt, e.g. the output of
+    # Off while either is empty (local and LAN use). The hash is bcrypt, e.g. the output of
     # `caddy hash-password`; the BASIC_AUTH_* names from an older deploy/.env are accepted too.
     login_user: str = Field(default="", validation_alias=AliasChoices("LOGIN_USER", "BASIC_AUTH_USER"))
     login_password_hash: str = Field(default="", validation_alias=AliasChoices("LOGIN_PASSWORD_HASH", "BASIC_AUTH_HASH"))

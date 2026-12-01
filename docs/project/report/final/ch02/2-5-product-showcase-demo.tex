@@ -1,11 +1,51 @@
 % =============================================================================
 %  Chương 2 - Mục 2.5: Giới thiệu sản phẩm hoàn thiện và kịch bản demo
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex (Release Notes),
-%                   docs/screenshots/ui-spec/
-%  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
 \section{Giới thiệu sản phẩm hoàn thiện và kịch bản demo}
 \label{sec:product-showcase-demo}
 
-\canDien[Mục 2.5 (Điền - PO): Giới thiệu các tính năng hoàn thiện của bản Web và Desktop Windows kèm các kịch bản demo đầu cuối (ghi âm trực tiếp, live transcript/dịch, upload file, tóm tắt, sửa transcript, action item, chia sẻ)]
+\textbf{Tổng quan triển khai:} sản phẩm hoàn thiện vận hành trên nền tảng \textbf{ứng dụng Web (PWA)}, chạy tại
+cục bộ (\texttt{start.bat}) hoặc triển khai trên \textbf{AWS EC2/S3} tại
+\url{https://18-141-254-161.sslip.io/} (HTTPS qua Caddy). Nhánh tích hợp đã hợp nhất đầy đủ Sprint 5 (trang đăng
+nhập/đăng xuất \path{/login}, chia sẻ \path{/share/:token}, gắn thẻ và lọc cuộc họp) để phục vụ buổi trình bày
+trực tiếp.
+
+Hình~\ref{fig:ch2-showcase} minh hoạ hai màn hình trọng tâm của sản phẩm: màn hình ghi âm trực tiếp với
+transcript live trên trình duyệt web và tab tóm tắt cuộc họp kèm danh sách việc cần làm.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \fbox{\includegraphics[width=0.96\linewidth]{record-live.png}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \fbox{\includegraphics[width=0.96\linewidth]{meeting-summary.png}}
+  \end{minipage}
+  \caption{Giao diện SumTalk: màn hình ghi âm live trên trình duyệt web (trái) và tab tóm tắt kèm action items (phải)}
+  \label{fig:ch2-showcase}
+\end{figure}
+
+Phần trình bày trực tiếp (Part 1) sử dụng \textbf{5 kịch bản demo đầu cuối (K1--K5)} bằng model Whisper và LLM
+thật (cấu hình \texttt{gpt-4o-mini} trên AWS hoặc Ollama \texttt{gemma4:26b-a4b} local), kèm video dự phòng
+(Bảng~\ref{tab:ch2-demo-scenarios}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kịch bản demo đầu cuối cho sản phẩm SumTalk}
+  \label{tab:ch2-demo-scenarios}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{0.9cm}P{3.4cm}P{2.6cm}L@{}}
+    \toprule
+    \thead{Mã} & \thead{Kịch bản} & \thead{Môi trường} & \thead{Luồng thao tác và kết quả kỳ vọng} \\
+    \midrule
+    K1 & Đăng nhập và đăng xuất bảo mật & Web AWS (HTTPS) & Truy cập \url{https://18-141-254-161.sslip.io/}, chuyển hướng tới \path{/login}, đăng nhập bằng tài khoản dùng chung của nhóm để vào danh sách cuộc họp, kiểm tra đăng xuất. \\
+    K2 & Ghi âm cuộc họp trộn Anh -- Việt và live streaming & Web Chrome/Edge (trên máy tính) & Chọn nguồn \textit{Microphone + meeting audio} (chia sẻ tab/màn hình có âm thanh), nói xen kẽ tiếng Việt và tiếng Anh; chữ mới hiện sau $\approx$ 1--2\,s (từ chốt in đậm, phần đang cập nhật in nghiêng mờ), giữ đúng ngôn ngữ gốc từng câu. \\
+    K3 & Upload file ghi âm và kiểm tra transcript & Web AWS / Local & Tải lên file audio có sẵn; xem thanh tiến độ, phát lại âm thanh đồng bộ từng dòng transcript, tìm kiếm từ khoá và xuất file TXT/SRT. \\
+    K4 & Tóm tắt tự động, action items và dịch song ngữ & Web AWS / Local & Mở tab \textit{Summary} kiểm tra tổng quan, ý chính, quyết định và \textit{Action items}; thử tạo lại tóm tắt theo ngôn ngữ; mở tab \textit{Translation} dịch Việt $\leftrightarrow$ Anh song song và xuất bản dịch. \\
+    K5 & Gắn thẻ, lọc danh sách và chia sẻ liên kết đọc & Web AWS & Đổi tên cuộc họp, gắn thẻ, lọc theo thẻ/ngày trên trang danh sách; tạo link \path{/share/:token}, mở bằng trình duyệt ẩn danh (không cần đăng nhập) rồi thu hồi link để xác nhận hết hiệu lực. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

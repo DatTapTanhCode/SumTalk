@@ -167,7 +167,7 @@ def test_v1_transcription_verbose_json(client, v1_keys):
 
 
 def test_remote_engine_against_this_servers_v1_api(client, v1_keys, tmp_path):
-    """A desktop app (remote engine) talking to a SumTalk server (local engine), end to end."""
+    """A SumTalk server (remote engine) talking to another SumTalk server (local engine), end to end."""
     client.headers["Authorization"] = "Bearer key-1"
     client.base_url = "http://testserver/v1/"
     engine = RemoteTranscriber(client=client)
