@@ -1,11 +1,117 @@
 % =============================================================================
 %  Chương 8 - Mục 8.2: Tiêu chí nghiệm thu (SOW) và tóm tắt Release Notes
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex (Chương 2 & 3),
-%                   RELEASE_NOTES_13112026_SumTalk.docx
-%  Quy ước label: sec:acceptance-release-notes, tab:ch8-..., fig:ch8-...
 % =============================================================================
 \section{Tiêu chí nghiệm thu (SOW) và tóm tắt Release Notes}
 \label{sec:acceptance-release-notes}
 
-\canDien[Mục 8.2 (Điền - PO): Tóm tắt Statement of Work (SOW), bảng đối chiếu tiêu chí nghiệm thu và tóm tắt các phiên bản phát hành (v0.1 đến v0.4+)]
+\subsection{Phạm vi bàn giao và tiêu chí nghiệm thu (SOW)}
+\label{subsec:ch8-sow}
+
+Bản mô tả công việc (Statement of Work -- SOW) xác lập cam kết bàn giao giữa ba bên quản trị dự án
+(Bảng~\ref{tab:ch8-sow-parties}) và bộ tiêu chí nghiệm thu cho từng hạng mục sản phẩm web
+(Bảng~\ref{tab:ch8-sow-scope}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các bên tham gia nghiệm thu theo Statement of Work}
+  \label{tab:ch8-sow-parties}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{4.4cm}LP{4.4cm}@{}}
+    \toprule
+    \thead{Vai trò} & \thead{Đại diện} & \thead{Trách nhiệm nghiệm thu} \\
+    \midrule
+    Project Sponsor (bên phê duyệt) & MEng. Phan Trung Hieu & Phê duyệt phạm vi tổng thể và ký nghiệm thu cuối dự kiến ngày 03/12/2026 \\
+    Product Owner (bên giao việc) & Nguyễn Phúc Điền & Duyệt ưu tiên backlog, kiểm tra DoD và xác nhận đáp ứng nghiệp vụ từng story \\
+    Nhóm thực hiện (đại diện PM/SM) & Trần Phan Đăng Khôi & Bàn giao mã nguồn, bản web AWS, bộ tài liệu và báo cáo số liệu \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Danh mục hạng mục SOW và tình trạng đáp ứng tại mốc 01/12/2026}
+  \label{tab:ch8-sow-scope}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{0.6cm}P{2.8cm}P{4.2cm}LP{2.4cm}@{}}
+    \toprule
+    \thead{\#} & \thead{Hạng mục} & \thead{Mô tả bàn giao} & \thead{Tiêu chí nghiệm thu} & \thead{Tình trạng 01/12} \\
+    \midrule
+    1 & Ghi âm và upload & Trình duyệt, PWA offline, upload $\leq$ 1\,GB & Đạt AC của US1.1--US1.3; E2E Chrome/Edge đạt & Sẵn sàng; chờ log E2E mới \\
+    2 & Transcript & Ngôn ngữ gốc từng câu, live $\leq$ 3--5\,s, file $\geq$ 60 phút, xuất đa định dạng & Đạt AC của US2.1--US2.4 và NFR-P1, NFR-P2 & Đạt độ trễ; thiếu \texttt{\#101} sửa từng dòng \\
+    3 & Tóm tắt (\#67) & Tóm tắt tự động kèm action items, map-reduce & Đạt 7 AC của \#67; thực thi S-01--S-11 & Đã chạy 11 case; chờ log chi tiết \\
+    4 & Dịch (\#60) & Dịch Việt $\leftrightarrow$ Anh song ngữ, xuất TXT/SRT & Đạt 6 AC của \#60; thực thi T-01--T-12 & Đã chạy 12 case; thiếu điểm đo AI thật \\
+    5 & Engine STT chung (E6) & Provider remote, API \path{/v1/audio/transcriptions} & Đạt AC US6.1--US6.2 & Đạt \\
+    6 & Web AWS (E7) & Docker, Caddy HTTPS, lưu trữ và sao lưu S3 & Đạt AC US7.1 trên AWS thật & Đang cập nhật bản \texttt{main} v0.5 \\
+    7 & Sprint 5 (v0.5) & Chia sẻ \path{/share/:token}, gắn thẻ/lọc, \path{/login} & Đạt test tự động \texttt{test\_auth.py}, \texttt{test\_meeting\_sharing.py}; đóng \#114, \#115 & Code đã merge; chờ đóng trên board \\
+    8 & Bộ tài liệu dự án & Kiến trúc, hướng dẫn deploy, báo cáo cuối kỳ & Đủ chương mục, số liệu khớp nguồn và xoá hết \canDien & Đang hoàn thiện \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Điều kiện hoàn tất trước buổi nghiệm thu 03/12/2026:} vì mốc cắt dữ liệu báo cáo là ngày
+\textbf{01/12/2026}, biên bản nghiệm thu cuối và kế hoạch thu hồi tài nguyên AWS (EC2, Elastic IP, S3) vào ngày
+\textbf{03/12/2026} hiện đang ở trạng thái \textbf{chờ ký xác nhận}. Trước khi ký, nhóm cần: (1) cập nhật trạng
+thái Done cho hai story \texttt{\#114}, \texttt{\#115} trên Azure Boards và hoàn tất deploy bản v0.5 mới nhất
+lên AWS; (2) đính kèm log chạy E2E mới, kết quả từng case cho 23 test case thủ công, kết quả đánh giá chất lượng
+trên model AI thật và xác nhận không còn lỗi Critical/High mở; (3) chốt ngưỡng \texttt{chrF++} với BA/QC và
+chốt bảng đóng góp cuối cùng.
+
+\subsection{Tóm tắt lịch sử phát hành (Release Notes)}
+\label{subsec:ch8-release-notes}
+
+Dự án phát hành luỹ tiến qua \textbf{5 phiên bản (v0.1--v0.5)} tương ứng với 5 sprint, hướng tới bản v1.0 sau
+khi ký nghiệm thu ngày 03/12/2026 (Hình~\ref{fig:ch8-releases} và Bảng~\ref{tab:ch8-releases}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      ms/.style={circle,draw=white,line width=1pt,fill=primaryblue,inner sep=3pt},
+      plan/.style={circle,draw=primaryblue,line width=1pt,fill=white,inner sep=3pt},
+      lbl/.style={text width=2.45cm,align=center,font=\footnotesize,inner sep=1pt,
+                  execute at begin node=\setstretch{1.05}}]
+    \draw[line width=1.2pt,primaryblue] (0,0) -- (12.2,0);
+    \draw[-{Stealth[length=3mm]},line width=1.2pt,primaryblue,dashed] (12.2,0) -- (15.1,0);
+    \foreach \x/\v/\when/\what in {
+        1.25/v0.1/{S1 (25/09)}/{Ghi âm, offline, upload, transcript gốc},
+        5.65/v0.3/{S3 (30/10)}/{Tóm tắt (\#67), dịch (\#60), giao diện mới},
+        10.05/v0.5/{S5 (27/11)}/{Chia sẻ (\#114), gắn thẻ (\#115), /login}} {
+      \node[ms] at (\x,0) {};
+      \node[lbl,above=7pt] at (\x,0) {\textbf{\v} -- \when\\ \what};
+    }
+    \foreach \x/\v/\when/\what in {
+        3.45/v0.2/{S2 (09/10)}/{Transcript live $\approx$ 3\,s, chọn LLM},
+        7.85/v0.4/{12/11}/{Streaming 1\,s, STT remote, Docker/AWS}} {
+      \node[ms] at (\x,0) {};
+      \node[lbl,below=7pt] at (\x,0) {\textbf{\v} -- \when\\ \what};
+    }
+    \node[plan] at (13.65,0) {};
+    \node[lbl,above=7pt] at (13.65,0) {\textbf{v1.0} (dự kiến)\\ Sau nghiệm thu 03/12/2026};
+  \end{tikzpicture}
+  \caption{Dòng thời gian các phiên bản phát hành từ v0.1 đến v0.5 và mốc v1.0 dự kiến}
+  \label{fig:ch8-releases}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tóm tắt nội dung phát hành và hạn chế đã biết qua các phiên bản}
+  \label{tab:ch8-releases}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{1.4cm}P{2.2cm}P{3.3cm}L@{}}
+    \toprule
+    \thead{Phiên bản} & \thead{Sprint / Ngày} & \thead{Nhánh / PR chính} & \thead{Tính năng mới và ghi chú phát hành} \\
+    \midrule
+    v0.1 & Sprint 1 (25/09) & \texttt{c483e36}, \texttt{163e2fa} & Ghi âm trình duyệt (micro + tab), PWA offline, upload nhiều phần, phiên âm gốc và xuất TXT/SRT/VTT/JSON/WAV. \\
+    v0.2 & Sprint 2 (09/10) & \texttt{main} (Sprint 2) & Transcript live (chunk 3\,s); benchmark LLM chọn \texttt{gemma4:26b-a4b} (Ollama local) và \texttt{gpt-4o-mini} (mẫu AWS). \\
+    v0.3 & Sprint 3 (30/10) & \texttt{PR \#1} & Tóm tắt tự động kèm action items (\texttt{\#67}), map-reduce cho file dài; dịch song ngữ Việt $\leftrightarrow$ Anh (\texttt{\#60}); script eval (\texttt{\#66}, \texttt{\#72}). \\
+    v0.4 & Sprint 4 (12/11) & \texttt{PR \#8}, \texttt{\#9} & Live streaming chunk 1\,s; engine STT remote (\path{/v1}); đóng gói Docker + Caddy HTTPS + lưu trữ/sao lưu AWS S3 (ứng dụng desktop đã loại khỏi phạm vi bàn giao). \\
+    v0.5 & Sprint 5 (27/11) & \texttt{PR \#12}, \texttt{\#14} & Liên kết chia sẻ chỉ đọc \path{/share/:token} (\texttt{\#114}); đổi tên, gắn thẻ, tìm kiếm, lọc theo ngày và sắp xếp (\texttt{\#115}); trang đăng nhập/đăng xuất \path{/login} (\texttt{\#73}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Hạn chế đã biết:} hệ thống hiện dùng một tài khoản thử nghiệm chung và chưa hỗ trợ nhận diện người nói
+(diarization); tính năng thu âm thanh tab/màn hình cuộc gọi chỉ hỗ trợ trên trình duyệt Chrome/Edge máy tính,
+còn trình duyệt iOS dừng micro khi khoá màn hình; metadata phiên bản trong \path{backend/app/main.py} hiện vẫn
+ghi \texttt{0.3.0} cần đồng bộ lên \texttt{0.5.0} / \texttt{1.0.0} trước khi phát hành chính thức.
