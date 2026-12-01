@@ -1,0 +1,180 @@
+% =============================================================================
+%  Báo cáo cuối kỳ môn Quản lý Dự án Phần mềm (CO3011) - Nhóm 1 OneForAll
+%  Build: latexmk final-report.tex   (pdfLaTeX, output in build/final-report.pdf)
+%  Quy ước:
+%    - Chỉ sửa file phần việc được phân công trong thư mục final/.
+%    - Không sửa file này trừ khi thống nhất chung với Nhật & Sơn (Compilation).
+%    - Dùng \input{...} (không dùng \include) để tương thích out_dir = build/.
+% =============================================================================
+\documentclass[12pt,a4paper]{report}
+\usepackage{sumtalk-report}
+\usepackage{pgfgantt}
+\input{sumtalk-info}
+
+% Đường dẫn ảnh: ảnh mới cho báo cáo cuối kỳ đặt ở final/figures/,
+% đồng thời kế thừa ảnh UI spec và screenshot sẵn có của dự án.
+\graphicspath{{final/figures/}{../../screenshots/ui-spec/}{../../screenshots/}{figures/}{./}}
+
+% ---------- Thông tin tài liệu ----------
+\newcommand{\DocTitle}{BÁO CÁO CUỐI KỲ}
+\newcommand{\DocTitleNormal}{Báo cáo cuối kỳ}
+\newcommand{\DocTitleEn}{Final Project Report}
+\newcommand{\DocRunningTitle}{Báo cáo cuối kỳ}
+\newcommand{\DocCode}{SUMTALK-FINAL}
+\newcommand{\DocVersion}{0.2 -- 01/12/2026}
+\newcommand{\DocStatus}{Đang hoàn thiện}
+\newcommand{\DocAuthor}{Nhóm 1 -- OneForAll (CC01)}
+\newcommand{\DocReviewers}{Giảng viên hướng dẫn, Product Owner}
+\newcommand{\DocReaders}{Giảng viên hướng dẫn, cả nhóm}
+\newcommand{\CoverDate}{TP. HỒ CHÍ MINH, THÁNG 12/2026}
+\hypersetup{pdftitle={SumTalk -- Báo cáo cuối kỳ},pdfauthor={Nhóm 1 -- OneForAll (CC01)}}
+
+% ---------- Macro & màu dùng chung kế thừa từ Tài liệu 02, 04, 06 ----------
+\definecolor{uiBackground}{HTML}{F2F2F0}
+\definecolor{uiCard}{HTML}{FFFFFF}
+\definecolor{uiForeground}{HTML}{0A0A0A}
+\definecolor{uiMuted}{HTML}{6E6E6B}
+\definecolor{uiSecondary}{HTML}{E9E9E6}
+\definecolor{uiBorder}{HTML}{DEDDD8}
+\definecolor{uiLive}{HTML}{D71921}
+\definecolor{uiLiveSoft}{HTML}{FBEAEA}
+\definecolor{uiOnline}{HTML}{12B76A}
+\definecolor{uiSidebar}{HTML}{F7F7F5}
+\newcommand{\swatch}[1]{{\setlength{\fboxsep}{0pt}\fcolorbox{chartgray}{#1}{\rule{0pt}{7pt}\rule{14pt}{0pt}}}}
+\newcommand{\ui}[1]{\textbf{#1}}
+\newcommand{\pass}{$\checkmark$}
+
+% Ký tự Unicode phổ biến trong ảnh/UI trích dẫn (pdfLaTeX)
+\DeclareUnicodeCharacter{22EF}{\ensuremath{\cdots}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2726}{\ensuremath{\blacklozenge}}
+\DeclareUnicodeCharacter{25BE}{\ensuremath{\blacktriangledown}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+
+\begin{document}
+
+\makereportcover
+
+% ============================================================ Front Matter
+\input{final/front/doc-info}
+\tableofcontents
+\input{final/sm-roster-contribution}
+\input{final/front/abstract}
+\input{final/front/abbreviations}
+
+\cleardoublepage\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\cleardoublepage\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+% ============================================================ Chapter 1
+\chapter{Tổng quan và khởi động dự án}
+\label{chap:overview}
+
+\input{final/ch01/1-1-problem-motivation}
+\input{final/ch01/1-2-vision-objectives}
+\input{final/ch01/1-3-stakeholders-authority}
+\input{final/ch01/1-4-business-case}
+
+% ============================================================ Chapter 2
+\chapter{Phạm vi sản phẩm, yêu cầu và kiến trúc hệ thống}
+\label{chap:scope-arch}
+
+\input{final/ch02/2-1-scope-users}
+\input{final/ch02/2-2-product-backlog}
+\input{final/ch02/2-3-nfr-uiux}
+\input{final/ch02/2-4-architecture-techstack}
+\input{final/ch02/2-5-product-showcase-demo}
+
+% ============================================================ Chapter 3
+\chapter{Phương pháp quản lý dự án và tổ chức nhóm}
+\label{chap:pm-approach}
+
+\input{final/ch03/3-1-project-approach}
+\input{final/ch03/3-2-scrum-team-raci}
+\input{final/ch03/3-3-scrum-ceremonies-comm}
+
+% Mục 3.4: Bản thảo hợp nhất DoR/DoD do Đăng (QC) soạn để Sơn (BA) và PO đối chiếu
+\input{final/qc-dor-dod}
+
+\input{final/ch03/3-5-tools-workflow}
+
+% ============================================================ Chapter 4
+\chapter{Lập kế hoạch, ước lượng và quản lý rủi ro}
+\label{chap:planning}
+
+% Mục 4.1 và 4.2 (phần Agile) đã hoàn thiện bởi Khôi (SM)
+\input{final/sm-ch4}
+% Phần đối chiếu COCOMO / Function Point của mục 4.2 (Hào - Dev)
+\input{final/ch04/4-2b-traditional-estimation}
+
+\input{final/ch04/4-3-schedule-release}
+\input{final/ch04/4-4-resource-budget}
+\input{final/ch04/4-5-risk-management}
+
+% ============================================================ Chapter 5
+\chapter{Thực thi sprint, thu thập dữ liệu và phân tích định lượng}
+\label{chap:execution}
+
+\section{Tóm tắt thực thi theo từng sprint}
+\label{sec:sprint-execution}
+
+\input{final/ch05/5-1a-sprint1-2}
+\input{final/ch05/5-1b-sprint3-5}
+
+% Mục 5.2 và 5.3 đã hoàn thiện bởi Khôi (SM)
+\input{final/sm-ch5}
+
+\input{final/ch05/5-4-earned-value}
+\input{final/ch05/5-5-change-control}
+
+% ============================================================ Chapter 6
+\chapter{Đảm bảo chất lượng phần mềm và kiểm thử}
+\label{chap:qa}
+
+% Mục 6.1, 6.2 và 6.3 đã hoàn thiện bởi Đăng (QC) - hiện đang viết bằng tiếng Anh
+\input{final/qc-ch6}
+
+% ============================================================ Chapter 7
+\chapter{Sprint Retrospective và cải tiến hiệu suất liên tục}
+\label{chap:retrospective}
+
+\input{final/ch07/7-1-retro-methodology}
+\input{final/ch07/7-2-problems-pitfalls}
+% Phần phân tích đầu vào từ QC cho mục 7.2 (Đăng - QC)
+\input{final/qc-retro-input}
+
+\input{final/ch07/7-3-improvement-actions}
+
+% Mục 7.4: Khối định lượng chất lượng của Đăng (QC) + phần quy trình/maturity của Đạt (Class SM)
+\input{final/qc-ch7-impact}
+\input{final/ch07/7-4a-process-maturity}
+
+% ============================================================ Chapter 8
+\chapter{Kết thúc dự án, sản phẩm bàn giao và bài học kinh nghiệm}
+\label{chap:closure}
+
+\input{final/ch08/8-1-planned-vs-actual}
+\input{final/ch08/8-2-acceptance-release-notes}
+\input{final/ch08/8-3-deliverables-links}
+\input{final/ch08/8-4-lessons-recommendations}
+
+% ============================================================ References
+\input{final/references}
+
+% ============================================================ Appendices
+\appendix
+\input{final/appendices/app-a-product-backlog}
+
+\chapter{Test case chi tiết và nhật ký QA}
+\label{app:qa-logs}
+\input{final/qc-appendix-b}
+
+\input{final/appendices/app-c-retro-minutes}
+
+\end{document}
