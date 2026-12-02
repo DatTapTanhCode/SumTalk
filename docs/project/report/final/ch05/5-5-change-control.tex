@@ -18,8 +18,8 @@ Quy trình kiểm soát thay đổi đã có, còn việc tuân thủ là điể
 Theo \docref{05}{Báo cáo theo dõi và kiểm soát}~\cite{mcr}, một thay đổi đi qua bốn bước: (1) người đề xuất ghi một
 dòng vào nhật ký, (2) Project Manager đánh giá tác động về điểm, giờ, chi phí, lịch và rủi ro, (3) người có thẩm
 quyền duyệt hoặc từ chối, (4) cập nhật backlog, kế hoạch và thông báo cho nhóm. Thay đổi trong một sprint do PO
-quyết định; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% cần báo cáo ngoại lệ và phê duyệt của Sponsor
-(Bảng~\ref{tab:ch3-raci}). Bản gốc mã nguồn là nhánh \texttt{main}; Class SM rà và merge pull request (hành động
+quyết định; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% cần báo cáo ngoại lệ và do Project Manager phê
+duyệt với sự đồng ý của PO~\cite{pid}. Bản gốc mã nguồn là nhánh \texttt{main}; Class SM rà và merge pull request (hành động
 A5, A7).
 
 \subsection{Nhật ký thay đổi}
@@ -83,8 +83,8 @@ số điểm hoàn thành của dự án là 74/102 (72,5\%) thay vì 92/102 (90
   \item \textbf{Ghi sau khi làm.} Quy trình yêu cầu ghi trước khi làm, nhưng CR-03 đến CR-06 được ghi cùng ngày với
         commit. Vì vậy không có bước cắt bớt việc Should/Could để bù cho 29 SP.
   \item \textbf{Thiếu người duyệt.} Cả tám CR trong nhật ký gốc để trống người duyệt. CR-03 đến CR-06 làm phạm vi
-        tăng 28,4\%, vượt ngưỡng 10\%, nên đáng lẽ phải có báo cáo ngoại lệ gửi Sponsor và phê duyệt của Sponsor
-        trước khi làm.
+        tăng 28,4\%, vượt ngưỡng 10\%, nên đáng lẽ phải có báo cáo ngoại lệ và phê duyệt của Project Manager, với
+        sự đồng ý của PO, trước khi làm.
   \item \textbf{Một lần kiểm soát có hiệu quả.} Khi rà PR \#12, nhóm phát hiện một tính năng ngoài work item và gỡ
         trước khi merge (CR-12). Đây là bằng chứng cho thấy review chặn được phình phạm vi.
 \end{itemize}
