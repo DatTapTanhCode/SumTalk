@@ -25,13 +25,13 @@ theo người được giao task hoặc tài khoản thực hiện.
   \endhead
   \bottomrule
   \endlastfoot
-  P1 & Không có task nào cho việc lập kế hoạch, nên việc này không có chủ & A1. Tạo task refine và lập kế hoạch sprint, nhập backlog ngay đầu sprint & Khôi (SM), Điền (PO) & \#94, \#98, \#110, \#111 \\
-  P2 & BA và QC nhận task phát triển, không có task yêu cầu theo story & A2. Mỗi story có task acceptance criteria (BA) và task kiểm thử (QC) & Sơn (BA), Đăng (QC) & \#95--\#96, \#99--\#100, từ Sprint 3 \\
-  P2 & Kiểm thử chỉ theo từng story, không kiểm lại toàn bộ & A3. Thêm regression test trước Sprint Review & Đăng (QC) & \#109 (Sprint 4) \\
-  P4 & Giữ thay đổi trên máy; quyền repo không được kiểm tra từ đầu & A4. Commit theo task, đẩy lên nhánh feature và mở PR; mọi thành viên dùng tài khoản của mình & Đạt (Class SM), cả nhóm & PR \#1--\#16; 8 tài khoản có commit trong Sprint 5 \\
-  P4 & PR gộp quá lớn, khó rà & A5. Lùi \texttt{main} và merge lại theo từng phần & Đạt (Class SM) & PR \#6 tách thành \#7--\#10 (12/11) \\
-  P6 & Story dở dang không được đánh dấu & A6. Chuyển đúng story sang sprint sau, gắn tag \texttt{carry-over} & \canDien[người thực hiện] & \#79, \#81--\#83, \#107 \\
-  P9 & Không ai được chỉ định rà trước khi merge & A7. Rà PR \#12 trước khi merge & Đạt (Class SM) & Commit \texttt{45e7fc2}: gỡ tính năng ngoài phạm vi, sửa tiêu đề tóm tắt, tiêu đề upload và lỗi timing có sẵn của test \\
+  P1 & Không có task nào cho việc lập kế hoạch, nên việc này không có chủ & A1. Tạo task refine và lập kế hoạch sprint, nhập backlog ngay đầu sprint & Khôi (SM), Điền (PO) & Task lập kế hoạch có từ Sprint 3 \\
+  P2 & BA và QC nhận task phát triển, không có task yêu cầu theo story & A2. Mỗi story có task acceptance criteria (BA) và task kiểm thử (QC) & Sơn (BA), Đăng (QC) & 8/8 story từ Sprint 3 \\
+  P2 & Kiểm thử chỉ theo từng story, không kiểm lại toàn bộ & A3. Thêm regression test trước Sprint Review & Đăng (QC) & Task regression ở Sprint 4 \\
+  P4 & Giữ thay đổi trên máy; quyền repo không được kiểm tra từ đầu & A4. Commit theo task và mở pull request; mọi thành viên dùng tài khoản của mình & Đạt (Dev), cả nhóm & 16 pull request; 8 thành viên có commit trong Sprint 5 \\
+  P4 & Pull request gộp quá lớn, khó rà & A5. Hoàn tác và merge lại theo từng phần & Đạt (Dev) & Tách thành 4 pull request (12/11) \\
+  P6 & Story dở dang không được đánh dấu & A6. Chuyển đúng story sang sprint sau, gắn nhãn chuyển tiếp & \canDien[người thực hiện] & Story việc cần làm và các task con \\
+  P9 & Không ai được chỉ định rà trước khi merge & A7. Rà pull request của Sprint 5 trước khi merge & Đạt (Dev) & Gỡ một tính năng ngoài phạm vi, sửa hai lỗi \\
 \end{longtable}
 \endgroup
 
@@ -49,8 +49,8 @@ Các hành động \emph{chưa thực hiện} được đề xuất cho giai đo
     \thead{Vấn đề} & \thead{Hành động} & \thead{Phụ trách (đề xuất)} & \thead{Cách đo} \\
     \midrule
     P10 & B1. Giới hạn WIP cột Testing và Ready for Release; chuyển Done ngay khi test đạt & Khôi, Đăng & Số task Remaining Work bằng 0 mà chưa Done khi hết sprint: 0 \\
-    P7 & B2. PO chỉ nhận story khi demo trên bản build từ \texttt{main}; ghi link PR vào story & Điền & 100\% story Done có link PR \\
-    P9 & B3. Bật branch protection: tối thiểu một review và test tự động (CI) đạt & Đạt & 100\% PR có review của người khác \\
+    P7 & B2. PO chỉ nhận story khi demo trên bản tích hợp; ghi link pull request vào story & Điền & 100\% story Done có link pull request \\
+    P9 & B3. Bắt buộc một người khác review và test tự động đạt trước khi merge & Đạt & 100\% pull request có review \\
     P8 & B4. Không chuyển task phát triển sang In Progress khi acceptance criteria chưa Done & Sơn & Số story có acceptance criteria xong trước khi code: 100\% \\
     P5 & B5. Mỗi CR được duyệt phải có story, điểm và người duyệt trước khi làm & Điền, Khôi & 0 CR thiếu story \\
     P7, P9 & B6. Ghi lỗi QC thành work item Bug gắn với story & Đăng & Số Bug được ghi trên mỗi sprint \\

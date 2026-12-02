@@ -7,9 +7,8 @@
 \chapter{Biên bản Sprint Retrospective mẫu}
 \label{app:retro-minutes}
 
-\textbf{Phụ lục gồm hai mẫu:} biên bản Sprint 4 dựng lại từ hồ sơ, và phiếu chuẩn bị số liệu cho Retrospective Sprint
-5 để nhóm điền khi họp. Không có mẫu nào thay cho biên bản gốc; các thông tin chỉ người dự họp mới biết được để
-\canDien.
+Biên bản Sprint 4 dưới đây được dựng lại từ hồ sơ, không thay cho biên bản gốc; các thông tin chỉ người dự họp mới
+biết được để \canDien.
 
 \section{Sprint 4 (02/11--12/11/2026): dựng lại từ hồ sơ}
 
@@ -30,55 +29,22 @@ Nội dung Start, Stop, Continue trong Bảng~\ref{tab:appc-sprint4} lấy từ 
   \endhead
   \bottomrule
   \endlastfoot
-  Ngày, thành phần & \canDien[ngày, giờ, người dự]; chủ trì: \canDien[SM hoặc Class SM] \\
+  Ngày, thành phần & \canDien[ngày, giờ, người dự]; chủ trì: Scrum Master \\
   \midrule
   1. Set the stage & Mục tiêu: đăng nhập, dịch live, sửa transcript, action item. Hành động lần trước: lưu kết quả kiểm thử, Review và Retro cùng work item (tài liệu 05) -- \canDien[đã làm hay chưa] \\
   \midrule
-  2. Gather data & Cam kết 23 SP, hoàn thành 18 SP trên board (chờ xác minh P7), chuyển 5 SP (\#79). Giờ: 50,5 thực tế, 49 ước lượng. 15/18 task đóng ngày cuối. Ngoài board: CR-03 đến CR-06, 29 SP. Push bị từ chối 403 (R11) \\
+  2. Gather data & Cam kết 23 SP, hoàn thành 18 SP trên board (chờ xác minh P7), chuyển 5 SP (story việc cần làm). Giờ: 50,5 thực tế, 49 ước lượng. 15/18 task đóng ngày cuối. Ngoài board: CR-03 đến CR-06, 29 SP. Không đẩy được code lên kho chung (R11) \\
   Continue & Chia commit theo task, mỗi nhóm việc một nhánh; đo hiệu năng bằng script; có test tự động cho phần mới \\
   Stop & Để nhiều thay đổi chưa commit trong máy quá lâu \\
   Start & Kiểm tra quyền push ngay đầu sprint; deploy bản web sớm để QC test trên môi trường giống thật \\
   \midrule
   3. Generate insights & Vì sao 15/18 task đóng ngày cuối? Task phát triển đầu tiên bắt đầu 05/11, ba ngày sau khi sprint mở; cùng lúc có 29 SP ngoài board. Phiếu bầu: \canDien \\
   \midrule
-  4. Decide what to do & (1) Kiểm tra quyền push khi Planning -- SM. (2) Chuẩn bị bản web trước Review để QC kiểm thử -- nhóm triển khai. (3) Chuyển \#79 sang Sprint 5, gắn \texttt{carry-over}. Hạn: \canDien \\
+  4. Decide what to do & (1) Kiểm tra quyền push khi Planning -- SM. (2) Chuẩn bị bản web trước Review để QC kiểm thử -- nhóm triển khai. (3) Chuyển story việc cần làm sang Sprint 5, gắn nhãn chuyển tiếp. Hạn: \canDien \\
   \midrule
   5. Close & Lưu biên bản: \canDien[liên kết Wiki hoặc tệp] \\
 \end{longtable}
 \endgroup
 
 Kiểm tra lại ở Sprint 5: hành động (1) có kết quả, cả tám thành viên commit được trong sprint; (2) bản web đã được
-deploy theo tài liệu 06~\cite{pcr}, \canDien[ngày QC kiểm thử]; (3) \#79 Done ngày 25/11.
-
-\section{Sprint 5 (13/11--27/11/2026): phiếu chuẩn bị}
-
-Bảng~\ref{tab:appc-sprint5} đã điền sẵn số liệu; các ô còn lại được điền trong buổi họp.
-
-\begingroup\small
-\begin{longtable}{@{}P{3.4cm}P{11.4cm}@{}}
-  \caption{Phiếu Retrospective Sprint 5}\label{tab:appc-sprint5}\\
-  \toprule
-  \thead{Mục} & \thead{Nội dung} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{2}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
-  \toprule
-  \thead{Mục} & \thead{Nội dung} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-  Ngày, thành phần & \canDien[ngày, giờ, người dự] \\
-  \midrule
-  1. Set the stage & Mục tiêu: action item (chuyển tiếp), chia sẻ và sắp xếp cuộc họp. Rà hành động Sprint 4 (trên) \\
-  \midrule
-  2. Gather data & Cam kết 15 SP, hoàn thành 5, còn 10. Giờ: 43 thực tế, 38 ước lượng. 7/14 task Done, 7 task ở Testing hoặc Ready for Release với 2 giờ còn lại. 14/14 task thiếu Actual End. Burndown gần như không đổi từ 18/11 đến 24/11. 8 tài khoản có commit. PR \#12 chờ 4,9 ngày, PR \#14 merge sau 1,4 phút \\
-  Continue / Stop / Start & \canDien[ý kiến từng thành viên] \\
-  \midrule
-  3. Generate insights & Câu hỏi gợi ý: Vì sao task test \#120, \#125 Done ngày 26/11 mà task phát triển chưa Done? Ai có quyền chuyển Ready for Release sang Done? Vì sao PR \#12 chờ gần 5 ngày? Kết luận: \canDien \\
-  \midrule
-  4. Decide what to do & Đề xuất chọn từ B1--B6 ở Bảng~\ref{tab:ch7-actions-open}: \canDien[tối đa 3 hành động, người phụ trách, hạn] \\
-  \midrule
-  5. Close & \canDien[liên kết lưu biên bản] \\
-\end{longtable}
-\endgroup
+deploy theo tài liệu 06~\cite{pcr}, \canDien[ngày QC kiểm thử]; (3) story việc cần làm Done ngày 25/11.

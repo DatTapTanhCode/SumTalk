@@ -13,29 +13,8 @@ Azure Boards là \textbf{262 giờ} (\textbf{26,20 triệu VND}) và các giả 
 sau khoảng \textbf{0,66 năm (khoảng 8 tháng)}, vượt trội so với phương án mua dịch vụ SaaS (NPV +25,3 triệu VND,
 ROI 12,8\%) đồng thời giữ toàn bộ dữ liệu cuộc họp trong đơn vị.
 
-\heading{Ngân sách kế hoạch đề xuất của dự án}
-
-Ở giai đoạn lập kế hoạch~\cite{pmp}, dự án đề xuất tổng ngân sách \textbf{34.430.000 VND} dựa trên đơn giá nhân
-công \textbf{100.000 VND/giờ}, định mức hạ tầng thử nghiệm 2 tháng trên AWS và dự phòng 10\%
-(Bảng~\ref{tab:ch1-budget}).
-
-\begin{table}[htbp]
-  \centering
-  \caption{Ngân sách kế hoạch đề xuất của dự án SumTalk}
-  \label{tab:ch1-budget}
-  \small
-  \begin{tabularx}{\linewidth}{@{}LP{3.4cm}L@{}}
-    \toprule
-    \thead{Khoản mục} & \thead{Dự toán (VND)} & \thead{Căn cứ} \\
-    \midrule
-    Nhân công phát triển (BAC nhân công) & 25.300.000 & 253 giờ kế hoạch (Sprint 1--5) $\times$ 100.000 VND/giờ \\
-    Hạ tầng AWS và API (2 tháng thử nghiệm) & 6.000.000 & 3.000.000 VND/tháng cho cấu hình EC2 CPU + Whisper/LLM API \\
-    Dự phòng rủi ro (10\% chi phí cơ sở) & 3.130.000 & 10\% của 31.300.000 VND (dự phòng R6, R8, R10) \\
-    \midrule
-    \textbf{Tổng ngân sách đề xuất} & \textbf{34.430.000} & \textbf{Chờ Sponsor phê duyệt trong Charter} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Ngân sách kế hoạch đề xuất của dự án là \textbf{34.430.000 VND}, gồm nhân công, hạ tầng thử nghiệm 2 tháng
+trên AWS và 10\% dự phòng (Mục~\ref{sec:resource-budget}).
 
 \heading{So sánh các phương án đầu tư}
 
@@ -67,28 +46,9 @@ triệu VND/năm), với tỷ lệ áp dụng tăng dần qua các năm: \textbf
 \textbf{90\%} (năm 3). Chi phí phát triển năm 0 của P1 lấy đúng theo số giờ thực tế ghi nhận trên Azure Boards đến
 ngày 30/11/2026 là \textbf{262 giờ $\times$ 100.000 VND/giờ = 26.200.000 VND} (Mục~\ref{sec:devops-analysis}).
 
-Chi phí vận hành hằng năm của P1 được tổng hợp trong Bảng~\ref{tab:ch1-opex} (32.364.000 VND/năm), thấp hơn đáng
-kể so với chi phí thuê SaaS cho 20 người dùng thường xuyên ($20 \times 15\text{ USD/tháng} \times 12 = 93{,}6$
-triệu VND/năm).
-
-\begin{table}[htbp]
-  \centering
-  \caption{Chi phí vận hành hằng năm ước tính của phương án P1}
-  \label{tab:ch1-opex}
-  \small
-  \begin{tabular}{@{}P{10.4cm}r@{}}
-    \toprule
-    \thead{Khoản chi phí vận hành (tỷ giá 26.000 VND/USD)} & \thead{VND/năm} \\
-    \midrule
-    Máy chủ EC2 t3.large, ổ đĩa EBS và IP (khoảng 85 USD/tháng) & 26.520.000 \\
-    Whisper API (1.600 giờ audio/năm $\times$ 0,04 USD/giờ) & 1.664.000 \\
-    LLM API tóm tắt và dịch (khoảng 5 USD/tháng) & 1.560.000 \\
-    Bảo trì hệ thống (10\% chi phí phát triển thực tế 26.200.000 VND) & 2.620.000 \\
-    \midrule
-    \textbf{Tổng chi phí vận hành P1 hằng năm} & \textbf{32.364.000} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Chi phí vận hành hằng năm của P1 khoảng \textbf{32,4 triệu VND} (máy chủ EC2, ổ đĩa và IP 26,5 triệu; Whisper API
+1,7 triệu; LLM API 1,6 triệu; bảo trì 10\% chi phí phát triển 2,6 triệu), thấp hơn đáng kể so với thuê SaaS cho 20
+người dùng thường xuyên ($20 \times 15\text{ USD/tháng} \times 12 = 93{,}6$ triệu VND/năm).
 
 \heading{Dòng tiền, NPV, ROI và thời gian hoàn vốn}
 
@@ -135,7 +95,7 @@ như sau:
   \end{tabular}
 \end{table}
 
-Bảng~\ref{tab:ch1-fin-results} và Hình~\ref{fig:ch1-cumulative} cho thấy ngay trong năm đầu tiên, dòng tiền luỹ
+Bảng~\ref{tab:ch1-fin-results} cho thấy ngay trong năm đầu tiên, dòng tiền luỹ
 kế của P1 đã chuyển sang dương (+13,4 triệu VND) nhờ chi phí phát triển thực tế thấp và chi phí vận hành tiết
 kiệm khoảng 61 triệu VND mỗi năm so với phương án mua SaaS.
 
@@ -156,60 +116,20 @@ kiệm khoảng 61 triệu VND mỗi năm so với phương án mua SaaS.
   \end{tabularx}
 \end{table}
 
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-        width=0.88\linewidth, height=6.6cm,
-        xmin=-0.25, xmax=3.35, ymin=-40, ymax=215,
-        xtick={0,1,2,3}, xticklabels={Năm 0,Năm 1,Năm 2,Năm 3},
-        ylabel={Dòng tiền luỹ kế (triệu VND)},
-        grid=major, grid style={gray!25},
-        legend pos=north west, legend cell align=left,
-        legend style={font=\small,draw=gray!40},
-        tick label style={font=\small},
-        /pgf/number format/.cd, use comma, 1000 sep={.}]
-      \addplot[gray!70, forget plot] coordinates {(-0.25,0) (3.35,0)};
-      \addplot[very thick, primaryblue, mark=*,
-               nodes near coords, every node near coord/.append style={font=\scriptsize,anchor=north west}]
-        coordinates {(0,-26.2) (1,13.4) (2,96.3) (3,193.5)};
-      \addlegendentry{P1 -- Tự xây SumTalk}
-      \addplot[thick, chartgray, dashed, mark=square*]
-        coordinates {(0,0) (1,-21.6) (2,0) (3,36)};
-      \addlegendentry{P2 -- Mua SaaS}
-      \addplot[only marks, mark=diamond*, mark size=3.5pt, todored]
-        coordinates {(0.66,0)};
-      \addlegendentry{Điểm hoàn vốn của P1 ($\approx$ 0,66 năm)}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Dòng tiền luỹ kế 3 năm của phương án tự xây (P1) so với mua SaaS (P2)}
-  \label{fig:ch1-cumulative}
-\end{figure}
 
 \heading{Phân tích độ nhạy và khuyến nghị triển khai}
 
-Kiểm tra độ nhạy (Bảng~\ref{tab:ch1-sensitivity}) cho thấy kết quả tài chính nhạy với \emph{tần suất sử dụng thực
+Kiểm tra độ nhạy cho thấy kết quả tài chính nhạy với \emph{tần suất sử dụng thực
 tế} hơn là chi phí phát triển ban đầu: ngay cả khi công phát triển tăng gấp đôi lên 524 giờ (tính cả chi phí bảo
 trì tăng theo), NPV của P1 vẫn đạt +118,6 triệu VND; nếu mức tiết kiệm giảm một nửa, dự án vẫn có lãi nhẹ
 (+22,3 triệu VND). Điểm hoà vốn nằm ở mức khoảng \textbf{16,5 cuộc họp/tuần}.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Phân tích độ nhạy NPV của phương án P1}
-  \label{tab:ch1-sensitivity}
-  \small
-  \begin{tabularx}{\linewidth}{@{}LP{5.8cm}@{}}
-    \toprule
-    \thead{Kịch bản giả định} & \thead{NPV 3 năm của P1} \\
-    \midrule
-    Kịch bản cơ sở (262 giờ phát triển, 40 cuộc họp/tuần) & \textbf{+151,3 triệu VND} \\
-    Công phát triển tăng gấp đôi (524 giờ; bảo trì tăng theo 10\%) & +118,6 triệu VND (vẫn có lời) \\
-    Lợi ích thực tế chỉ bằng một nửa (áp dụng chậm hoặc ít họp) & +22,3 triệu VND (vẫn dương, biên mỏng) \\
-    Ngưỡng hoà vốn ($\mathrm{NPV} = 0$) & Khoảng \textbf{16,5 cuộc họp/tuần} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+
+Suất sinh lời nội bộ (IRR) của P1 khoảng 199\%/năm, và khi nâng suất chiết khấu lên 20\% để phản ánh rủi ro chất lượng
+STT (R1) thì NPV vẫn đạt +120,6 triệu VND, nên quyết định không đổi. Ngoài phần tiết kiệm giờ công đã quy ra tiền, dự án
+còn có lợi ích khó định lượng là dữ liệu họp ở lại trong đơn vị. Đơn vị sử dụng cần đo lại tỷ lệ áp dụng (giả
+định 50\%, 80\%, 90\%) sau mỗi năm vận hành.
 
 \textbf{Khuyến nghị:} chọn phương án \textbf{P1}, khởi đầu vận hành trên cấu hình AWS EC2 CPU kết hợp Whisper
-API để giữ chi phí thấp; chỉ chuyển sang máy chủ GPU chuyên dụng (\texttt{STT\_SERVER\_API\_KEYS}) khi tần suất
+API để giữ chi phí thấp; chỉ chuyển sang máy chủ GPU chuyên dụng khi tần suất
 sử dụng vượt khoảng 25 cuộc họp/tuần hoặc khi nhiều máy khách cần dùng chung một engine STT.

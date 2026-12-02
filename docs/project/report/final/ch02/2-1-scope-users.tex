@@ -1,83 +1,59 @@
 % =============================================================================
 %  Chương 2 - Mục 2.1: Phạm vi dự án và người dùng mục tiêu
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Ghi chú: Bám sát mã nguồn thực tế trên nhánh main (bao gồm Sprint 5: #114, #115, #73).
 % =============================================================================
 \section{Phạm vi dự án và người dùng mục tiêu}
 \label{sec:scope-users}
 
-\textbf{Kết luận:} bám sát mã nguồn thực tế trên nhánh \texttt{main}, phạm vi bàn giao của SumTalk tập trung vào
-\textbf{nền tảng Web/PWA và triển khai AWS}, bao gồm toàn bộ luồng lõi từ ghi âm/tải file đến phiên âm, tóm tắt,
-dịch (E1--E4), các mở rộng kiến trúc còn lại (E6 engine STT dùng chung, E7 bản web trên AWS), cùng các tính
-năng Sprint 5 gồm chia sẻ cuộc họp (\texttt{\#114}), sắp xếp theo tên/thẻ (\texttt{\#115}) và đăng nhập/đăng xuất
-(\texttt{\#73}). Ứng dụng desktop (E5) đã được thống nhất loại khỏi phạm vi bàn giao.
+\textbf{Kết luận:} sản phẩm bàn giao là một \textbf{ứng dụng web} chạy trên trình duyệt và trên đám mây, bao gồm toàn bộ
+luồng chính từ ghi âm hoặc tải file đến phiên âm, tóm tắt và dịch, cùng các tính năng chia sẻ, sắp xếp cuộc họp và
+đăng nhập. Ứng dụng desktop đã được thống nhất loại khỏi phạm vi bàn giao (Bảng~\ref{tab:ch2-scope}).
 
-\heading{Trong phạm vi (đã hiện thực trên mã nguồn \texttt{main})}
-
-\begin{itemize}
-  \item \textbf{Ghi âm và lưu đệm offline (E1):} ghi âm trực tiếp qua micro hoặc micro kèm âm thanh cuộc họp trực
-        tuyến (chia sẻ tab/màn hình có âm thanh trên Chrome/Edge); tạm dừng/tiếp tục; lưu đệm trên thiết bị bằng
-        IndexedDB và tự đồng bộ khi có mạng lại (hỗ trợ cài đặt PWA).
-  \item \textbf{Tải file lớn và chuẩn hoá âm thanh (E1):} tải lên đa định dạng audio/video (MP3, WAV, M4A, AAC,
-        OGG/Opus, WEBM, FLAC, WMA, AMR, MP4/MOV/MKV) đến \textbf{1\,GB} theo từng phần 8\,MB có khôi phục khi
-        rớt mạng; máy chủ tự chuẩn hoá về WAV 16\,kHz mono bằng PyAV.
-  \item \textbf{Phiên âm Whisper và live streaming (E2, E6):} nhận dạng giọng nói bằng \texttt{faster-whisper}
-        chạy local (GPU/CPU) hoặc qua engine STT remote chuẩn OpenAI (\path{/v1/audio/transcriptions}); nhận diện
-        ngôn ngữ theo từng câu; hiển thị transcript live dạng streaming (độ trễ $\approx$ 1--2\,s, phân biệt
-        từ đã chốt và phần đang cập nhật); cắt file dài theo khoảng lặng để xử lý các cuộc họp $\geq$ 60 phút;
-        phát lại âm thanh đồng bộ, tìm kiếm từ khoá, phiên âm lại và xuất TXT, SRT, VTT, JSON, WAV.
-  \item \textbf{Tóm tắt, việc cần làm và dịch thuật (E3, E4):} tự động tạo biên bản tóm tắt (tổng quan, ý chính,
-        quyết định, danh sách \emph{action items} ngay trong tab Summary, câu hỏi mở) với cơ chế map-reduce cho
-        transcript dài; tạo lại theo tiếng Việt hoặc tiếng Anh; dịch transcript sang tiếng Việt/Anh hiển thị song
-        ngữ từng dòng, giữ nguyên các dòng đã đúng ngôn ngữ đích và xuất TXT/SRT; hỗ trợ cả LLM local
-        (Ollama \texttt{gemma4:26b-a4b}) và cloud API (\texttt{gpt-4o-mini}).
-  \item \textbf{Triển khai web và lưu trữ đám mây (E7):} bản web phục vụ trực tiếp từ FastAPI + React/Vite, đóng
-        gói Docker Compose với Caddy HTTPS tự động, lưu trữ âm thanh và sao lưu cơ sở dữ liệu trên AWS S3.
-  \item \textbf{Chia sẻ, quản lý thư viện và xác thực phiên bản v0.5 (Sprint 5):} tạo và thu hồi liên kết chia sẻ
-        chỉ đọc tại \path{/share/:token} kèm tuỳ chọn chia sẻ âm thanh (\texttt{\#114}); đổi tên cuộc họp, gắn/xoá
-        thẻ, tìm kiếm theo tiêu đề hoặc thẻ, lọc theo khoảng ngày và sắp xếp danh sách (\texttt{\#115}); trang
-        đăng nhập/đăng xuất (\path{/login}, \path{POST /api/auth/login}, \path{POST /api/auth/logout}) sử dụng
-        cookie phiên ký HMAC cho một tài khoản thử nghiệm dùng chung (\texttt{\#73}).
-\end{itemize}
-
-\heading{Ngoài phạm vi (chưa hiện thực hoặc đã loại khỏi phạm vi)}
-
-\begin{itemize}
-  \item \textbf{Ứng dụng Desktop (Electron trên Windows/macOS/Linux):} nhóm thống nhất loại khỏi phạm vi bàn giao
-        chính thức và gỡ bỏ mã nguồn \texttt{desktop/} khỏi nhánh tích hợp để tập trung hoàn thiện ứng dụng web/PWA
-        và triển khai AWS.
-  \item \textbf{Quản lý nhiều tài khoản và phân quyền (RBAC):} hệ thống hiện dùng một tài khoản thử nghiệm chung
-        qua cấu hình môi trường (\path{LOGIN_USER} và \path{LOGIN_PASSWORD_HASH}); không có quản lý người
-        dùng riêng biệt hay thư viện cá nhân theo từng tài khoản.
-  \item \textbf{Dịch trực tiếp khi đang ghi âm (\texttt{\#84}) và sửa từng dòng transcript (\texttt{\#101}):}
-        hai story này được đánh dấu hoàn thành trên Azure Boards ở Sprint 4, nhưng đối chiếu mã nguồn
-        \texttt{main} cho thấy sản phẩm mới hỗ trợ dịch sau khi có transcript và phiên âm lại toàn cuộc họp; nhóm
-        xếp hai tính năng này vào lộ trình nâng cấp sau nghiệm thu.
-  \item \textbf{Trang tổng hợp việc cần làm liên cuộc họp:} mục việc cần làm (\texttt{\#79}) hiện được trích xuất
-        và hiển thị trong tab Summary của từng cuộc họp, chưa có trang quản lý tác vụ chéo nhiều cuộc họp.
-  \item \textbf{Các hạng mục ngoài phạm vi khác:} nhận diện người nói (speaker diarization), ứng dụng iOS/Android
-        native, ghi âm khi khoá màn hình trên iOS và cam kết SLA vận hành thương mại.
-\end{itemize}
+\begin{table}[H]
+  \centering
+  \caption{Phạm vi bàn giao và ngoài phạm vi}
+  \label{tab:ch2-scope}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Nội dung} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Trong phạm vi}}\\
+    Ghi âm, tải file & Ghi âm cuộc họp trực tiếp hoặc ghi cả âm thanh cuộc họp trực tuyến; không mất bản ghi khi rớt
+      mạng; tải lên file ghi âm có sẵn \\
+    Biên bản lời nói & Phiên âm đúng ngôn ngữ từng câu (Anh, Việt, trộn); chữ hiện ra ngay khi đang nói; xử lý được
+      cuộc họp trên 60 phút; nghe lại, tìm kiếm và tải biên bản về máy \\
+    Tóm tắt, dịch & Tự động tóm tắt ý chính, quyết định và việc cần làm; dịch song ngữ Việt $\leftrightarrow$ Anh \\
+    Bản web & Truy cập qua internet có bảo mật; dữ liệu lưu và sao lưu trên đám mây; máy cấu hình thấp vẫn dùng được \\
+    Chia sẻ, quản lý & Gửi link xem cuộc họp cho người khác; đổi tên, gắn thẻ, tìm và sắp xếp cuộc họp; đăng nhập \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Ngoài phạm vi}}\\
+    Ứng dụng desktop & Loại khỏi bàn giao để tập trung vào bản web \\
+    Tài khoản riêng & Hiện dùng một tài khoản thử nghiệm chung, chưa có tài khoản và quyền riêng cho từng người \\
+    Dịch trực tiếp, sửa biên bản & Chưa có trong sản phẩm, đưa vào lộ trình sau nghiệm thu \\
+    Khác & Trang việc cần làm của nhiều cuộc họp, nhận diện người nói, ứng dụng điện thoại riêng \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \heading{Người dùng mục tiêu}
 
-Sản phẩm phục vụ bốn nhóm người dùng chính (Bảng~\ref{tab:ch2-personas}), trong đó thư ký và trưởng nhóm là hai
-nhóm sử dụng thường xuyên nhất, còn nhóm người dùng máy văn phòng không có GPU là lý do nhóm bổ sung engine STT
-dùng chung (E6).
+Sản phẩm phục vụ bốn nhóm người dùng chính (Bảng~\ref{tab:ch2-personas}); thư ký và trưởng nhóm là hai nhóm dùng
+thường xuyên nhất.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Các nhóm người dùng mục tiêu của SumTalk}
   \label{tab:ch2-personas}
   \small
   \begin{tabularx}{\linewidth}{@{}P{4.2cm}LP{4.2cm}@{}}
     \toprule
-    \thead{Nhóm người dùng} & \thead{Nhu cầu cốt lõi} & \thead{Thiết bị / môi trường} \\
+    \thead{Nhóm người dùng} & \thead{Nhu cầu cốt lõi} & \thead{Thiết bị} \\
     \midrule
-    Thư ký / người ghi biên bản & Có transcript chính xác và biên bản tóm tắt ngay sau họp, tìm nhanh đoạn cần kiểm tra & Trình duyệt Chrome/Edge trên máy tính \\
-    Trưởng nhóm / quản lý & Nắm nhanh quyết định, danh sách việc cần làm và chia sẻ liên kết đọc cho thành viên vắng & Laptop, điện thoại (web/PWA) \\
-    Thành viên họp đa ngôn ngữ & Đọc nội dung cuộc họp trộn Anh -- Việt đúng ngôn ngữ gốc hoặc bản dịch song ngữ từng dòng & Bất kỳ trình duyệt web nào \\
-    Nhân sự dùng máy không có GPU & Phiên âm nhanh mà không phải cài đặt hay tải model nặng về máy cá nhân & Laptop văn phòng (kết nối STT server) \\
+    Thư ký / người ghi biên bản & Có biên bản chính xác và bản tóm tắt ngay sau họp, tìm nhanh đoạn cần kiểm tra & Máy tính \\
+    Trưởng nhóm / quản lý & Nắm nhanh quyết định, việc cần làm và chia sẻ cho thành viên vắng & Laptop, điện thoại \\
+    Thành viên họp đa ngôn ngữ & Đọc cuộc họp trộn Anh -- Việt đúng ngôn ngữ gốc hoặc bản dịch song ngữ & Bất kỳ trình duyệt nào \\
+    Nhân viên dùng máy văn phòng & Dùng được mà không phải cài đặt hay tải phần mềm nặng & Laptop văn phòng \\
     \bottomrule
   \end{tabularx}
 \end{table}

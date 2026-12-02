@@ -10,8 +10,9 @@
 \subsection{Chỉ số quy trình, năng suất và độ trưởng thành của nhóm}
 \label{subsec:process-maturity}
 
-Bảng~\ref{tab:ch7-proc-kpi} so sánh chỉ số qua năm sprint. Nhóm giữ cả các chỉ số không cải thiện hoặc xấu đi, vì chúng cho
-biết hành động nào chưa hiệu quả.
+Bảng~\ref{tab:ch7-proc-kpi} so sánh chỉ số quy trình qua năm sprint, gồm cả chỉ số không cải thiện hoặc xấu đi. Tỉ lệ
+story có task acceptance criteria và task kiểm thử đã có ở Bảng~\ref{tab:qc-before-after}, tỉ lệ giờ thực tế trên ước
+lượng ở Bảng~\ref{tab:cost-sprint}, nên không lặp lại ở đây.
 
 \begin{table}[htbp]
   \centering
@@ -24,12 +25,9 @@ biết hành động nào chưa hiệu quả.
     \thead{Chỉ số} & \thead{S1} & \thead{S2} & \thead{S3} & \thead{S4} & \thead{S5} & \thead{Đánh giá} \\
     \midrule
     Work item tạo đúng hạn (\%) & 0 & 0 & 66,7 & 100 & 100 & Cải thiện \\
-    Story có acceptance criteria & 0/3 & 0/5 & 2/2 & 3/3 & 3/3 & Cải thiện \\
-    Story có task kiểm thử & 1/3 & 2/5 & 2/2 & 3/3 & 3/3 & Cải thiện \\
-    Tài khoản git có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
+    Thành viên có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
     Ngày có commit trong sprint & 0 & 1 & 1 & 1 & 5 & Cải thiện \\
     \midrule
-    Giờ thực tế / ước lượng & -- & 1,13 & 1,06 & 1,03 & 1,13 & Không bền \\
     Task đóng trong ngày đông nhất (\%) & 91,7 & 100 & 36,8 & 83,3 & 14,3 & Không bền \\
     Task điều phối, regression (ngoài story) & 0 & 0 & 4 & 4 & 0 & Không bền \\
     \midrule
@@ -41,10 +39,7 @@ biết hành động nào chưa hiệu quả.
   \end{tabularx}
 \end{table}
 
-Story \#79 được tính ở Sprint 5, sprint mà nó hoàn thành. Số điểm của Sprint 4 phụ thuộc kết quả xác minh P7. Hai số
-0/3 và 0/5 ở Sprint 1--2 là do chưa có acceptance criteria. Sprint 5 đóng rải ra năm ngày khác nhau, nhưng chỉ có 7/14
-task được đóng.
-
+Story việc cần làm được tính ở Sprint 5, sprint mà nó hoàn thành; số điểm của Sprint 4 phụ thuộc kết quả xác minh P7.
 Hình~\ref{fig:ch7-proc-kpi} đặt một chỉ số đầu vào cạnh một chỉ số đầu ra để thấy hai xu hướng ngược nhau.
 
 \begin{figure}[htbp]
@@ -72,19 +67,14 @@ Hai đường này không chứng minh rằng lập kế hoạch tốt hơn làm
 vì backlog được nhập sau khi đã biết kết quả; khi backlog được nhập trước, cam kết mới thực sự được kiểm tra. Nói cách
 khác, một phần mức giảm là do \textbf{số liệu đã trung thực hơn}. Phần còn lại là vấn đề thật ở P5, P6 và P10.
 
-\heading{Chất lượng sản phẩm và độ tin cậy}
-
-Bộ test backend tăng từ 88 test (12/11) lên 92 (PR \#12) và \textbf{97} ở commit \texttt{9504f4b}, tất cả đạt khi chạy
-lại ngày 01/12/2026. Vì không có work item Bug, nhóm không tính được tỉ lệ lỗi trên mỗi sprint, nên không khẳng định
-``lỗi giảm''. Với kiểm thử theo ca, QC xác
-nhận dùng bản Test Summary v2 ngày 13/11 (24/52 đạt, 28 đang chờ); con số 52/52 của bản v1 đã được sửa ở v2.
+Về chất lượng sản phẩm, bộ test backend tăng từ 88 test (12/11) lên \textbf{97}, tất cả đạt
+khi chạy lại ngày 01/12/2026; vì không có work item Bug nên chưa khẳng định được ``lỗi giảm'' (Mục~\ref{sec:qc-execution}).
 
 \heading{Mức trưởng thành của nhóm}
 
 Bảng~\ref{tab:ch7-proc-maturity} chấm mức trưởng thành theo thang: 0 -- chưa làm; 1 -- làm không đều; 2 -- làm ở mọi story
-hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây là đề xuất của Class SM dựa trên số liệu ở trên:
-\canDien[cả nhóm xác nhận điểm]. Phần QC ở Mục~\ref{sec:qc-impact} cho
-rằng mức trưởng thành tổng thể chưa đo được bằng số, nên bảng chỉ là thang mô tả.
+hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây là thang mô tả, chưa phải số đo
+(\canDien[cả nhóm xác nhận điểm]).
 
 \begin{table}[H]
   \centering
@@ -98,7 +88,7 @@ rằng mức trưởng thành tổng thể chưa đo được bằng số, nên 
     Lập kế hoạch & 0 & 3 & Work item đúng hạn 0\% lên 100\%, có số đo \\
     Yêu cầu & 0 & 2 & Mọi story có acceptance criteria, nhưng chưa xong trước khi code \\
     Kiểm thử & 1 & 2 & Mọi story có task kiểm thử, chưa ghi Bug \\
-    Tích hợp code & 0 & 1 & 8 tài khoản có commit; chưa có review ghi nhận và CI \\
+    Tích hợp code & 0 & 1 & 8 thành viên có commit; chưa có review ghi nhận và test tự động khi merge \\
     Minh bạch tiến độ & 0 & 1 & Đóng task rải hơn ở S5, nhưng thiếu Actual End và tắc ở Testing \\
     Vòng cải tiến & 0 & 1 & Có hành động nhưng thiếu biên bản; S5 không còn task điều phối \\
     \bottomrule
@@ -112,6 +102,6 @@ rằng mức trưởng thành tổng thể chưa đo được bằng số, nên 
         5 không có task điều phối, thiếu Actual End và không đóng được hai story.
   \item \textbf{Done là sản phẩm chạy được, không phải trạng thái trên board.} P7 và P10 là hai mặt của một lỗi: có
         story Done mà chưa thấy code, và có code đã merge mà story chưa Done.
-  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà PR \#12 chặn được một thay đổi ngoài phạm vi và hai lỗi.
+  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà pull request của Sprint 5 chặn được một thay đổi ngoài phạm vi và hai lỗi.
   \item \textbf{Việc ngoài board vẫn chiếm năng lực của nhóm.} 29 SP của Sprint 4 không nằm trong kế hoạch.
 \end{enumerate}

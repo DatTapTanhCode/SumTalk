@@ -21,7 +21,7 @@
 \newcommand{\DocTitleEn}{Final Project Report}
 \newcommand{\DocRunningTitle}{Báo cáo cuối kỳ}
 \newcommand{\DocCode}{SUMTALK-FINAL}
-\newcommand{\DocVersion}{0.2 -- 01/12/2026}
+\newcommand{\DocVersion}{0.4 -- 02/12/2026}
 \newcommand{\DocStatus}{Đang hoàn thiện}
 \newcommand{\DocAuthor}{Nhóm 1 -- OneForAll (CC01)}
 \newcommand{\DocReviewers}{Giảng viên hướng dẫn, Product Owner}
@@ -58,11 +58,10 @@
 \makereportcover
 
 % ============================================================ Front Matter
-\input{final/front/doc-info}
+% Trang thông tin tài liệu và danh mục viết tắt đã bỏ khỏi bản nộp (v0.5); file nguồn vẫn giữ trong final/front/.
 \tableofcontents
 \input{final/sm-roster-contribution}
 \input{final/front/abstract}
-\input{final/front/abbreviations}
 
 \cleardoublepage\phantomsection
 \addcontentsline{toc}{chapter}{\listfigurename}
@@ -96,7 +95,7 @@
 \label{chap:pm-approach}
 
 \input{final/ch03/3-1-project-approach}
-\input{final/ch03/3-2-scrum-team-raci}
+% Mục 3.2 (vai trò, RACI) đã bỏ khỏi bản nộp; vai trò xem Bảng thành viên ở đầu báo cáo.
 \input{final/ch03/3-3-scrum-ceremonies-comm}
 
 % Mục 3.4: Bản thảo hợp nhất DoR/DoD do Đăng (QC) soạn để Sơn (BA) và PO đối chiếu
@@ -110,8 +109,7 @@
 
 % Mục 4.1 và 4.2 (phần Agile) đã hoàn thiện bởi Khôi (SM)
 \input{final/sm-ch4}
-% Phần đối chiếu COCOMO / Function Point của mục 4.2 (Hào - Dev)
-\input{final/ch04/4-2b-traditional-estimation}
+% Mục 4.2.2 (đối chiếu COCOMO / Function Point) đã bỏ khỏi bản nộp.
 
 \input{final/ch04/4-3-schedule-release}
 \input{final/ch04/4-4-resource-budget}

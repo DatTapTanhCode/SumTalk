@@ -24,17 +24,17 @@ phẩm, M5 bảo đảm khả năng triển khai thực tế trên nền tảng 
     \thead{Mã} & \thead{Mục tiêu} & \thead{Thước đo kiểm chứng} & \thead{Hạn mốc} \\
     \midrule
     M1 & Ghi âm hoặc tải file cuộc họp và nhận transcript đúng ngôn ngữ người nói (Anh, Việt, trộn)
-       & Chạy được trên Chrome/Edge và trình duyệt di động (PWA offline); kiểm thử E2E đạt & Sprint 1--2 \\
+       & Dùng được trên trình duyệt máy tính và điện thoại, kể cả khi mất mạng tạm thời; kiểm thử đầu cuối đạt & Sprint 1--2 \\
     M2 & Hiển thị transcript trực tiếp ngay khi đang nói
-       & Độ trễ chữ $\leq$ 3--5\,s (đo thực tế trên cấu hình thử nghiệm: $\approx$ 1\,s cho từ mới, trung bình 1,93\,s cho câu chốt) & Sprint 4 \\
+       & Chữ hiện ra trong vòng 3--5 giây sau khi nói (thực tế khoảng 1--2 giây) & Sprint 4 \\
     M3 & Tự động tóm tắt (tổng quan, ý chính, quyết định, việc cần làm) và dịch Việt $\leftrightarrow$ Anh
-       & Hoàn thành Story \#67, \#60 đạt tiêu chí chấp nhận; 23 test case thủ công tóm tắt/dịch được thực thi đầy đủ & Sprint 3 \\
+       & Tính năng tóm tắt và dịch đạt tiêu chí chấp nhận; toàn bộ 23 kịch bản kiểm thử thủ công đã được chạy & Sprint 3 \\
     M4 & Xử lý được cuộc họp dài từ 60 phút trở lên
-       & Cắt đoạn theo khoảng lặng và tóm tắt map-reduce; đo thực tế file 11,6 phút xong trong 17,8--56,7\,s, dòng đầu sau 3,1--4,6\,s & Sprint 4 \\
-    M5 & Có bản web trên AWS để demo/test và hỗ trợ engine STT remote cho máy không có GPU
-       & Có URL HTTPS kèm đăng nhập, lưu trữ S3 và kiểm thử Docker/S3/remote STT đạt & Sprint 4 \\
+       & File họp dài được chia đoạn để xử lý; thử nghiệm với file 11,6 phút xong trong chưa đến 1 phút & Sprint 4 \\
+    M5 & Có bản web trên đám mây để demo và thử nghiệm, dùng được cả trên máy văn phòng cấu hình thấp
+       & Có địa chỉ web bảo mật, đăng nhập được, dữ liệu lưu trên đám mây; máy không có card đồ hoạ vẫn phiên âm được & Sprint 4 \\
     M6 & Hoàn thành trong phạm vi ngân sách dự kiến
-       & Chi phí thực tế nằm trong tổng ngân sách 34,43 triệu VND, chỉ số hiệu quả chi phí $\mathrm{CPI} \geq 0{,}9$ & Cuối dự án \\
+       & Chi phí thực tế nằm trong ngân sách 34,43 triệu VND (chỉ số hiệu quả chi phí CPI từ 0,9 trở lên) & Cuối dự án \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -53,14 +53,14 @@ ngày 27/11/2026) và mốc nghiệm thu cuối dự kiến ngày 03/12/2026, nh
     \draw[-{Stealth[length=3mm]},line width=1.2pt,primaryblue,dashed] (12.4,0) -- (15.3,0);
     \foreach \x/\m/\when/\what in {
         1.2/M0/11--09--2026/{Charter, backlog, yêu cầu và UI/UX được duyệt},
-        5.7/M2/09--10--2026/{Ghi âm, upload, phiên âm live, chọn model LLM},
-        10.1/M4/12--11--2026/{Streaming live, STT remote, web AWS}} {
+        5.7/M2/09--10--2026/{Ghi âm, upload, phiên âm trực tiếp},
+        10.1/M4/12--11--2026/{Transcript live nhanh hơn, bản web trên đám mây}} {
       \node[ms] at (\x,0) {};
       \node[lbl,above=7pt] at (\x,0) {\textbf{\m} (\when)\\ \what};
     }
     \foreach \x/\m/\when/\what in {
-        3.4/M1/25--09--2026/{Nền tảng kỹ thuật, benchmark AI (POC)},
-        7.9/M3/30--10--2026/{Tóm tắt (\#67), dịch (\#60), E2E (\#99, \#100)},
+        3.4/M1/25--09--2026/{Nền tảng ban đầu, thử nghiệm model AI},
+        7.9/M3/30--10--2026/{Tóm tắt, dịch, kiểm thử E2E},
         12.1/M5/27--11--2026/{Sprint 5: chia sẻ, gắn tag, đăng nhập}} {
       \node[ms] at (\x,0) {};
       \node[lbl,below=7pt] at (\x,0) {\textbf{\m} (\when)\\ \what};

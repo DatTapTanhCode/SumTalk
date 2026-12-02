@@ -11,67 +11,67 @@
 
 The 30 November 2026 Azure Boards snapshot contains \textbf{16 user stories across five sprints}, totaling
 \textbf{102 story points (SP)}. Stories marked Done account for 92 SP. Table~\ref{tab:appa-azure} uses
-\texttt{Custom.StoryPoint} and the board state from that snapshot. MoSCoW priorities follow the corresponding SRS
-items. A dash indicates that the SRS gives no matching priority.
+the Story Point field and the board state from that snapshot. MoSCoW priorities follow the corresponding SRS
+items. A dash indicates that the SRS gives no matching story code or priority.
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}P{1.5cm}P{3.55cm}P{6.3cm}Q{1.57cm}P{1.9cm}@{}}
   \caption{Azure Boards user stories and acceptance criteria}\label{tab:appa-azure}\\
   \toprule
-  \thead{ID} & \thead{User need or work item} & \thead{Acceptance criteria summary} & \thead{Priority} & \thead{SP / state} \\
+  \thead{SRS} & \thead{User need or work item} & \thead{Acceptance criteria summary} & \thead{Priority} & \thead{SP / state} \\
   \midrule
   \endfirsthead
   \multicolumn{5}{@{}l}{\footnotesize\itshape Table~\thetable{} (continued)}\\
   \toprule
-  \thead{ID} & \thead{User need or work item} & \thead{Acceptance criteria summary} & \thead{Priority} & \thead{SP / state} \\
+  \thead{SRS} & \thead{User need or work item} & \thead{Acceptance criteria summary} & \thead{Priority} & \thead{SP / state} \\
   \midrule
   \endhead
   \bottomrule
   \endlastfoot
   \multicolumn{5}{@{}l}{\textbf{Sprint 1 -- Project foundation}}\\*
-  \#5 & Set up the technical foundation. & Create the repository and define the project structure, branch strategy,
+  -- & Set up the technical foundation. & Create the repository and define the project structure, branch strategy,
     technology stack, and development and deployment environment. & -- & 3\newline Done \\
-  \#9 & Compare candidate AI models. & Define test data and criteria, run experiments for speech synthesis,
+  -- & Compare candidate AI models. & Define test data and criteria, run experiments for speech synthesis,
     translation, and summarization, and record findings for model selection. & -- & 8\newline Done \\
-  \#15 & Clarify user requirements and design the UI flow. & Record functional and technical needs and describe
+  -- & Clarify user requirements and design the UI flow. & Record functional and technical needs and describe
     key screens, states, and transitions. & -- & 8\newline Done \\
   \midrule
   \multicolumn{5}{@{}l}{\textbf{Sprint 2 -- Capture, upload, and transcription}}\\*
-  \#20\newline US1.1 & Record a meeting in the browser. & Start, pause, resume, and stop a recording. Show a timer
+  US1.1 & Record a meeting in the browser. & Start, pause, resume, and stop a recording. Show a timer
     and an audio level meter. Retry failed chunk uploads and save a meeting on Stop. Cover Chrome and Edge. & M & 8\newline Done \\
-  \#26\newline US1.3 & Upload an existing recording to get a transcript. & Check type and size. Send large files
+  US1.3 & Upload an existing recording to get a transcript. & Check type and size. Send large files
     in parts and recover after a connection interruption. Normalize supported files to 16\,kHz mono WAV and
     report corrupt files clearly. & M & 5\newline Done \\
-  \#32\newline US2.1 & Read a transcript in the spoken language. & Preserve English and Vietnamese in mixed meetings,
+  US2.1 & Read a transcript in the spoken language. & Preserve English and Vietnamese in mixed meetings,
     show progress, and allow re-transcription with a fixed language. & M & 8\newline Done \\
-  \#37\newline US2.2 & Read live text while recording. & Display text as speech is recognized, with a target delay
+  US2.2 & Read live text while recording. & Display text as speech is recognized, with a target delay
     of about 3 seconds in the story. Distinguish draft text and replace it with the final transcript after Stop.
     & M & 8\newline Done \\
-  \#42\newline US2.3 & Find, play, and export a transcript. & Show meeting status, synchronize audio with transcript
+  US2.3 & Find, play, and export a transcript. & Show meeting status, synchronize audio with transcript
     lines, support search and TXT/SRT export, and allow renaming or deletion. & M & 5\newline Done \\
   \midrule
   \multicolumn{5}{@{}l}{\textbf{Sprint 3 -- Translation and summarization}}\\*
-  \#60\newline E4 & Read a transcript in a chosen language. & Translate final segments and preserve lines already
+  E4 & Read a transcript in a chosen language. & Translate final segments and preserve lines already
     in the target language. Show original and translated lines together, save the result, and support export.
     & M & 8\newline Done \\
-  \#67\newline E3 & Get a summary when the transcript is ready. & Generate key points and decisions in the chosen
+  E3 & Get a summary when the transcript is ready. & Generate key points and decisions in the chosen
     language. Support meetings of at least one hour and allow regeneration. & M & 8\newline Done \\
   \midrule
   \multicolumn{5}{@{}l}{\textbf{Sprint 4 -- Access, live translation, and transcript correction}}\\*
-  \#73\newline US8.2 & Sign in and keep meetings private. & Provide account sign-up and sign-in, hash passwords,
+  US8.2 & Sign in and keep meetings private. & Provide account sign-up and sign-in, hash passwords,
     enforce ownership, and preserve recording and offline upload after sign-in. & S & 8\newline Done \\
-  \#84 & Read translated text during recording. & Show a translation beneath the original live sentence within a
+  -- & Read translated text during recording. & Show a translation beneath the original live sentence within a
     few seconds. Display the final translation after recording ends. & C & 5\newline Done \\
-  \#101 & Correct errors in the transcript. & Mark edits and allow restoration of the original line. Use edits in
+  -- & Correct errors in the transcript. & Mark edits and allow restoration of the original line. Use edits in
     TXT/SRT/VTT export, update translation, and flag the summary for regeneration. & -- & 5\newline Done \\
   \midrule
   \multicolumn{5}{@{}l}{\textbf{Sprint 5 -- Action items, sharing, and meeting organization}}\\*
-  \#79 & See the action items agreed in a meeting. & Show an owner and due date when stated, link each action to
+  -- & See the action items agreed in a meeting. & Show an owner and due date when stated, link each action to
     the relevant transcript time, and export the summary and actions as Markdown or TXT. & S & 5\newline Done \\
-  \#114\newline US8.2 & Share a meeting with teammates. & The owner can create and revoke a read-only link. Open
+  US8.2 & Share a meeting with teammates. & The owner can create and revoke a read-only link. Open
     the transcript, summary, and available translation through the link. Audio is optional. & S & 5\newline In Progress \\
-  \#115 & Organize meetings by name and tag. & Rename meetings and add or remove tags. Search by name, filter by
+  -- & Organize meetings by name and tag. & Rename meetings and add or remove tags. Search by name, filter by
     tag and date, and sort by newest or oldest. Keep names and tags within the owner's scope. & -- & 5\newline In Progress \\
 \end{longtable}
 \endgroup
@@ -79,17 +79,17 @@ items. A dash indicates that the SRS gives no matching priority.
 \needspace{.29\textheight}
 \subsection{Scope of the final web release}
 
-The final web release scope follows the implementation on \texttt{main}. The board snapshot provides the
+The final web release scope follows the implemented web application. The board snapshot provides the
 historical record for sprint reporting.
 
 \begin{itemize}
-  \item The hosted app uses one shared test account. Registration and per-user ownership from \#73 remain
-    future work.
-  \item Live translation (\#84) and editing individual transcript lines (\#101) are deferred. The release
+  \item The hosted app uses one shared test account. Registration and per-user ownership from the sign-in story
+    remain future work.
+  \item Live translation and editing individual transcript lines are deferred. The release
     supports translation after transcription and re-transcription of the full meeting.
-  \item Action items (\#79) appear in each meeting's Summary tab. A separate cross-meeting action list remains
+  \item Action items appear in each meeting's Summary tab. A separate cross-meeting action list remains
     future work.
-  \item Read-only sharing (\#114) and meeting names and tags (\#115) have been merged into the web application.
+  \item Read-only sharing and meeting names and tags have been merged into the web application.
     Both stories were still In Progress in the 30 November snapshot.
 \end{itemize}
 
@@ -97,8 +97,8 @@ historical record for sprint reporting.
 \section{Additional SRS stories}
 
 Table~\ref{tab:appa-srs} gives the remaining web and future items from the SRS. The points here are SRS
-estimates. The account and sharing requirements of US8.2 are represented by \#73 and \#114 in
-Table~\ref{tab:appa-azure}. The team removed E5/US5.1 and the desktop update and signing item US8.4 from the
+estimates. The account and sharing requirements of US8.2 are represented by the sign-in and sharing
+stories in Table~\ref{tab:appa-azure}. The team removed E5/US5.1 and the desktop update and signing item US8.4 from the
 final delivery scope on 1 December 2026.
 
 \begingroup\small

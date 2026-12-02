@@ -31,8 +31,8 @@ Bảng~\ref{tab:ch4-wbs} nêu các gói tiêu biểu của từng nhánh.
     1 & Quản lý dự án & Khởi động, lập kế hoạch, theo dõi, đóng dự án \\
     2 & E1 -- Ghi lại cuộc họp & Ghi âm trình duyệt, lưu offline, tải tệp lên \\
     3 & E2 -- Transcript & Phiên âm gốc, phiên âm trực tiếp, trang cuộc họp và xử lý tệp dài \\
-    4 & E3 -- Tóm tắt & Model và prompt, map-reduce, job/API, giao diện, đánh giá (\#67) \\
-    5 & E4 -- Dịch & Model, lưu bản dịch, job có tiến độ, giao diện, đánh giá (\#60) \\
+    4 & E3 -- Tóm tắt & Model và prompt, map-reduce, job/API, giao diện, đánh giá \\
+    5 & E4 -- Dịch & Model, lưu bản dịch, job có tiến độ, giao diện, đánh giá \\
     6 & E6 -- Engine STT dùng chung & STT từ xa, API tương thích OpenAI, cấu hình triển khai \\
     7 & E7 -- Triển khai web AWS & Lưu trữ S3, container, proxy, hướng dẫn triển khai \\
     8 & Kiểm thử và phát hành & Kiểm thử tự động, E2E, UAT và phát hành \\
@@ -72,25 +72,25 @@ E (upload) và J (map-reduce) có lần lượt 16 và 12 ngày dự trữ theo 
     \midrule
     \textbf{A} & Khởi động: charter, backlog, yêu cầu và UI/UX & 5 & -- & 0 & 5 & 0 & 5 & \textbf{0} \\
     \textbf{B} & Kiến trúc và môi trường dev & 3 & A & 5 & 8 & 5 & 8 & \textbf{0} \\
-    \textbf{C} & T1.1 Ghi âm trên trình duyệt, gửi chunk & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} \\
-    D & T1.2 Offline/mobile (IndexedDB, đồng bộ) & 6 & C & 16 & 22 & 24 & 30 & 8 \\
+    \textbf{C} & T1.1 Ghi âm trên trình duyệt & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} \\
+    D & T1.2 Ghi khi mất mạng, trên điện thoại & 6 & C & 16 & 22 & 24 & 30 & 8 \\
     E & T1.3 Upload file lớn, chuẩn hoá audio & 6 & B & 8 & 14 & 24 & 30 & 16 \\
     \textbf{F} & STT Whisper, transcript ngôn ngữ gốc & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} \\
     \textbf{G} & Phiên âm live & 5 & C, F & 16 & 21 & 16 & 21 & \textbf{0} \\
     H & Benchmark model LLM & 4 & A & 5 & 9 & 10 & 14 & 5 \\
-    I & \#68 Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 \\
-    J & \#69 Transcript dài (map-reduce) & 3 & I & 12 & 15 & 24 & 27 & 12 \\
-    K & \#70 Bước tóm tắt, lưu trữ, API & 4 & I, F & 16 & 20 & 19 & 23 & 3 \\
-    L & \#71 Tab Summary và Regenerate & 3 & K & 20 & 23 & 23 & 26 & 3 \\
-    M & \#61 Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 \\
-    N & \#62 Lưu bản dịch và API & 3 & M & 12 & 15 & 17 & 20 & 5 \\
-    O & \#63 Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 \\
-    P & \#64 Chọn ngôn ngữ và song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 \\
-    Q & \#65 Xuất TXT/SRT & 2 & N & 15 & 17 & 24 & 26 & 9 \\
-    R & \#66/\#72 Đánh giá chất lượng & 3 & J, O & 18 & 21 & 27 & 30 & 9 \\
-    S & \#99/\#100 Test E2E Sprint 3 & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 \\
+    I & Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 \\
+    J & Transcript dài (map-reduce) & 3 & I & 12 & 15 & 24 & 27 & 12 \\
+    K & Bước tóm tắt, lưu trữ, API & 4 & I, F & 16 & 20 & 19 & 23 & 3 \\
+    L & Tab Summary và Regenerate & 3 & K & 20 & 23 & 23 & 26 & 3 \\
+    M & Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 \\
+    N & Lưu bản dịch và API & 3 & M & 12 & 15 & 17 & 20 & 5 \\
+    O & Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 \\
+    P & Chọn ngôn ngữ và song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 \\
+    Q & Xuất TXT/SRT & 2 & N & 15 & 17 & 24 & 26 & 9 \\
+    R & Đánh giá chất lượng & 3 & J, O & 18 & 21 & 27 & 30 & 9 \\
+    S & Test E2E Sprint 3 & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 \\
     \textbf{U} & Streaming, STT remote, file dài & 5 & G & 21 & 26 & 21 & 26 & \textbf{0} \\
-    \textbf{V} & Deploy AWS (Docker, S3, hướng dẫn) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} \\
+    \textbf{V} & Deploy AWS (container, S3, hướng dẫn) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} \\
     \textbf{W} & UAT, phát hành, đóng dự án & 3 & S, V, R, D, E & 30 & 33 & 30 & 33 & \textbf{0} \\
     \bottomrule
   \end{tabularx}
@@ -117,17 +117,17 @@ E (upload) và J (map-reduce) có lần lượt 16 và 12 ngày dự trữ theo 
     \node[cr] (U) at (8,1.4)   {\textbf{U} (5)\\ Streaming};
     \node[cr] (V) at (10,1.4)  {\textbf{V} (4)\\ Deploy AWS};
     \node[nd] (H) at (2,-1.4)  {\textbf{H} (4)\\ Benchmark};
-    \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ \#68};
-    \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ \#70};
-    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ \#71};
-    \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ \#99/\#100};
-    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ \#69};
-    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ \#66/\#72};
-    \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ \#61};
-    \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ \#63};
-    \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ \#64};
-    \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ \#62};
-    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ \#65};
+    \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ Prompt tóm tắt};
+    \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ Bước tóm tắt};
+    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ Tab Summary};
+    \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ Test E2E};
+    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ Map-reduce};
+    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ Đánh giá};
+    \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ Model dịch};
+    \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ Bước dịch};
+    \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ Song ngữ};
+    \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ Lưu bản dịch};
+    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ Xuất TXT/SRT};
     \node[cr,minimum height=7.9cm] (W) at (14,0.7) {\textbf{W} (3)\\ UAT, phát hành};
     % Critical path
     \draw[ca] (A) -- (B);
@@ -201,17 +201,17 @@ kế hoạch cơ sở. Lịch sprint cấu hình trên Azure Boards kéo dài đ
     \gtask{D -- Offline/mobile}{17}{22} \gslack{23}{30} \\
     \gcrit{G -- Phiên âm live}{17}{21} \\
     \gtask{H -- Benchmark LLM}{6}{9} \gslack{10}{14} \\
-    \gtask{I -- \#68 Model, prompt}{10}{12} \gslack{13}{19} \\
-    \gtask{J -- \#69 Map-reduce}{13}{15} \gslack{16}{27} \\
-    \gtask{K -- \#70 Bước tóm tắt, API}{17}{20} \gslack{21}{23} \\
-    \gtask{L -- \#71 Tab Summary}{21}{23} \gslack{24}{26} \\
-    \gtask{M -- \#61 Model dịch}{10}{12} \gslack{13}{17} \\
-    \gtask{N -- \#62 Lưu bản dịch, API}{13}{15} \gslack{16}{20} \\
-    \gtask{O -- \#63 Bước dịch}{16}{18} \gslack{19}{23} \\
-    \gtask{P -- \#64 Song ngữ}{19}{21} \gslack{22}{26} \\
-    \gtask{Q -- \#65 Xuất TXT/SRT}{16}{17} \gslack{18}{26} \\
-    \gtask{R -- \#66/\#72 Đánh giá}{19}{21} \gslack{22}{30} \\
-    \gtask{S -- \#99/\#100 Test E2E}{24}{27} \gslack{28}{30} \\
+    \gtask{I -- Model, prompt tóm tắt}{10}{12} \gslack{13}{19} \\
+    \gtask{J -- Map-reduce}{13}{15} \gslack{16}{27} \\
+    \gtask{K -- Bước tóm tắt, API}{17}{20} \gslack{21}{23} \\
+    \gtask{L -- Tab Summary}{21}{23} \gslack{24}{26} \\
+    \gtask{M -- Model dịch}{10}{12} \gslack{13}{17} \\
+    \gtask{N -- Lưu bản dịch, API}{13}{15} \gslack{16}{20} \\
+    \gtask{O -- Bước dịch}{16}{18} \gslack{19}{23} \\
+    \gtask{P -- Song ngữ}{19}{21} \gslack{22}{26} \\
+    \gtask{Q -- Xuất TXT/SRT}{16}{17} \gslack{18}{26} \\
+    \gtask{R -- Đánh giá chất lượng}{19}{21} \gslack{22}{30} \\
+    \gtask{S -- Test E2E}{24}{27} \gslack{28}{30} \\
     \gcrit{U -- Streaming, STT remote}{22}{26} \\
     \gcrit{V -- Deploy AWS}{27}{30} \\
     \gcrit{W -- UAT, phát hành}{31}{33}
@@ -228,7 +228,7 @@ cuộc họp, trước khi chuyển sang nghiệm thu.
 
 Bảng~\ref{tab:ch4-release} ghép lịch sprint ở Bảng~\ref{tab:iterations} với
 các mốc phát hành ở Bảng~\ref{tab:ch8-releases}. Cột phạm vi tóm tắt mục tiêu
-của từng sprint. Cột user story liệt kê các mã được xếp vào sprint trên Azure
+của từng sprint. Cột số story đếm các user story được xếp vào sprint trên Azure
 Boards tính đến 30/11/2026.
 
 Sau v0.5, mốc v1.0 dự kiến sau buổi nghiệm thu ngày 03/12/2026. Kế hoạch
@@ -239,15 +239,15 @@ bàn giao gồm Web/PWA, các thành phần STT phục vụ bản web và triể
   \caption{Lộ trình sprint và mốc phiên bản năm 2026}
   \label{tab:ch4-release}
   \small
-  \begin{tabularx}{\linewidth}{@{}P{2.2cm}Q{1.7cm}Q{1.7cm}LP{2.6cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}P{2.2cm}Q{1.7cm}Q{1.7cm}LQ{1.6cm}@{}}
     \toprule
-    \thead{Sprint / Bản} & \thead{Bắt đầu} & \thead{Kết thúc} & \thead{Phạm vi} & \thead{User story} \\
+    \thead{Sprint / Bản} & \thead{Bắt đầu} & \thead{Kết thúc} & \thead{Phạm vi} & \thead{Số story} \\
     \midrule
-    S1 / v0.1 & 11/09 & 25/09 & Thiết lập nền tảng, thử nghiệm mô hình AI và phân tích yêu cầu, luồng giao diện. & \#5, \#9, \#15 \\
-    S2 / v0.2 & 25/09 & 09/10 & Ghi âm, upload, phiên âm ngôn ngữ gốc, transcript trực tiếp, xem và xuất transcript. & \#20, \#26, \#32, \#37, \#42 \\
-    S3 / v0.3 & 19/10 & 30/10 & Dịch transcript và tóm tắt cuộc họp. & \#60, \#67 \\
-    S4 / v0.4 & 02/11 & 12/11 & Đăng nhập và bảo vệ cuộc họp, dịch trực tiếp, sửa transcript. & \#73, \#84, \#101 \\
-    S5 / v0.5 & 13/11 & 27/11 & Trích xuất việc cần làm, chia sẻ cuộc họp và sắp xếp theo tên, thẻ. & \#79, \#114, \#115 \\
+    S1 / v0.1 & 11/09 & 25/09 & Thiết lập nền tảng, thử nghiệm mô hình AI và phân tích yêu cầu, luồng giao diện. & 3 \\
+    S2 / v0.2 & 25/09 & 09/10 & Ghi âm, upload, phiên âm ngôn ngữ gốc, transcript trực tiếp, xem và xuất transcript. & 5 \\
+    S3 / v0.3 & 19/10 & 30/10 & Dịch transcript và tóm tắt cuộc họp. & 2 \\
+    S4 / v0.4 & 02/11 & 12/11 & Đăng nhập và bảo vệ cuộc họp, dịch trực tiếp, sửa transcript. & 3 \\
+    S5 / v0.5 & 13/11 & 27/11 & Trích xuất việc cần làm, chia sẻ cuộc họp và sắp xếp theo tên, thẻ. & 3 \\
     \bottomrule
   \end{tabularx}
 \end{table}

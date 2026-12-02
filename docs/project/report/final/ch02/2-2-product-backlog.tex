@@ -16,9 +16,8 @@ Web App (PWA), and the AWS deployment.
 \needspace{.55\textheight}
 \subsection{Epics and representative stories}
 
-Table~\ref{tab:ch2-epics} summarizes the six epics retained in the delivery scope. The identifiers follow the
-Software Requirements Specification (SRS). A number prefixed with \# identifies an Azure Boards story,
-while a code beginning with US identifies a story in the SRS.
+Table~\ref{tab:ch2-epics} summarizes the six epics retained in the delivery scope. Epic and story codes follow the
+Software Requirements Specification (SRS).
 
 \begin{table}[H]
   \centering
@@ -31,11 +30,11 @@ while a code beginning with US identifies a story in the SRS.
     \thead{ID} & \thead{Epic} & \thead{User capability} & \thead{Stories} & \thead{Priority} \\
     \midrule
     E1 & Meeting capture & Record in the browser, buffer audio during a network interruption, or upload an existing file.
-      & \#20, \#26, US1.2 & M \\
+      & US1.1--US1.3 & M \\
     E2 & Transcription & See live text, review the final transcript in the source language, search, and export it.
-      & \#32, \#37, \#42 & M \\
-    E3 & Summarization & Review key points, decisions, and action items from a meeting in the Summary tab. & \#67 & M \\
-    E4 & Translation & Read a completed transcript in Vietnamese or English alongside the original. & \#60 & M \\
+      & US2.1--US2.3 & M \\
+    E3 & Summarization & Review key points, decisions, and action items from a meeting in the Summary tab. & 1 story & M \\
+    E4 & Translation & Read a completed transcript in Vietnamese or English alongside the original. & 1 story & M \\
     E6 & Shared speech recognition & Route speech-to-text (STT) processing to a remote engine or a shared GPU server.
       & US6.1, US6.2 & M, S \\
     E7 & Web deployment & Access the test deployment over HTTPS, with audio and backups stored on AWS.
@@ -44,8 +43,8 @@ while a code beginning with US identifies a story in the SRS.
   \end{tabularx}
 \end{table}
 
-The later web increments addressed access to the test deployment (\#73), read-only sharing (\#114), and
-meeting organization by name and tags (\#115). Appendix~\ref{app:backlog} gives the full story list, including
+The later web increments addressed access to the test deployment, read-only sharing, and
+meeting organization by name and tags. Appendix~\ref{app:backlog} gives the full story list, including
 the Azure Boards status and the delivery scope of items affected by changes.
 
 \needspace{10\baselineskip}
@@ -61,7 +60,7 @@ places outside a release, such as a commercial service-level commitment in the p
 \needspace{.46\textheight}
 \subsection{Applying INVEST to a user story}
 
-Story \textbf{\#26} describes a user who already has a recording and wants to upload it to obtain a transcript.
+The file upload story (\textbf{US1.3}) describes a user who already has a recording and wants to upload it to obtain a transcript.
 Table~\ref{tab:ch2-invest} applies the INVEST criteria to this story.
 
 \begin{table}[H]
@@ -71,7 +70,7 @@ Table~\ref{tab:ch2-invest} applies the INVEST criteria to this story.
   \small
   \begin{tabularx}{\linewidth}{@{}P{3.25cm}L@{}}
     \toprule
-    \thead{Criterion} & \thead{How story \#26 addresses it} \\
+    \thead{Criterion} & \thead{How US1.3 addresses it} \\
     \midrule
     Independent & The upload flow can be exercised with a sample file. Producing the transcript also requires the STT service. \\
     Negotiable & The team can adjust the file picker and progress indicators while preserving the user's goal. \\
