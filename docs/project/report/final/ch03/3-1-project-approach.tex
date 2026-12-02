@@ -4,7 +4,38 @@
 %  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Chương 4)
 %  Quy ước label: sec:ch3-..., tab:ch3-..., fig:ch3-...
 % =============================================================================
-\section{Lựa chọn phương pháp quản lý dự án}
+\section{Project Approach Selection}
 \label{sec:project-approach}
 
-\canDien[Mục 3.1 (Sơn - BA): Đặc điểm dự án (yêu cầu AI chưa rõ ở mức chất lượng, rủi ro công nghệ, thay đổi phạm vi), so sánh Agile Scrum với Waterfall và lý do lựa chọn Scrum]
+\textbf{SumTalk used Agile Scrum because its AI components needed early evaluation and its release scope changed
+during development.} The workflow was clear from the start, but the team needed sample recordings to evaluate
+transcription accuracy, latency, and the quality of meeting summaries. Working in sprints of about two weeks
+gave the team a chance to test each increment and use the results to plan the next one. A sequential Waterfall
+plan would have required the team to revisit later milestones whenever a new finding changed requirements or design.
+
+Table~\ref{tab:ch3-approach} compares the two approaches against the needs of SumTalk.
+
+\begin{table}[H]
+  \centering
+  \caption{Why SumTalk chose Scrum}
+  \label{tab:ch3-approach}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{2.45cm}LLL@{}}
+    \toprule
+    \thead{Criterion} & \thead{Waterfall} & \thead{Agile Scrum} & \thead{Reason for SumTalk} \\
+    \midrule
+    Scope changes & Plan each phase against an agreed set of requirements. & Reorder the backlog during sprint planning.
+      & The team moved story \#60 from Sprint~4 to Sprint~3 (CR-02). \\
+    Delivery & Review an integrated build in the testing phase. & Review a working increment each sprint.
+      & The team could review capture and transcription before adding summaries and translation. \\
+    Technical risk & Identify risks during design and verify integration during testing. & Try uncertain components early and refine the approach.
+      & Model experiments informed how the team approached summarization and translation (CR-01). \\
+    Progress tracking & Track progress against phase milestones. & Review work and results at sprint boundaries.
+      & Short milestones helped the part-time team track stories and blockers in Azure Boards. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+For changes with scope or cost implications, the team used the Change Log. It records the addition of remote
+speech recognition (CR-05) and the AWS test deployment (CR-06).
