@@ -10,8 +10,7 @@
 \label{sec:devops-org}
 
 \textbf{Kết luận:} công việc được quản lý trên Azure Boards theo hai cấp \textbf{User Story → Task}, với
-\textbf{16 story và 88 task} qua 5 sprint. Cấp Epic chỉ nằm trong tài liệu đặc tả yêu cầu, chưa có Epic,
-Feature hay Bug trên board; đây là điểm cần bổ sung trước khi chụp màn hình cho phần trình bày.
+\textbf{16 story và 88 task} qua 5 sprint. Cấp Epic chỉ nằm trong tài liệu đặc tả yêu cầu.
 
 \subsection{Cấu trúc project và sprint}
 
@@ -40,38 +39,6 @@ khai báo như Bảng~\ref{tab:iterations}.
 Giữa Sprint 2 và Sprint 3 có khoảng nghỉ 10 ngày (09/10-19/10), còn Sprint 3 và 4 chỉ dài 10-11 ngày thay vì
 2 tuần. Khi so sánh velocity ở Mục~\ref{sec:sp-summary} cần tính đến độ dài khác nhau này.
 
-\subsection{Phân cấp work item}
-
-Theo khung của môn học, công việc được chia thành Epic → Feature → User Story → Task/Bug. Bảng~\ref{tab:hierarchy}
-so sánh khung đó với cách nhóm thực sự dùng board.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Phân cấp work item: khung yêu cầu và thực tế trên board}
-  \label{tab:hierarchy}
-  \small
-  \begin{tabularx}{\linewidth}{@{}P{2.3cm}P{1.8cm}L@{}}
-    \toprule
-    \thead{Cấp} & \thead{Trên board} & \thead{Cách nhóm đang làm} \\
-    \midrule
-    Epic       & 0  & Epic E1-E7 định nghĩa trong \docref{02}{Đặc tả yêu cầu phần mềm}~\cite{srs}; epic của từng story ở Bảng~\ref{tab:sp-per-story} \\
-    Feature    & 0  & Không dùng; nhóm story theo bản phát hành bằng tag \\
-    User Story & 16 & Tiêu đề viết theo góc nhìn người dùng (ví dụ \textit{Record a meeting in the browser}), có Story Point, người phụ trách, tag sprint và tag release \\
-    Task       & 88 & Việc cụ thể 1-8 giờ, mỗi task một người, có giờ ước lượng và giờ thực tế \\
-    Bug        & 0  & Taskboard có cột \textit{Bug Fix} nhưng lỗi phát hiện khi test chưa được ghi thành work item riêng \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Board có thêm các trường tuỳ chỉnh (Story Point, Effort, Activity, Effort Type, Actual Start/End) và taskboard có
-các cột từ To Do qua Code Review, Testing, Ready for Release đến Done.
-
-Ba epic E5 (app desktop), E6 (engine STT dùng chung) và E7 (bản web trên AWS), tổng cộng 29 SP theo tài liệu 02,
-đã làm xong nhưng \textbf{không có story nào trên board}. Chúng đến từ các yêu cầu thay đổi CR-03 đến CR-06 và
-được làm trực tiếp trên GitHub. Đây là lý do chính khiến tổng SP trên board (102 SP) thấp hơn backlog đề xuất trong
-tài liệu 02 (134 SP), và cũng là phần giờ công không được ghi lại. E5 (8 SP) sau đó bị loại khỏi bản bàn giao ngày
-01/12/2026 (CR-14, Mục~\ref{sec:change-control}).
-
 \subsection{Cách chia task trong một story}
 
 Từ Sprint 3, mỗi story được chia theo cùng một khuôn để bảo đảm việc kiểm thử bám theo yêu cầu:
@@ -87,8 +54,7 @@ Từ Sprint 3, mỗi story được chia theo cùng một khuôn để bảo đ�
 
 Việc của PO và SM không thuộc story nào được tạo thành task riêng có \textit{Effort Type} = Coordination: lập
 kế hoạch sprint và theo dõi impediment (SM), đặt mục tiêu sprint, refine backlog và nghiệm thu story ở buổi
-review (PO), regression test trước review (QC). Ở Sprint 1 và 2 khuôn này chưa có: không story nào có task
-acceptance criteria riêng, và chỉ 3/8 story có task kiểm thử. Số liệu chi tiết ở Mục~\ref{sec:devops-analysis}.
+review (PO), regression test trước review (QC).
 
 \section{Ước lượng effort}
 \label{sec:estimation}
@@ -156,31 +122,3 @@ của tài liệu 02 (\textit{--}: story khởi động hoặc chưa có trong t
   \multicolumn{3}{@{}l}{\textbf{14 story đã xong}} & \textbf{112} & \textbf{92} & \textbf{214} & \textbf{2,33} \\
 \end{longtable}
 \endgroup
-
-Ba điểm rút ra từ bảng:
-
-\begin{itemize}
-  \item \textbf{Ước lượng lại ở Sprint 1-2:} ba story được hạ điểm khi chốt: benchmark AI từ 20 xuống 8, phiên âm
-        từ 13 xuống 8, upload từ 8 xuống 5. Tổng điểm hai sprint đầu giảm từ 73 xuống 53. Từ Sprint 3, điểm ban đầu và
-        điểm chốt trùng nhau ở cả 8 story, cho thấy nhóm đã ước lượng ổn định hơn khi có velocity tham chiếu.
-  \item \textbf{Story 8 điểm của Sprint 3 tốn nhiều giờ nhất} (3,3-3,4 giờ/SP). Dịch và tóm tắt là hai tính năng
-        AI đầu tiên phụ thuộc vào chất lượng model, cần thêm task viết dữ liệu tham chiếu và đánh giá chất
-        lượng, nên một điểm ``đắt'' hơn các story ở Sprint 4 (2,0-2,3 giờ/SP).
-  \item \textbf{Điểm được nhập muộn:} lịch sử work item cho thấy Story Point của Sprint 1-2 được nhập ngày
-        08/10/2026 và của Sprint 3-4 ngày 12/11/2026, tức cuối sprint; riêng Sprint 5 được nhập ngay khi tạo story (13/11/2026). Board vì thế không chứng minh được thời
-        điểm vote; biên bản Sprint Planning là nguồn đối chiếu (\canDien[biên bản Planning Poker từng sprint]).
-\end{itemize}
-
-\heading{Từ Story Point sang giờ}
-
-Ở cấp task, nhóm ước lượng giờ cho 72 task từ Sprint 2 đến Sprint 5 (Sprint 1 chưa nhập ước lượng). Tổng ước
-lượng là 215 giờ, thực tế 234 giờ, tức vượt \textbf{8,8\%}. Sai số tuyệt đối trung bình mỗi task (MAPE) là
-12,2\%; 54/72 task (75\%) nằm trong khoảng ±25\% so với ước lượng. Tỉ lệ giờ thực tế trên ước lượng theo từng
-sprint là 1,13, 1,06, 1,03 và 1,13 (Sprint 2-5): sai số giảm dần đến Sprint 4 rồi tăng lại ở Sprint 5, khi bốn
-task chuyển tiếp của story việc cần làm vượt tổng cộng 4 giờ. Với hệ số 2,33 giờ/SP, backlog web của tài liệu 02 (134 SP trừ 8 SP
-của E5, còn 126 SP) tương ứng khoảng \textbf{294 giờ}, là con số Story Point dùng để so sánh với COCOMO và Function
-Point ở mục tiếp theo.
-
-Một điểm cần lưu ý khi dùng các con số này: 47/72 task có giờ thực tế bằng đúng giờ ước lượng. Một phần có thể do
-task nhỏ và dễ đoán, nhưng cũng có thể do thành viên điền giờ thực tế bằng số ước lượng thay vì ghi lại giờ đã
-làm. Vì vậy sai số 8,8\% nên được xem là giới hạn dưới của sai lệch thực.

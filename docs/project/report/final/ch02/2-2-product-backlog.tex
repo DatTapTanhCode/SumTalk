@@ -3,49 +3,45 @@
 %  Người viết: Võ Hoàng Sơn (BA)
 %  Nguồn tham khảo: docs/project/report/02-software-requirements-specification.tex (Chương 3)
 %  Ghi chú: Bảng backlog chi tiết đầy đủ đặt ở Phụ lục A (app-a-product-backlog.tex).
-%  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
 \section{Tổng quan Product Backlog}
 \label{sec:product-backlog}
 
-\textbf{Kết luận:} Product Backlog có 7 epic với tổng \textbf{134 SP đề xuất}~\cite{srs}. Sau khi loại ứng dụng desktop
-(E5, 8 SP), phạm vi bàn giao còn 6 epic, \textbf{126 SP}. Trên Azure Boards có 16 user story với 102 SP đã vote
-(Mục~\ref{sec:devops-org}).
+\textbf{Kết luận:} Product Backlog có 7 nhóm tính năng (epic) với tổng \textbf{134 SP đề xuất}~\cite{srs}. Sau khi
+loại ứng dụng desktop (8 SP), phạm vi bàn giao còn 6 nhóm, \textbf{126 SP}. Trên Azure Boards có 16 user story với
+102 SP đã vote.
 
-Bảng~\ref{tab:ch2-epics} tổng hợp các epic theo story point đề xuất và độ ưu tiên MoSCoW: M (Must), S (Should),
-C (Could), W (Won't, không làm ở phiên bản này).
+Bảng~\ref{tab:ch2-epics} tổng hợp các nhóm tính năng theo story point đề xuất và độ ưu tiên MoSCoW: M (Must, bắt
+buộc), S (Should, nên có), C (Could), W (Won't, chưa làm ở phiên bản này).
 
 \begin{table}[htbp]
   \centering
-  \caption{Tổng hợp Product Backlog theo epic}
+  \caption{Tổng hợp Product Backlog theo nhóm tính năng}
   \label{tab:ch2-epics}
   \small
-  \begin{tabularx}{\linewidth}{@{}Q{1cm}LQ{1.3cm}Q{1.8cm}Q{1.9cm}P{3.8cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}LQ{1.3cm}Q{1.8cm}Q{1.9cm}P{4.4cm}@{}}
     \toprule
-    \thead{Epic} & \thead{Tên epic} & \thead{Story} & \thead{SP} & \thead{MoSCoW} & \thead{Trạng thái bàn giao} \\
+    \thead{Nhóm tính năng} & \thead{Story} & \thead{SP} & \thead{MoSCoW} & \thead{Trạng thái bàn giao} \\
     \midrule
-    E1 & Ghi lại cuộc họp & 3 & 34 & M & Done \\
-    E2 & Transcript & 4 & 34 & M & Done \\
-    E3 & Tóm tắt & 1 & 18 & M & Done \\
-    E4 & Dịch & 1 & 19 & M & Done \\
-    E5 & App desktop & 1 & 8 & S & Loại khỏi bàn giao ngày 01/12 \\
-    E6 & Engine STT dùng chung & 2 & 13 & M, S & Done \\
-    E7 & Triển khai web AWS & 1 & 8 & S & Done, chạy HTTPS trên AWS \\
+    Ghi lại cuộc họp & 3 & 34 & M & Done \\
+    Biên bản lời nói (transcript) & 4 & 34 & M & Done \\
+    Tóm tắt & 1 & 18 & M & Done \\
+    Dịch & 1 & 19 & M & Done \\
+    Ứng dụng desktop & 1 & 8 & S & Loại khỏi bàn giao ngày 01/12 \\
+    Phiên âm dùng chung cho máy cấu hình thấp & 2 & 13 & M, S & Done \\
+    Bản web trên đám mây & 1 & 8 & S & Done \\
     \midrule
-    \multicolumn{2}{@{}l}{\textbf{Tổng (đề xuất / bàn giao)}} & \textbf{13} & \textbf{134 / 126} & & \\
+    \textbf{Tổng (đề xuất / bàn giao)} & \textbf{13} & \textbf{134 / 126} & & \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Bốn epic Must (E1--E4, 105 SP) là phạm vi gốc. E5--E7 đến từ các yêu cầu thay đổi ở Sprint 4
-(Mục~\ref{sec:change-control}). Khi thu hẹp phạm vi để tập trung vào web/PWA và AWS, nhóm bỏ E5, một epic Should
-mà nhu cầu chính (thu âm thanh cuộc họp trực tuyến) đã có trên web qua chia sẻ tab có âm thanh trên Chrome/Edge
-(Mục~\ref{sec:scope-users}). Cách làm này đúng với nguyên tắc MoSCoW: hạng mục Should hoặc Could bị cắt trước để
-bảo vệ hạng mục Must. Các story nổi bật trên board gồm ghi âm, phiên âm, transcript
-live, tóm tắt, dịch, đăng nhập, chia sẻ và gắn thẻ cuộc họp. Backlog tương lai gồm nhận diện
-người nói (S), tài khoản và phân quyền đầy đủ (S, bắt buộc trước khi thương mại hoá), dịch trực tiếp (C) và ứng
-dụng di động native (C).
+Bốn nhóm Must đầu tiên (105 SP) là phạm vi gốc; ba nhóm sau đến từ các yêu cầu thay đổi ở Sprint 4
+(Mục~\ref{sec:change-control}). Khi thu hẹp phạm vi để tập trung vào bản web, nhóm bỏ ứng dụng desktop, một hạng mục
+Should mà nhu cầu chính (ghi âm cuộc họp trực tuyến) đã có trên bản web. Cách làm này đúng với nguyên tắc MoSCoW:
+hạng mục Should hoặc Could bị cắt trước để bảo vệ hạng mục Must. Backlog tương lai gồm nhận diện người nói (S), tài
+khoản và phân quyền đầy đủ (S, bắt buộc trước khi thương mại hoá), dịch trực tiếp (C) và ứng dụng điện thoại riêng (C).
 
-Story theo tiêu chí INVEST: viết theo mẫu ``Là\ldots{} tôi muốn\ldots{} để\ldots'', dời được độc lập (story dịch sang Sprint 3,
-CR-02), story trên 13 điểm phải tách nhỏ, và acceptance criteria đánh số để QC viết test case. Danh sách đầy đủ ở
-Phụ lục~\ref{app:backlog}.
+Story được viết theo tiêu chí INVEST: theo mẫu ``Là\ldots{} tôi muốn\ldots{} để\ldots'', dời được độc lập (story dịch
+được dời sang Sprint 3), story trên 13 điểm phải tách nhỏ, và tiêu chí chấp nhận được đánh số để QC viết test case.
+Danh sách đầy đủ ở Phụ lục~\ref{app:backlog}.

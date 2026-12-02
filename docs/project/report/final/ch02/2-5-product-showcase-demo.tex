@@ -5,8 +5,8 @@
 \section{Giới thiệu sản phẩm hoàn thiện và kịch bản demo}
 \label{sec:product-showcase-demo}
 
-\textbf{Tổng quan triển khai:} sản phẩm hoàn thiện vận hành trên nền tảng \textbf{ứng dụng Web (PWA)}, chạy trên
-máy cá nhân hoặc triển khai trên \textbf{AWS} qua HTTPS (đường dẫn ở Mục~\ref{sec:deliverables-links}). Bản tích hợp
+\textbf{Tổng quan triển khai:} sản phẩm hoàn thiện vận hành dưới dạng \textbf{ứng dụng web}, chạy trên
+máy cá nhân hoặc trên đám mây có bảo mật (đường dẫn ở Mục~\ref{sec:deliverables-links}). Bản tích hợp
 đã có đủ Sprint 5 (đăng nhập/đăng xuất, chia sẻ, gắn thẻ và lọc cuộc họp) để phục vụ buổi trình bày
 trực tiếp.
 
@@ -27,7 +27,7 @@ transcript live trên trình duyệt web và tab tóm tắt cuộc họp kèm da
   \label{fig:ch2-showcase}
 \end{figure}
 
-Phần trình bày trực tiếp (Part 1) sử dụng \textbf{5 kịch bản demo đầu cuối (K1--K5)} bằng model Whisper và LLM
+Phần trình bày trực tiếp (Part 1) sử dụng \textbf{5 kịch bản demo đầu cuối (K1--K5)} bằng model AI
 thật, kèm video dự phòng
 (Bảng~\ref{tab:ch2-demo-scenarios}).
 
@@ -40,11 +40,11 @@ thật, kèm video dự phòng
     \toprule
     \thead{Mã} & \thead{Kịch bản} & \thead{Môi trường} & \thead{Luồng thao tác và kết quả kỳ vọng} \\
     \midrule
-    K1 & Đăng nhập và đăng xuất bảo mật & Web AWS (HTTPS) & Truy cập bản web, được chuyển tới trang đăng nhập, đăng nhập bằng tài khoản dùng chung của nhóm để vào danh sách cuộc họp, kiểm tra đăng xuất. \\
-    K2 & Ghi âm cuộc họp trộn Anh -- Việt và live streaming & Web Chrome/Edge (trên máy tính) & Chọn nguồn \textit{Microphone + meeting audio} (chia sẻ tab/màn hình có âm thanh), nói xen kẽ tiếng Việt và tiếng Anh; chữ mới hiện sau $\approx$ 1--2\,s (từ chốt in đậm, phần đang cập nhật in nghiêng mờ), giữ đúng ngôn ngữ gốc từng câu. \\
-    K3 & Upload file ghi âm và kiểm tra transcript & Web AWS / Local & Tải lên file audio có sẵn; xem thanh tiến độ, phát lại âm thanh đồng bộ từng dòng transcript, tìm kiếm từ khoá và xuất file TXT/SRT. \\
-    K4 & Tóm tắt tự động, action items và dịch song ngữ & Web AWS / Local & Mở tab \textit{Summary} kiểm tra tổng quan, ý chính, quyết định và \textit{Action items}; thử tạo lại tóm tắt theo ngôn ngữ; mở tab \textit{Translation} dịch Việt $\leftrightarrow$ Anh song song và xuất bản dịch. \\
-    K5 & Gắn thẻ, lọc danh sách và chia sẻ liên kết đọc & Web AWS & Đổi tên cuộc họp, gắn thẻ, lọc theo thẻ/ngày trên trang danh sách; tạo link chia sẻ, mở bằng trình duyệt ẩn danh (không cần đăng nhập) rồi thu hồi link để xác nhận hết hiệu lực. \\
+    K1 & Đăng nhập và đăng xuất bảo mật & Bản web & Truy cập bản web, được chuyển tới trang đăng nhập, đăng nhập bằng tài khoản dùng chung của nhóm để vào danh sách cuộc họp, kiểm tra đăng xuất. \\
+    K2 & Ghi âm cuộc họp trộn Anh -- Việt và transcript trực tiếp & Trình duyệt máy tính & Chọn ghi cả micro và âm thanh cuộc họp trực tuyến, nói xen kẽ tiếng Việt và tiếng Anh; chữ hiện ra sau khoảng 1--2 giây và giữ đúng ngôn ngữ gốc từng câu. \\
+    K3 & Upload file ghi âm và kiểm tra transcript & Bản web & Tải lên file ghi âm có sẵn; theo dõi tiến độ, nghe lại từng đoạn, tìm kiếm từ khoá và tải biên bản về máy. \\
+    K4 & Tóm tắt tự động, action items và dịch song ngữ & Bản web & Xem phần tóm tắt (tổng quan, ý chính, quyết định, việc cần làm); tạo lại tóm tắt bằng ngôn ngữ khác; xem bản dịch Việt $\leftrightarrow$ Anh song song và tải về. \\
+    K5 & Gắn thẻ, lọc danh sách và chia sẻ liên kết đọc & Bản web & Đổi tên cuộc họp, gắn thẻ, lọc theo thẻ/ngày trên trang danh sách; tạo link chia sẻ, mở bằng trình duyệt ẩn danh (không cần đăng nhập) rồi thu hồi link để xác nhận hết hiệu lực. \\
     \bottomrule
   \end{tabularx}
 \end{table}

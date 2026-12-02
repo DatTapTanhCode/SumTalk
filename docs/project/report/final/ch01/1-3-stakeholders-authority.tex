@@ -28,30 +28,8 @@ tin điều lệ dự án ở Bảng~\ref{tab:ch1-charter}.
   \end{tabularx}
 \end{table}
 
-Các bên liên quan chính, mức ảnh hưởng và cơ chế phối hợp
-được tổng hợp trong Bảng~\ref{tab:ch1-stakeholders}.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Các bên liên quan của dự án SumTalk}
-  \label{tab:ch1-stakeholders}
-  \small
-  \begin{tabularx}{\linewidth}{@{}P{3.6cm}LP{1.9cm}L@{}}
-    \toprule
-    \thead{Bên liên quan} & \thead{Vai trò / mối quan tâm} & \thead{Ảnh hưởng} & \thead{Kênh làm việc} \\
-    \midrule
-    Giảng viên hướng dẫn (MEng. Phan Trung Hieu) & Theo dõi tiến độ, góp ý ở Sprint Review, đánh giá sản phẩm và báo cáo & Cao & Sprint Review, buổi nghiệm thu \\
-    Product Owner (Nguyễn Phúc Điền) & Ưu tiên Product Backlog, đồng ý Change Request, nghiệm thu story (DoD) & Cao & Sprint Planning, Review, Azure Boards \\
-    Scrum Master / PM (Trần Phan Đăng Khôi) & Lập kế hoạch, theo dõi tiến độ/chi phí, gỡ vướng mắc, đề xuất CR & Cao & Daily, Sprint Planning, Azure Boards \\
-    Nhóm phát triển (Duy, Hào, Nhật, Đạt) & Thiết kế kiến trúc, lập trình backend/frontend, triển khai và kiểm thử đơn vị & Cao & Daily, Pull Request, Code Review \\
-    BA (Võ Hoàng Sơn) & Phân tích yêu cầu, viết acceptance criteria, chuẩn bị mẫu tham chiếu AI & Trung bình & Backlog Refinement, DoR \\
-    QC (Trần Hải Đăng) & Lập kế hoạch chất lượng, test case, chạy E2E/manual, xác minh lỗi & Trung bình & Test Plan, QA sign-off \\
-    Người dùng thử (thư ký, trưởng nhóm) & Tính đúng ngôn ngữ, tóm tắt rõ việc cần làm, dễ dùng và bảo mật & Trung bình & Dùng thử bản web \\
-    Nhà cung cấp hạ tầng \& API & AWS, dịch vụ phiên âm và LLM & Thấp & Theo dõi chi phí, giới hạn gọi API \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Ngoài các vai trò trong nhóm, các bên liên quan chính là giảng viên hướng dẫn (theo dõi tiến độ, góp ý ở
+Sprint Review, đánh giá sản phẩm), người dùng thử (thư ký, trưởng nhóm) và các nhà cung cấp dịch vụ đám mây.
 
 Mọi yêu cầu thay đổi phạm vi đều phải đi qua Product Owner và được ghi nhận vào Change Control Log trước khi
-thực hiện; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% do Project Manager phê duyệt với sự đồng ý của PO. Quyền của từng vai trò được thể
-hiện trong ma trận RACI (Bảng~\ref{tab:ch3-raci}).
+thực hiện; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% do Project Manager phê duyệt với sự đồng ý của PO. 
