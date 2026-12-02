@@ -151,7 +151,7 @@ export interface SharedMeeting {
 }
 
 export interface AuthState {
-  /** False when the server has no sign-in (local, LAN and desktop use). */
+  /** False when the server has no sign-in (local and LAN use). */
   enabled: boolean
   signed_in: boolean
   username: string | null

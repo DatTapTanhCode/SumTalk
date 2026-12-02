@@ -1,10 +1,138 @@
 % =============================================================================
 %  Chương 4 - Mục 4.4: Phân bổ nguồn lực và kế hoạch ngân sách
 %  Người viết: Bùi Đoàn Minh Nhật (Dev)
-%  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 6 & 7)
-%  Quy ước label: sec:ch4-..., tab:ch4-..., fig:ch4-...
 % =============================================================================
 \section{Phân bổ nguồn lực và kế hoạch ngân sách}
 \label{sec:resource-budget}
 
-\canDien[Mục 4.4 (Nhật - Dev): Kế hoạch năng lực (Capacity), phân công theo sprint, biểu đồ Resource Histogram, san tải nguồn lực (Resource Leveling) và bảng ngân sách kế hoạch (nhân công + hạ tầng AWS/API)]
+Lịch trình ở Mục~\ref{sec:schedule-release} xác định thứ tự công việc. Khi phân
+bổ nguồn lực, nhóm cần kiểm tra ai có thể đảm nhận từng việc, còn bao nhiêu giờ
+trong sprint và việc điều chuyển có ảnh hưởng đến mốc phát hành hay không. Dự
+toán quy đổi giờ công và cộng chi phí vận hành thử nghiệm bản Web/PWA trên AWS.
+
+\subsection{Năng lực và phân công theo sprint}
+
+Trước khi chốt sprint, nhóm ước tính năng lực từ số giờ thành viên có thể dành
+cho dự án trong các ngày làm việc. Mức dành cho công việc là \(0{,}8\) lần số giờ
+đó, với \(20\%\) để dự phòng cho họp và gián đoạn. Năng lực cả nhóm là tổng năng
+lực từng thành viên.
+
+Bảng~\ref{tab:ch4-resource-assignment} tóm tắt người được giao user story.
+Giờ công được ghi theo người làm task, nên phần đóng góp của từng thành viên
+được đối chiếu riêng ở Bảng~\ref{tab:contribution}.
+
+\begin{table}[H]
+  \centering
+  \caption{Phân công user story theo sprint}
+  \label{tab:ch4-resource-assignment}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{1.7cm}L@{}}
+    \toprule
+    \thead{Sprint} & \thead{Người được giao và user story} \\
+    \midrule
+    1 & Điền (nền tảng kỹ thuật), Đăng (so sánh model AI), Khôi (yêu cầu và luồng giao diện) \\
+    2 & Điền (ghi âm, transcript trực tiếp), Hào (upload, tìm kiếm và xuất transcript), Khôi (transcript ngôn ngữ gốc) \\
+    3 & Đạt (dịch), Nhật (tóm tắt) \\
+    4 & Nhật (đăng nhập), Đạt (dịch trực tiếp), Hào (sửa transcript) \\
+    5 & Hào (việc cần làm). Hai story chia sẻ và sắp xếp cuộc họp phân công ở cấp task. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Khối lượng công việc và san tải}
+
+Mỗi sprint có khối lượng công việc khác nhau. Hình~\ref{fig:ch4-resource-hours}
+đặt giờ kế hoạch cạnh giờ đã ghi của từng sprint để làm rõ chênh lệch.
+Nhóm dùng kết quả so sánh để rà lại ước lượng và cân nhắc điều chuyển công
+việc khi cần giữ mốc phát hành.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar, bar width=13pt, width=0.9\linewidth, height=5.8cm,
+      ymin=0, ymax=90, ylabel={Giờ công}, ytick={0,20,40,60,80},
+      symbolic x coords={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
+      xtick=data, enlarge x limits=0.12, ymajorgrids,
+      grid style={gray!25}, tick label style={font=\small},
+      legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\small},
+      nodes near coords, every node near coord/.append style={font=\scriptsize},
+      /pgf/number format/.cd, use comma, precision=1]
+      \addplot[fill=accentblue,draw=primaryblue]
+        coordinates {(Sprint 1,38) (Sprint 2,67) (Sprint 3,61) (Sprint 4,49) (Sprint 5,38)};
+      \addplot[fill=primaryblue,draw=primaryblue]
+        coordinates {(Sprint 1,28) (Sprint 2,76) (Sprint 3,64.5) (Sprint 4,50.5) (Sprint 5,43)};
+      \legend{Giờ kế hoạch,Giờ đã ghi}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Biểu đồ phân bổ giờ công theo sprint}
+  \label{fig:ch4-resource-hours}
+\end{figure}
+
+Sprint 2 có khối lượng ghi nhận cao nhất, 76 giờ so với 67 giờ kế hoạch.
+Chênh lệch cho biết nên rà lại ước lượng và phân công. Để xác định một người
+có quá tải hay không, cần đối chiếu số giờ được giao với thời gian người đó
+thực sự có thể dành cho sprint.
+
+Khi cần san tải, nhóm ưu tiên giữ chuỗi phiên âm live, streaming và triển
+khai AWS trên đường găng. Có thể dời công việc E (upload) hoặc J (xử lý
+transcript dài) trong giới hạn dự trữ lần lượt là 16 và 12 ngày làm việc, sau
+khi kiểm tra ảnh hưởng đến các việc phụ thuộc ở Bảng~\ref{tab:ch4-cpm}. Với
+phần tóm tắt và dịch, QC có thể chuẩn bị ca kiểm thử song song trong khi Dev
+hoàn tất API. Đây là các phương án điều phối khi phát sinh xung đột lịch.
+
+\subsection{Dự toán nhân công và chi phí vận hành}
+
+Nhân công được quy đổi theo đơn giá kế hoạch \(100.000\) VND/giờ.
+Bảng~\ref{tab:ch4-resource-cost} so sánh dự toán với chi phí nhân công quy đổi
+từ giờ đã ghi. Tổng của năm sprint là 262 giờ, cao hơn 9 giờ so với dự toán
+253 giờ. Phần chênh lệch tương đương \(0{,}90\) triệu VND.
+
+\begin{table}[H]
+  \centering
+  \caption{Đối chiếu dự toán và giờ công ghi nhận theo sprint}
+  \label{tab:ch4-resource-cost}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+    \toprule
+    \thead{Sprint} & \thead{Giờ kế hoạch} & \thead{Giờ đã ghi}
+      & \shortstack[r]{\thead{Dự toán}\\(triệu VND)} & \shortstack[r]{\thead{Quy đổi giờ đã ghi}\\(triệu VND)} \\
+    \midrule
+    1 & 38 & 28   & 3,80 & 2,80 \\
+    2 & 67 & 76   & 6,70 & 7,60 \\
+    3 & 61 & 64,5 & 6,10 & 6,45 \\
+    4 & 49 & 50,5 & 4,90 & 5,05 \\
+    5 & 38 & 43   & 3,80 & 4,30 \\
+    \midrule
+    \textbf{Tổng} & \textbf{253} & \textbf{262} & \textbf{25,30} & \textbf{26,20} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Dự toán vận hành thử gồm EC2, EBS, địa chỉ IPv4, S3 và API cho phiên âm, tóm
+tắt, dịch. Kịch bản tham chiếu dùng EC2 CPU 730 giờ/tháng và 100 giờ audio
+tính phí. Theo tỷ giá dự toán \(26.000\) VND/USD, phần AWS ước tính
+\(2.120.900\) VND/tháng, còn API ước tính \(234.000\) VND/tháng. Nhóm dự trù
+\(3.000.000\) VND/tháng để có dư địa khi giờ chạy hoặc lưu lượng thay đổi.
+
+\begin{table}[H]
+  \centering
+  \caption{Ngân sách đề xuất cho dự án Web/PWA}
+  \label{tab:ch4-web-budget}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lr@{}}
+    \toprule
+    \thead{Khoản mục} & \thead{Dự toán (VND)} \\
+    \midrule
+    Nhân công (253 giờ) & 25.300.000 \\
+    AWS và API (2 tháng thử nghiệm) & 6.000.000 \\
+    Dự phòng (10\% của 31.300.000 VND) & 3.130.000 \\
+    \midrule
+    \textbf{Tổng ngân sách đề xuất} & \textbf{34.430.000} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Khoản AWS và API ở Bảng~\ref{tab:ch4-web-budget} là dự trù. Tổng chi phí thực
+tế chỉ có thể chốt sau khi đối chiếu hóa đơn AWS và nhà cung cấp API với số
+giờ công đã ghi nhận.

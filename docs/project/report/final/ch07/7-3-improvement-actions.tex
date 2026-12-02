@@ -7,4 +7,53 @@
 \section{Các hành động cải tiến đã triển khai}
 \label{sec:improvement-actions}
 
-\canDien[Mục 7.3 (Đạt - Class SM): Bảng tổng hợp các hành động cải tiến theo cấu trúc Vấn đề -- Nguyên nhân gốc rễ -- Hành động khắc phục -- Người phụ trách -- Trạng thái/Kết quả]
+Bảng~\ref{tab:ch7-actions-done} gồm các cải tiến \emph{đã thực hiện} và có dấu vết trong board hoặc repo. Cột phụ trách lấy
+theo người được giao task hoặc tài khoản thực hiện.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}Q{0.9cm}P{4.1cm}P{4.4cm}P{2.1cm}P{3.2cm}@{}}
+  \caption{Cải tiến đã thực hiện}\label{tab:ch7-actions-done}\\
+  \toprule
+  \thead{Vấn đề} & \thead{Nguyên nhân gốc} & \thead{Hành động} & \thead{Phụ trách} & \thead{Dấu vết} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Vấn đề} & \thead{Nguyên nhân gốc} & \thead{Hành động} & \thead{Phụ trách} & \thead{Dấu vết} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  P1 & Không có task nào cho việc lập kế hoạch, nên việc này không có chủ & A1. Tạo task refine và lập kế hoạch sprint, nhập backlog ngay đầu sprint & Khôi (SM), Điền (PO) & Task lập kế hoạch có từ Sprint 3 \\
+  P2 & BA và QC nhận task phát triển, không có task yêu cầu theo story & A2. Mỗi story có task acceptance criteria (BA) và task kiểm thử (QC) & Sơn (BA), Đăng (QC) & 8/8 story từ Sprint 3 \\
+  P2 & Kiểm thử chỉ theo từng story, không kiểm lại toàn bộ & A3. Thêm regression test trước Sprint Review & Đăng (QC) & Task regression ở Sprint 4 \\
+  P4 & Giữ thay đổi trên máy; quyền repo không được kiểm tra từ đầu & A4. Commit theo task và mở pull request; mọi thành viên dùng tài khoản của mình & Đạt (Dev), cả nhóm & 16 pull request; 8 thành viên có commit trong Sprint 5 \\
+  P4 & Pull request gộp quá lớn, khó rà & A5. Hoàn tác và merge lại theo từng phần & Đạt (Dev) & Tách thành 4 pull request (12/11) \\
+  P6 & Story dở dang không được đánh dấu & A6. Chuyển đúng story sang sprint sau, gắn nhãn chuyển tiếp & \canDien[người thực hiện] & Story việc cần làm và các task con \\
+  P9 & Không ai được chỉ định rà trước khi merge & A7. Rà pull request của Sprint 5 trước khi merge & Đạt (Dev) & Gỡ một tính năng ngoài phạm vi, sửa hai lỗi \\
+\end{longtable}
+\endgroup
+
+Các hành động \emph{chưa thực hiện} được đề xuất cho giai đoạn sau trong Bảng~\ref{tab:ch7-actions-open}. Nhóm chỉ chọn việc
+đo được, để buổi Retrospective kế tiếp trả lời được ``đã làm hay chưa''.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hành động cải tiến đề xuất}
+  \label{tab:ch7-actions-open}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{1.1cm}LP{2.4cm}P{4.6cm}@{}}
+    \toprule
+    \thead{Vấn đề} & \thead{Hành động} & \thead{Phụ trách (đề xuất)} & \thead{Cách đo} \\
+    \midrule
+    P10 & B1. Giới hạn WIP cột Testing và Ready for Release; chuyển Done ngay khi test đạt & Khôi, Đăng & Số task Remaining Work bằng 0 mà chưa Done khi hết sprint: 0 \\
+    P7 & B2. PO chỉ nhận story khi demo trên bản tích hợp; ghi link pull request vào story & Điền & 100\% story Done có link pull request \\
+    P9 & B3. Bắt buộc một người khác review và test tự động đạt trước khi merge & Đạt & 100\% pull request có review \\
+    P8 & B4. Không chuyển task phát triển sang In Progress khi acceptance criteria chưa Done & Sơn & Số story có acceptance criteria xong trước khi code: 100\% \\
+    P5 & B5. Mỗi CR được duyệt phải có story, điểm và người duyệt trước khi làm & Điền, Khôi & 0 CR thiếu story \\
+    P7, P9 & B6. Ghi lỗi QC thành work item Bug gắn với story & Đăng & Số Bug được ghi trên mỗi sprint \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,11 +1,59 @@
 % =============================================================================
 %  Chương 2 - Mục 2.1: Phạm vi dự án và người dùng mục tiêu
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Mục 2.2),
-%                   docs/project/report/02-software-requirements-specification.tex (Chương 2)
-%  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
 \section{Phạm vi dự án và người dùng mục tiêu}
 \label{sec:scope-users}
 
-\canDien[Mục 2.1 (Điền - PO): Xác định phạm vi In-Scope / Out-of-Scope (kể cả phần mở rộng theo CR) và các nhóm người dùng mục tiêu của SumTalk]
+\textbf{Kết luận:} sản phẩm bàn giao là một \textbf{ứng dụng web} chạy trên trình duyệt và trên đám mây, bao gồm toàn bộ
+luồng chính từ ghi âm hoặc tải file đến phiên âm, tóm tắt và dịch, cùng các tính năng chia sẻ, sắp xếp cuộc họp và
+đăng nhập. Ứng dụng desktop đã được thống nhất loại khỏi phạm vi bàn giao (Bảng~\ref{tab:ch2-scope}).
+
+\begin{table}[H]
+  \centering
+  \caption{Phạm vi bàn giao và ngoài phạm vi}
+  \label{tab:ch2-scope}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Nội dung} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Trong phạm vi}}\\
+    Ghi âm, tải file & Ghi âm cuộc họp trực tiếp hoặc ghi cả âm thanh cuộc họp trực tuyến; không mất bản ghi khi rớt
+      mạng; tải lên file ghi âm có sẵn \\
+    Biên bản lời nói & Phiên âm đúng ngôn ngữ từng câu (Anh, Việt, trộn); chữ hiện ra ngay khi đang nói; xử lý được
+      cuộc họp trên 60 phút; nghe lại, tìm kiếm và tải biên bản về máy \\
+    Tóm tắt, dịch & Tự động tóm tắt ý chính, quyết định và việc cần làm; dịch song ngữ Việt $\leftrightarrow$ Anh \\
+    Bản web & Truy cập qua internet có bảo mật; dữ liệu lưu và sao lưu trên đám mây; máy cấu hình thấp vẫn dùng được \\
+    Chia sẻ, quản lý & Gửi link xem cuộc họp cho người khác; đổi tên, gắn thẻ, tìm và sắp xếp cuộc họp; đăng nhập \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Ngoài phạm vi}}\\
+    Ứng dụng desktop & Loại khỏi bàn giao để tập trung vào bản web \\
+    Tài khoản riêng & Hiện dùng một tài khoản thử nghiệm chung, chưa có tài khoản và quyền riêng cho từng người \\
+    Dịch trực tiếp, sửa biên bản & Chưa có trong sản phẩm, đưa vào lộ trình sau nghiệm thu \\
+    Khác & Trang việc cần làm của nhiều cuộc họp, nhận diện người nói, ứng dụng điện thoại riêng \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Người dùng mục tiêu}
+
+Sản phẩm phục vụ bốn nhóm người dùng chính (Bảng~\ref{tab:ch2-personas}); thư ký và trưởng nhóm là hai nhóm dùng
+thường xuyên nhất.
+
+\begin{table}[H]
+  \centering
+  \caption{Các nhóm người dùng mục tiêu của SumTalk}
+  \label{tab:ch2-personas}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{4.2cm}LP{4.2cm}@{}}
+    \toprule
+    \thead{Nhóm người dùng} & \thead{Nhu cầu cốt lõi} & \thead{Thiết bị} \\
+    \midrule
+    Thư ký / người ghi biên bản & Có biên bản chính xác và bản tóm tắt ngay sau họp, tìm nhanh đoạn cần kiểm tra & Máy tính \\
+    Trưởng nhóm / quản lý & Nắm nhanh quyết định, việc cần làm và chia sẻ cho thành viên vắng & Laptop, điện thoại \\
+    Thành viên họp đa ngôn ngữ & Đọc cuộc họp trộn Anh -- Việt đúng ngôn ngữ gốc hoặc bản dịch song ngữ & Bất kỳ trình duyệt nào \\
+    Nhân viên dùng máy văn phòng & Dùng được mà không phải cài đặt hay tải phần mềm nặng & Laptop văn phòng \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

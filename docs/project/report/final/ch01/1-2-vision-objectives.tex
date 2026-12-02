@@ -1,10 +1,73 @@
 % =============================================================================
 %  Chương 1 - Mục 1.2: Tầm nhìn sản phẩm và mục tiêu SMART
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Mục 1.2 & Chương 2)
-%  Quy ước label: sec:ch1-..., tab:ch1-..., fig:ch1-...
 % =============================================================================
 \section{Tầm nhìn sản phẩm và mục tiêu SMART}
 \label{sec:vision-objectives}
 
-\canDien[Mục 1.2 (Điền - PO): Nêu tầm nhìn sản phẩm SumTalk và bảng 6 mục tiêu SMART (M1--M6) kèm tiêu chí đo lường cụ thể]
+\textbf{Tầm nhìn sản phẩm:} SumTalk hướng tới việc trở thành công cụ trợ lý biên bản họp gọn nhẹ, đáng tin cậy
+và chủ động dữ liệu cho các nhóm phát triển phần mềm và doanh nghiệp vừa: chỉ với một lần bấm ghi âm hoặc tải
+file cuộc họp, người dùng nhận được transcript đúng ngôn ngữ từng câu ngay trong lúc họp, kèm biên bản tóm tắt
+có cấu trúc, danh sách việc cần làm và bản dịch song ngữ Việt $\leftrightarrow$ Anh.
+
+Để cụ thể hoá tầm nhìn và làm căn cứ nghiệm thu, dự án xác định \textbf{6 mục tiêu SMART (M1--M6)} gắn với các
+mốc sprint cụ thể (Bảng~\ref{tab:ch1-objectives}). Nhóm mục tiêu M1--M4 tập trung vào năng lực cốt lõi của sản
+phẩm, M5 bảo đảm khả năng triển khai thực tế trên nền tảng web và đám mây, còn M6 kiểm soát ràng buộc ngân sách.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sáu mục tiêu dự án theo tiêu chí SMART}
+  \label{tab:ch1-objectives}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{0.9cm}LLP{2.2cm}@{}}
+    \toprule
+    \thead{Mã} & \thead{Mục tiêu} & \thead{Thước đo kiểm chứng} & \thead{Hạn mốc} \\
+    \midrule
+    M1 & Ghi âm hoặc tải file cuộc họp và nhận transcript đúng ngôn ngữ người nói (Anh, Việt, trộn)
+       & Dùng được trên trình duyệt máy tính và điện thoại, kể cả khi mất mạng tạm thời; kiểm thử đầu cuối đạt & Sprint 1--2 \\
+    M2 & Hiển thị transcript trực tiếp ngay khi đang nói
+       & Chữ hiện ra trong vòng 3--5 giây sau khi nói (thực tế khoảng 1--2 giây) & Sprint 4 \\
+    M3 & Tự động tóm tắt (tổng quan, ý chính, quyết định, việc cần làm) và dịch Việt $\leftrightarrow$ Anh
+       & Tính năng tóm tắt và dịch đạt tiêu chí chấp nhận; toàn bộ 23 kịch bản kiểm thử thủ công đã được chạy & Sprint 3 \\
+    M4 & Xử lý được cuộc họp dài từ 60 phút trở lên
+       & File họp dài được chia đoạn để xử lý; thử nghiệm với file 11,6 phút xong trong chưa đến 1 phút & Sprint 4 \\
+    M5 & Có bản web trên đám mây để demo và thử nghiệm, dùng được cả trên máy văn phòng cấu hình thấp
+       & Có địa chỉ web bảo mật, đăng nhập được, dữ liệu lưu trên đám mây; máy không có card đồ hoạ vẫn phiên âm được & Sprint 4 \\
+    M6 & Hoàn thành trong phạm vi ngân sách dự kiến
+       & Chi phí thực tế nằm trong ngân sách 34,43 triệu VND (chỉ số hiệu quả chi phí CPI từ 0,9 trở lên) & Cuối dự án \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Lộ trình thực hiện các mục tiêu trên được gắn với sáu mốc chính từ M0 (khởi động ngày 11/09/2026) đến M5 (bàn giao
+ngày 27/11/2026) và mốc nghiệm thu cuối dự kiến ngày 03/12/2026, như minh hoạ ở Hình~\ref{fig:ch1-milestones}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      ms/.style={circle,draw=white,line width=1pt,fill=primaryblue,inner sep=3pt},
+      plan/.style={circle,draw=primaryblue,line width=1pt,fill=white,inner sep=3pt},
+      lbl/.style={text width=2.8cm,align=center,font=\footnotesize,inner sep=1pt,
+                  execute at begin node=\setstretch{1.05}}]
+    \draw[line width=1.2pt,primaryblue] (0,0) -- (12.4,0);
+    \draw[-{Stealth[length=3mm]},line width=1.2pt,primaryblue,dashed] (12.4,0) -- (15.3,0);
+    \foreach \x/\m/\when/\what in {
+        1.2/M0/11--09--2026/{Charter, backlog, yêu cầu và UI/UX được duyệt},
+        5.7/M2/09--10--2026/{Ghi âm, upload, phiên âm trực tiếp},
+        10.1/M4/12--11--2026/{Transcript live nhanh hơn, bản web trên đám mây}} {
+      \node[ms] at (\x,0) {};
+      \node[lbl,above=7pt] at (\x,0) {\textbf{\m} (\when)\\ \what};
+    }
+    \foreach \x/\m/\when/\what in {
+        3.4/M1/25--09--2026/{Nền tảng ban đầu, thử nghiệm model AI},
+        7.9/M3/30--10--2026/{Tóm tắt, dịch, kiểm thử E2E},
+        12.1/M5/27--11--2026/{Sprint 5: chia sẻ, gắn tag, đăng nhập}} {
+      \node[ms] at (\x,0) {};
+      \node[lbl,below=7pt] at (\x,0) {\textbf{\m} (\when)\\ \what};
+    }
+    \node[plan] at (14.0,0) {};
+    \node[lbl,above=7pt] at (14.0,0) {\textbf{Nghiệm thu}\\ 03/12/2026\\ (dự kiến)};
+  \end{tikzpicture}
+  \caption{Các mốc chính của dự án SumTalk từ khởi động đến nghiệm thu dự kiến}
+  \label{fig:ch1-milestones}
+\end{figure}

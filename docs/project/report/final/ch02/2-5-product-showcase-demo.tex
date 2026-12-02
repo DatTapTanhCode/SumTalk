@@ -1,11 +1,50 @@
 % =============================================================================
 %  Chương 2 - Mục 2.5: Giới thiệu sản phẩm hoàn thiện và kịch bản demo
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex (Release Notes),
-%                   docs/screenshots/ui-spec/
-%  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
 \section{Giới thiệu sản phẩm hoàn thiện và kịch bản demo}
 \label{sec:product-showcase-demo}
 
-\canDien[Mục 2.5 (Điền - PO): Giới thiệu các tính năng hoàn thiện của bản Web và Desktop Windows kèm các kịch bản demo đầu cuối (ghi âm trực tiếp, live transcript/dịch, upload file, tóm tắt, sửa transcript, action item, chia sẻ)]
+\textbf{Tổng quan triển khai:} sản phẩm hoàn thiện vận hành dưới dạng \textbf{ứng dụng web}, chạy trên
+máy cá nhân hoặc trên đám mây có bảo mật (đường dẫn ở Mục~\ref{sec:deliverables-links}). Bản tích hợp
+đã có đủ Sprint 5 (đăng nhập/đăng xuất, chia sẻ, gắn thẻ và lọc cuộc họp) để phục vụ buổi trình bày
+trực tiếp.
+
+Hình~\ref{fig:ch2-showcase} minh hoạ hai màn hình trọng tâm của sản phẩm: màn hình ghi âm trực tiếp với
+transcript live trên trình duyệt web và tab tóm tắt cuộc họp kèm danh sách việc cần làm.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \fbox{\includegraphics[width=0.96\linewidth]{record-live.png}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \fbox{\includegraphics[width=0.96\linewidth]{meeting-summary.png}}
+  \end{minipage}
+  \caption{Giao diện SumTalk: màn hình ghi âm live trên trình duyệt web (trái) và tab tóm tắt kèm action items (phải)}
+  \label{fig:ch2-showcase}
+\end{figure}
+
+Phần trình bày trực tiếp (Part 1) sử dụng \textbf{5 kịch bản demo đầu cuối (K1--K5)} bằng model AI
+thật, kèm video dự phòng
+(Bảng~\ref{tab:ch2-demo-scenarios}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kịch bản demo đầu cuối cho sản phẩm SumTalk}
+  \label{tab:ch2-demo-scenarios}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{0.9cm}P{3.4cm}P{2.6cm}L@{}}
+    \toprule
+    \thead{Mã} & \thead{Kịch bản} & \thead{Môi trường} & \thead{Luồng thao tác và kết quả kỳ vọng} \\
+    \midrule
+    K1 & Đăng nhập và đăng xuất bảo mật & Bản web & Truy cập bản web, được chuyển tới trang đăng nhập, đăng nhập bằng tài khoản dùng chung của nhóm để vào danh sách cuộc họp, kiểm tra đăng xuất. \\
+    K2 & Ghi âm cuộc họp trộn Anh -- Việt và transcript trực tiếp & Trình duyệt máy tính & Chọn ghi cả micro và âm thanh cuộc họp trực tuyến, nói xen kẽ tiếng Việt và tiếng Anh; chữ hiện ra sau khoảng 1--2 giây và giữ đúng ngôn ngữ gốc từng câu. \\
+    K3 & Upload file ghi âm và kiểm tra transcript & Bản web & Tải lên file ghi âm có sẵn; theo dõi tiến độ, nghe lại từng đoạn, tìm kiếm từ khoá và tải biên bản về máy. \\
+    K4 & Tóm tắt tự động, action items và dịch song ngữ & Bản web & Xem phần tóm tắt (tổng quan, ý chính, quyết định, việc cần làm); tạo lại tóm tắt bằng ngôn ngữ khác; xem bản dịch Việt $\leftrightarrow$ Anh song song và tải về. \\
+    K5 & Gắn thẻ, lọc danh sách và chia sẻ liên kết đọc & Bản web & Đổi tên cuộc họp, gắn thẻ, lọc theo thẻ/ngày trên trang danh sách; tạo link chia sẻ, mở bằng trình duyệt ẩn danh (không cần đăng nhập) rồi thu hồi link để xác nhận hết hiệu lực. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

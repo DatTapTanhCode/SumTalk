@@ -1,10 +1,35 @@
 % =============================================================================
 %  Chương 1 - Mục 1.3: Các bên liên quan và phân quyền dự án
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Mục 2.4 & 2.7)
-%  Quy ước label: sec:ch1-..., tab:ch1-..., fig:ch1-...
 % =============================================================================
 \section{Các bên liên quan và phân quyền dự án}
 \label{sec:stakeholders-authority}
 
-\canDien[Mục 1.3 (Điền - PO): Bảng các bên liên quan (Stakeholders), mức độ ảnh hưởng, cách phối hợp và bảng phân quyền ra quyết định dự án]
+\textbf{Mô hình quản trị:} Product Owner quyết định phạm vi, thứ tự ưu tiên và nghiệm thu; Project Manager/Scrum
+Master lập kế hoạch, theo dõi tiến độ, chi phí và phê duyệt các thay đổi lớn với sự đồng ý của PO~\cite{pid}. Thông
+tin điều lệ dự án ở Bảng~\ref{tab:ch1-charter}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thông tin điều lệ dự án (Project Charter)}
+  \label{tab:ch1-charter}
+  \small
+  \begin{tabularx}{0.95\linewidth}{@{}P{5.4cm}L@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Thông tin xác lập} \\
+    \midrule
+    Tên dự án & SumTalk -- ghi âm, phiên âm, tóm tắt và dịch biên bản cuộc họp \\
+    Giảng viên hướng dẫn & MEng. Phan Trung Hieu (CO3011) \\
+    Product Owner (PO) & Nguyễn Phúc Điền \\
+    Project Manager / Scrum Master (SM) & Trần Phan Đăng Khôi \\
+    Ngày khởi động (M0) & 11/09/2026 (bàn giao M5: 27/11/2026; nghiệm thu dự kiến: 03/12/2026) \\
+    Tổng ngân sách kế hoạch đề xuất & 34.430.000 VND (bao gồm 10\% dự phòng) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ngoài các vai trò trong nhóm, các bên liên quan chính là giảng viên hướng dẫn (theo dõi tiến độ, góp ý ở
+Sprint Review, đánh giá sản phẩm), người dùng thử (thư ký, trưởng nhóm) và các nhà cung cấp dịch vụ đám mây.
+
+Mọi yêu cầu thay đổi phạm vi đều phải đi qua Product Owner và được ghi nhận vào Change Control Log trước khi
+thực hiện; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% do Project Manager phê duyệt với sự đồng ý của PO. 

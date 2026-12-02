@@ -1,0 +1,17 @@
+pr	created_utc	merged_utc	author	merged_by	reviews	comments	additions	deletions	title
+1	2026-11-12T15:56:32Z	2026-11-12T16:01:39Z	datanthan	datanthan	0	0	4311	660	Sprint 3: tóm tắt và dịch transcript (#67, #60)
+2	2026-11-12T15:56:35Z	2026-11-12T16:02:01Z	datanthan	datanthan	0	0	4858	36	App desktop Windows (Electron + bộ cài NSIS)
+3	2026-11-12T15:56:37Z	2026-11-12T16:02:55Z	datanthan	datanthan	0	0	1143	105	Transcript live từng từ, file dài theo đoạn, engine STT remote
+4	2026-11-12T15:56:39Z	2026-11-12T16:03:52Z	datanthan	datanthan	0	0	781	6	Deploy bản web lên AWS EC2 + S3 (Docker, Caddy HTTPS)
+5	2026-11-12T15:56:41Z	2026-11-12T16:04:30Z	datanthan	datanthan	0	0	1763	0	Tài liệu quản lý dự án (21 file .md)
+6	2026-11-12T16:06:29Z	2026-11-12T16:07:46Z	datanthan	datanthan	0	1	8529	131	Đưa desktop, streaming STT, AWS và tài liệu vào main (gộp #2–#5)
+7	2026-11-12T16:11:26Z	2026-11-12T16:12:31Z	datanthan	datanthan	0	0	4858	36	[2/5] App desktop Windows (Electron + bộ cài NSIS)
+8	2026-11-12T16:11:29Z	2026-11-12T16:14:22Z	datanthan	datanthan	0	0	5986	126	[3/5] Transcript live từng từ, file dài theo đoạn, engine STT remote
+9	2026-11-12T16:11:31Z	2026-11-12T16:28:25Z	datanthan	datanthan	0	0	6766	131	[4/5] Deploy bản web lên AWS EC2 + S3 (Docker, Caddy HTTPS)
+10	2026-11-12T16:11:34Z	2026-11-12T16:28:44Z	datanthan	datanthan	0	0	8529	131	[5/5] Tài liệu quản lý dự án (21 file .md)
+11	2026-11-12T16:45:03Z	2026-11-20T03:20:30Z	datanthan	DatTapTanhCode	0	0	391	0	Tài liệu 22: đặc tả UI/UX theo giao diện v0.4
+12	2026-11-19T15:52:24Z	2026-11-24T13:57:24Z	Haidendoo	DatTapTanhCode	0	0	776	39	Sprint 5: share a meeting, organize meetings with names and tags
+13	2026-11-24T16:18:55Z	2026-11-24T16:19:45Z	datanthan	DatTapTanhCode	0	0	8710	1717	Bộ tài liệu quản lý dự án: gộp thành 6 tài liệu và báo cáo PDF (LaTeX)
+14	2026-11-26T09:39:46Z	2026-11-26T09:41:07Z	dangkhoi-dev	dangkhoi-dev	0	0	929	105	feat(sprint5): sign-in page and finish share/organize UI
+15	2026-11-29T13:48:36Z	2026-11-29T13:48:53Z	ken-nguyen-2605	ken-nguyen-2605	0	0	94	0	ops: task assignment for presentation
+16	2026-11-30T08:58:53Z	2026-11-30T08:59:12Z	dangkhoi-dev	dangkhoi-dev	0	0	1104	0	docs(final): SM sections - roster & contribution, 4.1, 4.2 agile, 5.2 & 5.3

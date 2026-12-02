@@ -1,10 +1,58 @@
 % =============================================================================
 %  Chương 8 - Mục 8.4: Bài học kinh nghiệm và khuyến nghị phát triển
 %  Người viết: Bùi Đoàn Minh Nhật (Dev)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex (Chương 4 & 5)
-%  Quy ước label: sec:lessons-recommendations, tab:ch8-...
 % =============================================================================
 \section{Bài học kinh nghiệm và khuyến nghị phát triển}
 \label{sec:lessons-recommendations}
 
-\canDien[Mục 8.4 (Nhật - Dev): Tổng hợp các bài học kinh nghiệm (quản lý dự án và kỹ thuật), những điểm làm tốt, điểm cần cải thiện và khuyến nghị phát triển SumTalk cho giai đoạn tiếp theo]
+Qua năm sprint, nhóm đưa SumTalk từ thử nghiệm phiên âm đến một bản Web/PWA
+có thể trình diễn trên AWS. Kết quả thực hiện cho thấy nhóm đã cải thiện cách
+gắn tiêu chí chấp nhận với kiểm thử. Việc dồn công việc về cuối sprint và đối
+chiếu trạng thái phát hành vẫn là những điểm cần cải thiện trong chu kỳ sau.
+
+\subsection{Bài học từ quá trình thực hiện}
+
+\textbf{Dành thời gian cho kiểm thử và phát hành ngay khi lập sprint.}
+Sprint 4 đóng 15/18 task trong ngày cuối. Sang Sprint 5, hai user story
+chia sẻ và sắp xếp cuộc họp vẫn mở trên Azure Boards tại thời điểm tổng hợp, dù phần
+triển khai đã được hợp nhất (Bảng~\ref{tab:ch7-problems} và
+Mục~\ref{subsec:ch8-sow}). Khi review và kiểm thử dồn vào cuối sprint,
+nhóm có ít thời gian xử lý lỗi và xác nhận bản bàn giao. Trạng thái hoàn tất
+cần được đối chiếu với kết quả kiểm thử và phiên bản đã triển khai.
+
+\textbf{Gắn tiêu chí chấp nhận với bằng chứng kiểm thử.}
+Tỷ lệ story có task tiêu chí chấp nhận tăng từ 0/8 lên 8/8. Tỷ lệ có task
+kiểm thử tăng từ 3/8 lên 8/8 khi so sánh Sprint 1--2 với Sprint 3--5
+(Bảng~\ref{tab:qc-before-after}). Cách phân công này giúp nhóm truy vết từ
+yêu cầu đến công việc kiểm thử. Muốn biết chất lượng sản phẩm thay đổi ra sao,
+nhóm cần lưu thêm kết quả chạy từng ca và lỗi phát hiện trên từng phiên bản.
+
+\textbf{Kiểm chứng các luồng chính trên môi trường bàn giao.}
+Phương án triển khai Web/PWA trên AWS dùng HTTPS và S3, đồng thời hỗ trợ
+dịch vụ phiên âm từ xa cho môi trường không có GPU
+(Bảng~\ref{tab:ch8-objectives}). Khi cấu hình máy chủ, lưu trữ hoặc mô hình
+thay đổi, nhóm cần chạy lại các luồng ghi âm, tải tệp, tóm tắt và chia sẻ
+để phát hiện lỗi tích hợp trước buổi demo.
+
+\subsection{Khuyến nghị cho giai đoạn tiếp theo}
+
+Các hành động dưới đây ưu tiên hoàn tất việc bàn giao hiện tại và duy trì
+bằng chứng kiểm thử cho các lần phát hành sau.
+
+\begin{itemize}
+  \item \textbf{Chốt đầu vào và đầu ra của từng story.} PO và BA thống nhất
+        tiêu chí chấp nhận trước khi Dev bắt đầu. Scrum Master theo dõi thời
+        gian chờ review và kiểm thử trong sprint. Trước khi đóng hai story
+        chia sẻ và sắp xếp cuộc họp, nhóm đối chiếu bản triển khai với kết quả QC và xác nhận của
+        PO theo Mục~\ref{subsec:ch8-sow}.
+  \item \textbf{Lưu kết quả kiểm thử theo phiên bản.} QC ghi phiên bản,
+        môi trường và kết quả từng ca trong mỗi lần chạy, rồi liên kết lỗi
+        với user story tương ứng. Bộ kiểm thử hồi quy cần bao phủ các luồng
+        nghiệm thu ở Bảng~\ref{tab:ch2-demo-scenarios}, gồm đăng nhập, phiên
+        âm, tóm tắt, dịch và kiểm tra quyền truy cập liên kết chia sẻ.
+  \item \textbf{Theo dõi hiệu năng và chi phí khi chạy thử.} Nhóm triển khai
+        đo độ trễ transcript trực tiếp và thời gian xử lý theo độ dài bản
+        ghi trên cấu hình AWS dùng để bàn giao. Chi phí AWS và API cần được
+        đối chiếu theo kỳ với mức dự trù trong Bảng~\ref{tab:ch4-web-budget}
+        để quyết định cấu hình phù hợp cho đợt chạy tiếp theo.
+\end{itemize}

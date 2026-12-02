@@ -5,7 +5,56 @@
 %                   docs/project/report/03-project-management-plan.tex (Chương 7)
 %  Quy ước label: sec:ch3-..., tab:ch3-..., fig:ch3-...
 % =============================================================================
-\section{Thích nghi Scrum, các buổi họp và kế hoạch truyền thông}
+\needspace{.48\textheight}
+\section{Scrum Ceremonies and Communication Plan}
 \label{sec:scrum-ceremonies-comm}
 
-\canDien[Mục 3.3 (Sơn - BA): Cách nhóm thích nghi Scrum (độ dài sprint, tách vai trò Class SM và BA/QC), lịch họp các buổi nghi thức Scrum (Planning, Daily, Review, Retrospective) và bảng kế hoạch truyền thông]
+The team used sprints of about two weeks. The Scrum Master coordinated the sprint and facilitated the
+retrospective. The BA and QC owned requirements and testing. To fit class schedules, the
+team planned two or three stand-ups a week and used Azure Boards for updates between meetings. A Sprint~4
+task called for a blocker log and daily updates to Completed Work and Remaining Work.
+
+Table~\ref{tab:ch3-ceremonies} gives the planned schedule. The Scrum Master agrees the exact times with the team.
+
+\begin{table}[H]
+  \centering
+  \caption{Planned meetings and activities during a sprint}
+  \label{tab:ch3-ceremonies}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{2.9cm}P{3.3cm}P{2.65cm}L@{}}
+    \toprule
+    \thead{Activity} & \thead{Timing and duration} & \thead{Participants} & \thead{Output} \\
+    \midrule
+    Sprint Planning & Start of sprint, about 1 hour & Whole team & Sprint goal, selected stories, and owners. \\
+    Stand-up & 2--3 times a week, 15 minutes & Team members doing the work & Progress, next steps, and blockers. \\
+    Backlog Refinement & Mid-sprint, about 30 minutes & PO, BA, Dev, QC & Clarified and estimated stories for a later sprint. \\
+    Sprint Review & End of sprint, 1 hour & Team and instructor & Demo, feedback, and backlog updates. \\
+    Retrospective & After Review, 45 minutes & Whole team & 1--3 improvement actions with owners and due dates. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:ch3-comms} shows how the team reports progress, reviews code, and records decisions.
+
+\begin{table}[H]
+  \centering
+  \caption{Communication plan}
+  \label{tab:ch3-comms}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{3.15cm}P{3.1cm}P{2.65cm}L@{}}
+    \toprule
+    \thead{Topic} & \thead{Channel} & \thead{When} & \thead{Sender and recipient} \\
+    \midrule
+    Task progress, hours, and defects & Azure Boards & When details change & Task owners and QC update the team. \\
+    Blockers & Team chat or stand-up & When identified & Any member informs the Scrum Master and the people affected. \\
+    Code changes & GitHub Pull Request & When ready for review & The developer requests a peer review. \\
+    Sprint results and risks & Sprint report & End of sprint & The PM reports to the team and the PO. \\
+    Scope decisions & Change Log and team chat & When agreed & The PO or PM informs the team. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The Scrum Master helps resolve blockers. If the Sprint Goal is affected, the PO revisits priorities and
+records any change in Azure Boards or the Change Log.

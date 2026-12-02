@@ -10,15 +10,13 @@
 \label{sec:devops-org}
 
 \textbf{Kết luận:} công việc được quản lý trên Azure Boards theo hai cấp \textbf{User Story → Task}, với
-\textbf{16 story và 88 task} qua 5 sprint. Cấp Epic chỉ nằm trong tài liệu đặc tả yêu cầu, chưa có Epic,
-Feature hay Bug trên board; đây là điểm cần bổ sung trước khi chụp màn hình cho phần trình bày.
+\textbf{16 story và 88 task} qua 5 sprint. Cấp Epic chỉ nằm trong tài liệu đặc tả yêu cầu.
 
 \subsection{Cấu trúc project và sprint}
 
-Toàn bộ công việc nằm trong organization \texttt{CC3011-261-1}, project \texttt{Project-SumTalk}, một team
-duy nhất (\textit{Project-SumTalk Team}), dùng process Scrum có thêm một số trường tuỳ chỉnh. Mã nguồn đặt trên
-GitHub; commit ghi mã task Azure (ví dụ \texttt{(\#70)}) để truy vết từ task sang code. Năm sprint được khai báo
-như Bảng~\ref{tab:iterations}.
+Toàn bộ công việc nằm trong một project Azure DevOps với một team duy nhất, dùng process Scrum có thêm một số
+trường tuỳ chỉnh. Mã nguồn đặt trên GitHub; mỗi commit ghi mã task để truy vết từ task sang code. Năm sprint được
+khai báo như Bảng~\ref{tab:iterations}.
 
 \begin{table}[htbp]
   \centering
@@ -41,77 +39,6 @@ như Bảng~\ref{tab:iterations}.
 Giữa Sprint 2 và Sprint 3 có khoảng nghỉ 10 ngày (09/10-19/10), còn Sprint 3 và 4 chỉ dài 10-11 ngày thay vì
 2 tuần. Khi so sánh velocity ở Mục~\ref{sec:sp-summary} cần tính đến độ dài khác nhau này.
 
-\subsection{Phân cấp work item}
-
-Theo khung của môn học, công việc được chia thành Epic → Feature → User Story → Task/Bug. Bảng~\ref{tab:hierarchy}
-so sánh khung đó với cách nhóm thực sự dùng board.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Phân cấp work item: khung yêu cầu và thực tế trên board}
-  \label{tab:hierarchy}
-  \small
-  \begin{tabularx}{\linewidth}{@{}P{2.3cm}P{1.8cm}L@{}}
-    \toprule
-    \thead{Cấp} & \thead{Trên board} & \thead{Cách nhóm đang làm} \\
-    \midrule
-    Epic       & 0  & Epic E1-E7 định nghĩa trong \docref{02}{Đặc tả yêu cầu phần mềm}~\cite{srs}; story trên board được gắn với epic qua bảng ánh xạ (Bảng~\ref{tab:story-epic}) \\
-    Feature    & 0  & Không dùng; nhóm story theo bản phát hành bằng tag \texttt{v1}, \texttt{v3}, \texttt{v4}, \texttt{v5} \\
-    User Story & 16 & Tiêu đề viết theo góc nhìn người dùng (ví dụ \textit{Record a meeting in the browser}), có Story Point, người phụ trách, tag sprint và tag release \\
-    Task       & 88 & Việc cụ thể 1-8 giờ, mỗi task một người, có giờ ước lượng và giờ thực tế \\
-    Bug        & 0  & Taskboard có cột \textit{Bug Fix} nhưng lỗi phát hiện khi test chưa được ghi thành work item riêng \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Ngoài các cấp trên, board có thêm trường tuỳ chỉnh để phục vụ thống kê: \textit{Story Point} và \textit{Effort}
-cho story; \textit{Original Estimate}, \textit{Completed Work}, \textit{Remaining Work} cho task;
-\textit{Activity} (Development, Testing, Requirements, Design, Documentation, Deployment);
-\textit{Effort Type} (Delivery hoặc Coordination); \textit{Scope Type} (In Scope hoặc Internal Fix);
-\textit{Actual Start} và \textit{Actual End}; cờ \textit{Blocker}. Taskboard có các cột To Do, In Progress,
-Blocked, Code Review, Ready for QA, Testing, Bug Fix, Ready for Release, Released và Done, nên một task đi qua
-review code và QC trước khi được đóng.
-
-Bảng~\ref{tab:story-epic} ánh xạ 16 story trên board vào epic của tài liệu 02.
-
-\begingroup\small
-\begin{longtable}{@{}Q{1.1cm}P{6.0cm}Q{1.4cm}Q{0.9cm}P{4.3cm}@{}}
-  \caption{Ánh xạ story trên Azure Boards vào epic}\label{tab:story-epic}\\
-  \toprule
-  \thead{ID} & \thead{User story} & \thead{Sprint} & \thead{SP} & \thead{Epic (tài liệu 02)} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
-  \toprule
-  \thead{ID} & \thead{User story} & \thead{Sprint} & \thead{SP} & \thead{Epic (tài liệu 02)} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-  \#5   & Set up the technical foundation & 1 & 3 & Khởi động (chưa thuộc epic) \\
-  \#9   & Research and benchmark AI models for STT, translation, summarization & 1 & 8 & Khởi động, đầu vào cho E2-E4 \\
-  \#15  & Analyze user requirements and design UI/UX flow & 1 & 8 & Khởi động (chưa thuộc epic) \\
-  \#20  & Record a meeting in the browser & 2 & 8 & E1 Ghi lại cuộc họp \\
-  \#26  & Upload an existing audio file & 2 & 5 & E1 Ghi lại cuộc họp \\
-  \#32  & Transcribe a meeting in the original language & 2 & 8 & E2 Transcript \\
-  \#37  & See the live transcript while recording & 2 & 8 & E2 Transcript \\
-  \#42  & View and export a meeting transcript & 2 & 5 & E2 Transcript \\
-  \#67  & Get a summary of the recording & 3 & 8 & E3 Tóm tắt \\
-  \#60  & Translate a transcript into my language & 3 & 8 & E4 Dịch \\
-  \#73  & Sign in and keep my meetings private & 4 & 8 & US8.2 Tài khoản, phân quyền, chia sẻ \\
-  \#84  & See a live translation while recording & 4 & 5 & E4 Dịch \\
-  \#101 & Correct mistakes in the transcript & 4 & 5 & E2 Transcript (chưa có trong tài liệu 02) \\
-  \#79  & Get the action items of a meeting & 4 → 5 & 5 & E3 Tóm tắt \\
-  \#114 & Share a meeting with my team & 5 & 5 & US8.2 Tài khoản, phân quyền, chia sẻ \\
-  \#115 & Organize my meetings with names and tags & 5 & 5 & Chưa có trong tài liệu 02 \\
-\end{longtable}
-\endgroup
-
-Ba epic E5 (app desktop), E6 (engine STT dùng chung) và E7 (bản web trên AWS), tổng cộng 29 SP theo tài liệu 02,
-đã làm xong nhưng \textbf{không có story nào trên board}. Chúng đến từ các yêu cầu thay đổi CR-03 đến CR-06 và
-được làm trực tiếp trên GitHub. Đây là lý do tổng SP trên board (102 SP) thấp hơn backlog trong tài liệu 02
-(125 SP), và cũng là phần giờ công không được ghi lại.
-
 \subsection{Cách chia task trong một story}
 
 Từ Sprint 3, mỗi story được chia theo cùng một khuôn để bảo đảm việc kiểm thử bám theo yêu cầu:
@@ -127,8 +54,7 @@ Từ Sprint 3, mỗi story được chia theo cùng một khuôn để bảo đ�
 
 Việc của PO và SM không thuộc story nào được tạo thành task riêng có \textit{Effort Type} = Coordination: lập
 kế hoạch sprint và theo dõi impediment (SM), đặt mục tiêu sprint, refine backlog và nghiệm thu story ở buổi
-review (PO), regression test trước review (QC). Ở Sprint 1 và 2 khuôn này chưa có: không story nào có task
-acceptance criteria riêng, và chỉ 3/8 story có task kiểm thử. Số liệu chi tiết ở Mục~\ref{sec:devops-analysis}.
+review (PO), regression test trước review (QC).
 
 \section{Ước lượng effort}
 \label{sec:estimation}
@@ -153,73 +79,46 @@ Story Point được ước lượng bằng Planning Poker trong buổi Sprint P
   \item Sau khi chốt điểm, nhóm chia story thành task và ước lượng giờ cho từng task (\textit{Original Estimate}).
 \end{enumerate}
 
-Trên board, story \#26 (\textit{Upload an existing audio file}, 5 SP) là story mốc để so sánh, được đánh dấu
-bằng tag \texttt{reference-story}. Tài liệu 03 lại ghi mốc là task \#65 (xuất TXT/SRT, 2 điểm); nhóm cần chọn một mốc và sửa lại
-tài liệu còn lại cho khớp.
+Trên board, story upload file (5 SP) là story mốc để so sánh. Tài liệu 03 lại ghi mốc là task xuất TXT/SRT
+(2 điểm); nhóm cần chọn một mốc và sửa lại tài liệu còn lại cho khớp.
 
 \heading{Kết quả ước lượng theo story}
 
 Mỗi story trên board có hai số: \textit{Effort} là ước lượng ban đầu khi story được tạo, \textit{Story Point}
-là điểm chốt. Bảng~\ref{tab:sp-per-story} đặt hai số này cạnh giờ thực tế của các task con.
+là điểm chốt. Bảng~\ref{tab:sp-per-story} đặt hai số này cạnh giờ thực tế của các task con, kèm epic
+của tài liệu 02 (\textit{--}: story khởi động hoặc chưa có trong tài liệu 02; US8.2: tài khoản, phân quyền, chia sẻ).
 
 \begingroup\small
-\begin{longtable}{@{}Q{1.1cm}P{5.2cm}Q{1.2cm}Q{1.6cm}Q{1.1cm}rr@{}}
+\begin{longtable}{@{}P{5.4cm}Q{1.3cm}Q{1.3cm}Q{1.5cm}Q{0.9cm}rr@{}}
   \caption{Ước lượng ban đầu, Story Point chốt và giờ thực tế theo story}\label{tab:sp-per-story}\\
   \toprule
-  \thead{ID} & \thead{User story} & \thead{Sprint} & \thead{Ban đầu} & \thead{SP} & \thead{Giờ TT} & \thead{Giờ/SP} \\
+  \thead{User story} & \thead{Epic} & \thead{Sprint} & \thead{Ban đầu} & \thead{SP} & \thead{Giờ TT} & \thead{Giờ/SP} \\
   \midrule
   \endfirsthead
   \multicolumn{7}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
   \toprule
-  \thead{ID} & \thead{User story} & \thead{Sprint} & \thead{Ban đầu} & \thead{SP} & \thead{Giờ TT} & \thead{Giờ/SP} \\
+  \thead{User story} & \thead{Epic} & \thead{Sprint} & \thead{Ban đầu} & \thead{SP} & \thead{Giờ TT} & \thead{Giờ/SP} \\
   \midrule
   \endhead
   \bottomrule
   \endlastfoot
-  \#5   & Set up the technical foundation & 1 & 3 & 3 & 3 & 1,00 \\
-  \#9   & Research and benchmark AI models & 1 & 20 & 8 & 18 & 2,25 \\
-  \#15  & Analyze requirements, design UI/UX flow & 1 & 8 & 8 & 7 & 0,88 \\
-  \#20  & Record a meeting in the browser & 2 & 8 & 8 & 18 & 2,25 \\
-  \#26  & Upload an existing audio file & 2 & 8 & 5 & 12 & 2,40 \\
-  \#32  & Transcribe a meeting in the original language & 2 & 13 & 8 & 17 & 2,12 \\
-  \#37  & See the live transcript while recording & 2 & 8 & 8 & 20 & 2,50 \\
-  \#42  & View and export a meeting transcript & 2 & 5 & 5 & 9 & 1,80 \\
-  \#60  & Translate a transcript into my language & 3 & 8 & 8 & 26,5 & 3,31 \\
-  \#67  & Get a summary of the recording & 3 & 8 & 8 & 27 & 3,38 \\
-  \#73  & Sign in and keep my meetings private & 4 & 8 & 8 & 16 & 2,00 \\
-  \#84  & See a live translation while recording & 4 & 5 & 5 & 10 & 2,00 \\
-  \#101 & Correct mistakes in the transcript & 4 & 5 & 5 & 11,5 & 2,30 \\
-  \#79  & Get the action items of a meeting & 4-5 & 5 & 5 & 19 & 3,80 \\
-  \#114 & Share a meeting with my team (chưa xong) & 5 & 5 & 5 & 19 & 3,80 \\
-  \#115 & Organize my meetings (chưa xong) & 5 & 5 & 5 & 10 & 2,00 \\
+  Set up the technical foundation & -- & 1 & 3 & 3 & 3 & 1,00 \\
+  Research and benchmark AI models & -- & 1 & 20 & 8 & 18 & 2,25 \\
+  Analyze requirements, design UI/UX flow & -- & 1 & 8 & 8 & 7 & 0,88 \\
+  Record a meeting in the browser & E1 & 2 & 8 & 8 & 18 & 2,25 \\
+  Upload an existing audio file & E1 & 2 & 8 & 5 & 12 & 2,40 \\
+  Transcribe a meeting in the original language & E2 & 2 & 13 & 8 & 17 & 2,12 \\
+  See the live transcript while recording & E2 & 2 & 8 & 8 & 20 & 2,50 \\
+  View and export a meeting transcript & E2 & 2 & 5 & 5 & 9 & 1,80 \\
+  Translate a transcript into my language & E4 & 3 & 8 & 8 & 26,5 & 3,31 \\
+  Get a summary of the recording & E3 & 3 & 8 & 8 & 27 & 3,38 \\
+  Sign in and keep my meetings private & US8.2 & 4 & 8 & 8 & 16 & 2,00 \\
+  See a live translation while recording & E4 & 4 & 5 & 5 & 10 & 2,00 \\
+  Correct mistakes in the transcript & E2 & 4 & 5 & 5 & 11,5 & 2,30 \\
+  Get the action items of a meeting & E3 & 4-5 & 5 & 5 & 19 & 3,80 \\
+  Share a meeting with my team (chưa xong) & US8.2 & 5 & 5 & 5 & 19 & 3,80 \\
+  Organize my meetings (chưa xong) & -- & 5 & 5 & 5 & 10 & 2,00 \\
   \midrule
   \multicolumn{3}{@{}l}{\textbf{14 story đã xong}} & \textbf{112} & \textbf{92} & \textbf{214} & \textbf{2,33} \\
 \end{longtable}
 \endgroup
-
-Ba điểm rút ra từ bảng:
-
-\begin{itemize}
-  \item \textbf{Ước lượng lại ở Sprint 1-2:} ba story được hạ điểm khi chốt: \#9 từ 20 xuống 8, \#32 từ 13
-        xuống 8, \#26 từ 8 xuống 5. Tổng điểm hai sprint đầu giảm từ 73 xuống 53. Từ Sprint 3, điểm ban đầu và
-        điểm chốt trùng nhau ở cả 8 story, cho thấy nhóm đã ước lượng ổn định hơn khi có velocity tham chiếu.
-  \item \textbf{Story 8 điểm của Sprint 3 tốn nhiều giờ nhất} (3,3-3,4 giờ/SP). Dịch và tóm tắt là hai tính năng
-        AI đầu tiên phụ thuộc vào chất lượng model, cần thêm task viết dữ liệu tham chiếu và đánh giá chất
-        lượng, nên một điểm ``đắt'' hơn các story ở Sprint 4 (2,0-2,3 giờ/SP).
-  \item \textbf{Điểm được nhập muộn:} lịch sử work item cho thấy Story Point của Sprint 1-2 được nhập ngày
-        08/10/2026 và của Sprint 3-4 ngày 12/11/2026, tức cuối sprint; riêng Sprint 5 được nhập ngay khi tạo story (13/11/2026). Board vì thế không chứng minh được thời
-        điểm vote; biên bản Sprint Planning là nguồn đối chiếu (\canDien[biên bản Planning Poker từng sprint]).
-\end{itemize}
-
-\heading{Từ Story Point sang giờ}
-
-Ở cấp task, nhóm ước lượng giờ cho 72 task từ Sprint 2 đến Sprint 5 (Sprint 1 chưa nhập ước lượng). Tổng ước
-lượng là 215 giờ, thực tế 234 giờ, tức vượt \textbf{8,8\%}. Sai số tuyệt đối trung bình mỗi task (MAPE) là
-12,2\%; 54/72 task (75\%) nằm trong khoảng ±25\% so với ước lượng. Tỉ lệ giờ thực tế trên ước lượng theo từng
-sprint là 1,13, 1,06, 1,03 và 1,13 (Sprint 2-5): sai số giảm dần đến Sprint 4 rồi tăng lại ở Sprint 5, khi bốn
-task chuyển tiếp của story \#79 vượt tổng cộng 4 giờ. Với hệ số 2,33 giờ/SP, backlog 125 SP của tài liệu 02 tương ứng khoảng
-\textbf{291 giờ}, là con số Story Point cần điền vào bảng so sánh với COCOMO và Function Point ở mục tiếp theo.
-
-Một điểm cần lưu ý khi dùng các con số này: 47/72 task có giờ thực tế bằng đúng giờ ước lượng. Một phần có thể do
-task nhỏ và dễ đoán, nhưng cũng có thể do thành viên điền giờ thực tế bằng số ước lượng thay vì ghi lại giờ đã
-làm. Vì vậy sai số 8,8\% nên được xem là giới hạn dưới của sai lệch thực.

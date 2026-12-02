@@ -7,4 +7,86 @@
 \section{Quản lý phạm vi và nhật ký thay đổi (Change Control Log)}
 \label{sec:change-control}
 
-\canDien[Mục 5.5 (Đạt - Class SM): Quy trình kiểm soát thay đổi, bảng nhật ký các yêu cầu thay đổi CR-01 đến CR-08 (đặc biệt CR-03 đến CR-06 ngoài Azure Boards) và các đề xuất bị từ chối/hoãn (CR-H1..H3)]
+\textbf{Kết luận:} nhật ký có \textbf{tám yêu cầu thay đổi} (CR-01 đến CR-08), và đối chiếu với board, git tìm thêm
+\textbf{sáu thay đổi chưa được ghi}. Ba thay đổi mở rộng phạm vi (app desktop; live streaming và STT remote; bản web
+AWS) thêm \textbf{29 SP}, bằng 28,4\% của 102 SP trên board, nhưng không có story trên board và chưa có tên người
+duyệt. Trong đó, app desktop (8 SP) bị loại khỏi bản bàn giao ngày 01/12 (CR-14), nên phần mở rộng còn lại là 21 SP.
+Quy trình kiểm soát thay đổi đã có, còn việc tuân thủ là điểm yếu.
+
+\subsection{Quy trình}
+
+Theo \docref{05}{Báo cáo theo dõi và kiểm soát}~\cite{mcr}, một thay đổi đi qua bốn bước: (1) người đề xuất ghi một
+dòng vào nhật ký, (2) Project Manager đánh giá tác động về điểm, giờ, chi phí, lịch và rủi ro, (3) người có thẩm
+quyền duyệt hoặc từ chối, (4) cập nhật backlog, kế hoạch và thông báo cho nhóm. Thay đổi trong một sprint do PO
+quyết định; thay đổi phạm vi, mốc hoặc ngân sách quá 10\% cần báo cáo ngoại lệ và do Project Manager phê
+duyệt với sự đồng ý của PO~\cite{pid}. Mọi thay đổi mã nguồn đi qua pull request được rà trước khi merge (hành động A5, A7).
+
+\subsection{Nhật ký thay đổi}
+
+Bảng~\ref{tab:ch5-cr-log} gộp các yêu cầu trong tài liệu 05 với các thay đổi tìm thấy khi đối chiếu (đánh dấu *, chỉ
+chính thức khi PO xác nhận). Ba thay đổi về tài liệu (CR-07, CR-08, CR-13) không đổi phạm vi sản phẩm nên không liệt
+kê.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}P{1.35cm}P{1.4cm}P{4.6cm}P{5.2cm}P{2.0cm}@{}}
+  \caption{Nhật ký thay đổi của dự án}\label{tab:ch5-cr-log}\\
+  \toprule
+  \thead{Mã} & \thead{Ngày} & \thead{Thay đổi} & \thead{Lý do và tác động} & \thead{Trạng thái} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Mã} & \thead{Ngày} & \thead{Thay đổi} & \thead{Lý do và tác động} & \thead{Trạng thái} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  \multicolumn{5}{@{}l}{\textbf{Phạm vi sản phẩm}}\\
+  CR-03 & 12/11 & Thêm app desktop Windows & Khách muốn cài như phần mềm, thu âm Zoom/Teams; +8 SP, rủi ro R12 & Đã làm \\
+  CR-04 & 12/11 & Live hiện từng từ; xử lý file dài từ 1 giờ & Yêu cầu của PO sau khi dùng thử; +13 SP (gộp CR-05) & Đã làm \\
+  CR-05 & 12/11 & Engine STT dùng chung cho máy không có GPU & Máy văn phòng không có GPU; thêm phụ thuộc vào server hoặc API & Đã làm \\
+  CR-06 & 12/11 & Bản web trên AWS EC2 và S3 & Demo không cần cài app; +8 SP, khoảng 2,5--3 triệu VND/tháng nếu chạy 24/7 & Đã làm \\
+  CR-11* & 26/11 & Trang đăng nhập trong ứng dụng thay hộp thoại đăng nhập của trình duyệt & Không có work item riêng trong Sprint 5; gần với story đăng nhập & Đã merge \\
+  \midrule
+  \multicolumn{5}{@{}l}{\textbf{Lịch và backlog}}\\
+  CR-01 & 09/10 & Benchmark và chọn model AI theo mốc M2 & Đầu vào cho tóm tắt và dịch ở Sprint 3 & Đã làm \\
+  CR-02 & 23/10 & Dời story dịch từ Sprint 4 sang Sprint 3 & Gộp tóm tắt và dịch vào một bản phát hành; chuyển 8 SP & Done 30/10 \\
+  CR-09* & Sprint 2 & Bỏ task đo WER Anh, Việt, trộn & 6 giờ ước lượng; mục tiêu WER tiếng Việt (NFR-A2) vẫn chưa có số đo & Removed trên board \\
+  CR-10* & 13/11 & Chuyển story việc cần làm từ Sprint 4 sang Sprint 5 & Hết Sprint 4 mới xong 1/5 task; chuyển 5 SP & Done 25/11 \\
+  \midrule
+  \multicolumn{5}{@{}l}{\textbf{Loại khỏi phạm vi}}\\
+  CR-12* & 24/11 & Gỡ tính năng ``thư viện riêng'' theo trình duyệt trước khi merge Sprint 5 & Không thuộc work item nào; sẽ ẩn các cuộc họp cũ & Đã gỡ trước khi merge \\
+  CR-14* & 01/12 & Loại app desktop (E5) khỏi bản bàn giao, gỡ mã nguồn desktop & Tập trung vào web/PWA và AWS; $-8$ SP, đóng R12 & Đã merge \\
+\end{longtable}
+\endgroup
+
+Người đề xuất và người duyệt của từng thay đổi: \canDien[PO và Project Manager xác nhận từng mã, kèm ngày duyệt].
+
+\subsection{Thay đổi bị hoãn và trạng thái hiện tại}
+
+Tài liệu 05 ghi ba đề xuất hoãn. Đối chiếu với board và sản phẩm ngày 30/11/2026: nhận diện người
+nói (CR-H1) vẫn chưa làm, đúng như đã hoãn; tài khoản và phân quyền (CR-H2, story đăng nhập Done 12/11) mới có trang đăng
+nhập với một tài khoản dùng chung; dịch trực tiếp (CR-H3, Done 12/11) chưa có trong sản phẩm. Story
+sửa transcript cũng Done ngày 12/11 mà chưa có chức năng sửa từng dòng transcript. Như vậy
+\textbf{18 SP hoàn thành của Sprint 4} (ba story trên) cần được xác minh trước khi dùng làm velocity:
+\canDien[người phụ trách ba story chỉ ra bằng chứng, hoặc PO đổi trạng thái]. Nếu không có bằng chứng,
+số điểm hoàn thành của dự án là 74/102 (72,5\%) thay vì 92/102 (90,2\%).
+
+\subsection{Phân tích}
+
+\begin{itemize}
+  \item \textbf{Phạm vi tăng tập trung vào một thời điểm.} CR-03 đến CR-06 đều mang ngày 12/11, ngày cuối Sprint 4.
+        Theo hệ số 2,33 giờ/SP ở Mục~\ref{sec:devops-analysis}, 29 SP tương đương khoảng 68 giờ (6,8 triệu VND). Đây là số quy đổi, không
+        phải giờ đã ghi: phần việc này không có task trên board.
+  \item \textbf{Ghi sau khi làm.} Quy trình yêu cầu ghi trước khi làm, nhưng CR-03 đến CR-06 được ghi cùng ngày với
+        commit. Vì vậy không có bước cắt bớt việc Should/Could để bù cho 29 SP.
+  \item \textbf{Thiếu người duyệt.} Cả tám CR trong nhật ký gốc để trống người duyệt. CR-03 đến CR-06 làm phạm vi
+        tăng 28,4\%, vượt ngưỡng 10\%, nên đáng lẽ phải có báo cáo ngoại lệ và phê duyệt của Project Manager, với
+        sự đồng ý của PO, trước khi làm.
+  \item \textbf{Một lần kiểm soát có hiệu quả.} Khi rà pull request của Sprint 5, nhóm phát hiện một tính năng ngoài work item và gỡ
+        trước khi merge (CR-12). Đây là bằng chứng cho thấy review chặn được phình phạm vi.
+\end{itemize}
+
+Rủi ro R5 (phình phạm vi) trong Risk Register~\cite{pmp} vì vậy đã xảy ra trên thực tế. Hành động khắc phục (mỗi CR
+được duyệt phải có story trên board) nằm ở Mục~\ref{sec:improvement-actions}.

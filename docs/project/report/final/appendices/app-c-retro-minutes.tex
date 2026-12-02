@@ -7,4 +7,44 @@
 \chapter{Biên bản Sprint Retrospective mẫu}
 \label{app:retro-minutes}
 
-\canDien[Phụ lục C (Đạt - Class SM): Biên bản họp Sprint Retrospective mẫu (thời gian, thành phần tham dự, nội dung thảo luận theo 5 bước, danh sách action item và cam kết cải tiến)]
+Biên bản Sprint 4 dưới đây được dựng lại từ hồ sơ, không thay cho biên bản gốc; các thông tin chỉ người dự họp mới
+biết được để \canDien.
+
+\section{Sprint 4 (02/11--12/11/2026): dựng lại từ hồ sơ}
+
+Nội dung Start, Stop, Continue trong Bảng~\ref{tab:appc-sprint4} lấy từ phần gợi ý Retrospective Sprint 4 của tài liệu
+05~\cite{mcr}; số liệu lấy từ Azure Boards.
+
+\begingroup\small
+\begin{longtable}{@{}P{3.4cm}P{11.4cm}@{}}
+  \caption{Biên bản Retrospective Sprint 4}\label{tab:appc-sprint4}\\
+  \toprule
+  \thead{Mục} & \thead{Nội dung} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{2}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{Mục} & \thead{Nội dung} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  Ngày, thành phần & \canDien[ngày, giờ, người dự]; chủ trì: Scrum Master \\
+  \midrule
+  1. Set the stage & Mục tiêu: đăng nhập, dịch live, sửa transcript, action item. Hành động lần trước: lưu kết quả kiểm thử, Review và Retro cùng work item (tài liệu 05) -- \canDien[đã làm hay chưa] \\
+  \midrule
+  2. Gather data & Cam kết 23 SP, hoàn thành 18 SP trên board (chờ xác minh P7), chuyển 5 SP (story việc cần làm). Giờ: 50,5 thực tế, 49 ước lượng. 15/18 task đóng ngày cuối. Ngoài board: CR-03 đến CR-06, 29 SP. Không đẩy được code lên kho chung (R11) \\
+  Continue & Chia commit theo task, mỗi nhóm việc một nhánh; đo hiệu năng bằng script; có test tự động cho phần mới \\
+  Stop & Để nhiều thay đổi chưa commit trong máy quá lâu \\
+  Start & Kiểm tra quyền push ngay đầu sprint; deploy bản web sớm để QC test trên môi trường giống thật \\
+  \midrule
+  3. Generate insights & Vì sao 15/18 task đóng ngày cuối? Task phát triển đầu tiên bắt đầu 05/11, ba ngày sau khi sprint mở; cùng lúc có 29 SP ngoài board. Phiếu bầu: \canDien \\
+  \midrule
+  4. Decide what to do & (1) Kiểm tra quyền push khi Planning -- SM. (2) Chuẩn bị bản web trước Review để QC kiểm thử -- nhóm triển khai. (3) Chuyển story việc cần làm sang Sprint 5, gắn nhãn chuyển tiếp. Hạn: \canDien \\
+  \midrule
+  5. Close & Lưu biên bản: \canDien[liên kết Wiki hoặc tệp] \\
+\end{longtable}
+\endgroup
+
+Kiểm tra lại ở Sprint 5: hành động (1) có kết quả, cả tám thành viên commit được trong sprint; (2) bản web đã được
+deploy theo tài liệu 06~\cite{pcr}, \canDien[ngày QC kiểm thử]; (3) story việc cần làm Done ngày 25/11.

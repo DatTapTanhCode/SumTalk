@@ -1,11 +1,135 @@
 % =============================================================================
 %  Chương 1 - Mục 1.4: Phân tích tính khả thi kinh doanh (Business Case)
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Chương 3),
-%                   docs/project/tools/pm_calc.py
-%  Quy ước label: sec:ch1-..., tab:ch1-..., fig:ch1-...
+%  Ghi chú: Thống nhất dùng số giờ công thực tế 262 giờ (26,20 triệu VND) theo
+%           bản xuất Azure Boards ngày 30/11/2026 của Khôi (sm-ch5.tex).
 % =============================================================================
 \section{Phân tích tính khả thi kinh doanh (Business Case)}
 \label{sec:business-case}
 
-\canDien[Mục 1.4 (Điền - PO): Tóm tắt 3 phương án (P0 giữ nguyên, P1 tự xây SumTalk, P2 mua SaaS), bảng chi phí -- lợi ích (CBA), dòng tiền 3 năm, chỉ số NPV, ROI, thời gian hoàn vốn và phân tích độ nhạy]
+\textbf{Kết luận:} nên tự xây dựng \textbf{SumTalk} (phương án P1). Sử dụng chi phí nhân công thực tế trên
+Azure Boards là \textbf{262 giờ} (\textbf{26,20 triệu VND}) và các giả định vận hành cho một đơn vị dùng thử
+50 nhân sự, sau 3 năm phương án P1 đạt \textbf{NPV khoảng +151,3 triệu VND}, \textbf{ROI 157,0\%} và hoàn vốn
+sau khoảng \textbf{0,66 năm (khoảng 8 tháng)}, vượt trội so với phương án mua dịch vụ SaaS (NPV +25,3 triệu VND,
+ROI 12,8\%) đồng thời giữ toàn bộ dữ liệu cuộc họp trong đơn vị.
+
+Ngân sách kế hoạch đề xuất của dự án là \textbf{34.430.000 VND}, gồm nhân công, hạ tầng thử nghiệm 2 tháng
+trên AWS và 10\% dự phòng (Mục~\ref{sec:resource-budget}).
+
+\heading{So sánh các phương án đầu tư}
+
+Ba phương án được đặt lên bàn cân (Bảng~\ref{tab:ch1-options}): giữ nguyên cách ghi chép thủ công (P0), tự xây
+SumTalk (P1) và thuê phần mềm ghi chú SaaS theo người dùng (P2).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các phương án đầu tư được xem xét}
+  \label{tab:ch1-options}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{2.8cm}LLL@{}}
+    \toprule
+    \thead{Phương án} & \thead{Mô tả} & \thead{Ưu điểm} & \thead{Nhược điểm} \\
+    \midrule
+    P0 -- Giữ nguyên & Thư ký ghi tay như hiện tại & Không tốn chi phí đầu tư ban đầu & Tốn 30--60 phút/buổi, dễ sót quyết định và việc cần làm \\
+    \textbf{P1 -- Tự xây SumTalk} & Ứng dụng web (local và AWS EC2/S3), Whisper + LLM & Phù hợp họp trộn Anh -- Việt, tự chủ dữ liệu, chi phí năm thấp & Tốn công phát triển ban đầu và chi phí bảo trì \\
+    P2 -- Mua SaaS & Thuê dịch vụ AI note-taker trả phí theo ghế & Triển khai tức thì & Phí 15 USD/người/tháng cao, audio ra cloud nước ngoài \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Giả định tài chính và chi phí vận hành}
+
+Phân tích tài chính 3 năm áp dụng suất chiết khấu \textbf{10\%/năm}, tỷ giá \textbf{26.000 VND/USD}, giả định
+đơn vị dùng thử có quy mô 50 người với \textbf{40 cuộc họp/tuần $\times$ 48 tuần = 1.920 cuộc/năm}, mỗi cuộc họp
+tiết kiệm trung bình \textbf{0,75 giờ} công (tương đương lợi ích tối đa $1.920 \times 0{,}75 \times 100.000 = 144$
+triệu VND/năm), với tỷ lệ áp dụng tăng dần qua các năm: \textbf{50\%} (năm 1), \textbf{80\%} (năm 2) và
+\textbf{90\%} (năm 3). Chi phí phát triển năm 0 của P1 lấy đúng theo số giờ thực tế ghi nhận trên Azure Boards đến
+ngày 30/11/2026 là \textbf{262 giờ $\times$ 100.000 VND/giờ = 26.200.000 VND} (Mục~\ref{sec:devops-analysis}).
+
+Chi phí vận hành hằng năm của P1 khoảng \textbf{32,4 triệu VND} (máy chủ EC2, ổ đĩa và IP 26,5 triệu; Whisper API
+1,7 triệu; LLM API 1,6 triệu; bảo trì 10\% chi phí phát triển 2,6 triệu), thấp hơn đáng kể so với thuê SaaS cho 20
+người dùng thường xuyên ($20 \times 15\text{ USD/tháng} \times 12 = 93{,}6$ triệu VND/năm).
+
+\heading{Dòng tiền, NPV, ROI và thời gian hoàn vốn}
+
+Dòng tiền ròng từng năm $CF_t$ bằng lợi ích thu được $B_t$ trừ chi phí $C_t$ (Bảng~\ref{tab:ch1-cashflow}). Các
+chỉ số giá trị hiện tại ròng ($\mathrm{NPV}$), tỷ suất hoàn vốn ($\mathrm{ROI}$) và thời gian hoàn vốn được tính
+như sau:
+\begin{equation}
+  \label{eq:ch1-npv}
+  \begin{aligned}
+    \mathrm{NPV} &= \sum_{t=0}^{3} \frac{CF_t}{(1+0{,}1)^t} \\
+    \mathrm{NPV}_{P1} &= -26{,}20 + \frac{39{,}636}{1{,}1} + \frac{82{,}836}{1{,}1^2} + \frac{97{,}236}{1{,}1^3}
+    \approx +151{,}3~\text{triệu VND}
+  \end{aligned}
+\end{equation}
+\begin{equation}
+  \label{eq:ch1-roi}
+  \mathrm{ROI} = \frac{\sum_{t=0}^{3} B_t - \sum_{t=0}^{3} C_t}{\sum_{t=0}^{3} C_t}
+  \quad\Rightarrow\quad
+  \mathrm{ROI}_{P1} = \frac{316{,}800 - 123{,}292}{123{,}292} \approx 157{,}0\%
+\end{equation}
+\begin{equation}
+  \label{eq:ch1-payback}
+  T_{\text{hoàn vốn}} = \frac{26{,}200}{39{,}636} \approx 0{,}66~\text{năm} \quad (\text{khoảng 8 tháng})
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dòng tiền dự kiến theo năm (triệu VND)}
+  \label{tab:ch1-cashflow}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Năm 0} & \thead{Năm 1} & \thead{Năm 2} & \thead{Năm 3} \\
+    \midrule
+    Lợi ích quy đổi (P1 và P2 như nhau) & 0,0 & 72,0 & 115,2 & 129,6 \\
+    \midrule
+    P1 -- Chi phí (phát triển + vận hành) & 26,2 & 32,4 & 32,4 & 32,4 \\
+    P1 -- Dòng tiền ròng & $-26{,}2$ & 39,6 & 82,8 & 97,2 \\
+    P1 -- Dòng tiền luỹ kế & $-26{,}2$ & 13,4 & 96,3 & 193,5 \\
+    \midrule
+    P2 -- Chi phí thuê SaaS (20 tài khoản) & 0,0 & 93,6 & 93,6 & 93,6 \\
+    P2 -- Dòng tiền ròng & 0,0 & $-21{,}6$ & 21,6 & 36,0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:ch1-fin-results} cho thấy ngay trong năm đầu tiên, dòng tiền luỹ
+kế của P1 đã chuyển sang dương (+13,4 triệu VND) nhờ chi phí phát triển thực tế thấp và chi phí vận hành tiết
+kiệm khoảng 61 triệu VND mỗi năm so với phương án mua SaaS.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp so sánh hiệu quả tài chính của ba phương án}
+  \label{tab:ch1-fin-results}
+  \small
+  \begin{tabularx}{\linewidth}{@{}LCCC@{}}
+    \toprule
+    \thead{Chỉ số đánh giá} & \thead{P0 -- Giữ nguyên} & \thead{P1 -- Tự xây SumTalk} & \thead{P2 -- Mua SaaS} \\
+    \midrule
+    NPV (3 năm, chiết khấu 10\%) & 0 & \textbf{+151,3 triệu VND} & +25,3 triệu VND \\
+    ROI (3 năm) & -- & \textbf{157,0\%} & 12,8\% \\
+    Thời gian hoàn vốn & -- & \textbf{0,66 năm ($\approx$ 8 tháng)} & $\approx$ 2 năm \\
+    Nơi lưu trữ dữ liệu họp & Nội bộ & \textbf{Nội bộ / AWS riêng} & Cloud nước ngoài \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\heading{Phân tích độ nhạy và khuyến nghị triển khai}
+
+Kiểm tra độ nhạy cho thấy kết quả tài chính nhạy với \emph{tần suất sử dụng thực
+tế} hơn là chi phí phát triển ban đầu: ngay cả khi công phát triển tăng gấp đôi lên 524 giờ (tính cả chi phí bảo
+trì tăng theo), NPV của P1 vẫn đạt +118,6 triệu VND; nếu mức tiết kiệm giảm một nửa, dự án vẫn có lãi nhẹ
+(+22,3 triệu VND). Điểm hoà vốn nằm ở mức khoảng \textbf{16,5 cuộc họp/tuần}.
+
+
+Suất sinh lời nội bộ (IRR) của P1 khoảng 199\%/năm, và khi nâng suất chiết khấu lên 20\% để phản ánh rủi ro chất lượng
+STT (R1) thì NPV vẫn đạt +120,6 triệu VND, nên quyết định không đổi. Ngoài phần tiết kiệm giờ công đã quy ra tiền, dự án
+còn có lợi ích khó định lượng là dữ liệu họp ở lại trong đơn vị. Đơn vị sử dụng cần đo lại tỷ lệ áp dụng (giả
+định 50\%, 80\%, 90\%) sau mỗi năm vận hành.
+
+\textbf{Khuyến nghị:} chọn phương án \textbf{P1}, khởi đầu vận hành trên cấu hình AWS EC2 CPU kết hợp Whisper
+API để giữ chi phí thấp; chỉ chuyển sang máy chủ GPU chuyên dụng khi tần suất
+sử dụng vượt khoảng 25 cuộc họp/tuần hoặc khi nhiều máy khách cần dùng chung một engine STT.

@@ -1,10 +1,48 @@
 % =============================================================================
 %  Chương 1 - Mục 1.1: Bài toán và động lực phát triển
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Chương 1)
-%  Quy ước label: sec:ch1-..., tab:ch1-..., fig:ch1-...
 % =============================================================================
 \section{Bài toán và động lực phát triển}
 \label{sec:problem-motivation}
 
-\canDien[Mục 1.1 (Điền - PO): Trình bày bối cảnh ghi biên bản họp thủ công, thách thức của họp trực tuyến và họp trộn tiếng Anh -- tiếng Việt, hạn chế bảo mật/chi phí của các dịch vụ SaaS sẵn có và động lực xây dựng SumTalk]
+\textbf{Kết luận:} việc ghi biên bản họp thủ công đang tiêu tốn nhiều thời gian sau mỗi buổi họp, dễ bỏ sót quyết
+định trong các cuộc họp trực tuyến hoặc họp trộn tiếng Anh -- tiếng Việt, trong khi các dịch vụ AI thương mại có
+sẵn vừa đắt theo đầu người vừa đưa dữ liệu ghi âm nhạy cảm ra máy chủ nước ngoài; đây là động lực trực tiếp để
+nhóm tự xây dựng \textbf{SumTalk}.
+
+Tại nhiều doanh nghiệp và nhóm dự án quy mô vừa (khoảng 50 nhân sự), thư ký phải vừa theo dõi thảo luận vừa gõ
+nhanh, sau đó mất thêm \textbf{30--60 phút} sau mỗi buổi để rà lại đoạn ghi âm, chỉnh câu chữ và gửi biên bản. Ba
+thách thức thực tế khiến cách làm thủ công và các công cụ sẵn có chưa đáp ứng được nhu cầu:
+
+\begin{itemize}
+  \item \textbf{Họp trực tuyến đa nền tảng:} cuộc họp diễn ra trên Google Meet, Microsoft Teams hoặc Zoom khiến
+        âm thanh nằm trong cuộc gọi; muốn lưu lại thường phải ghi âm thủ công bằng phần mềm riêng, dễ quên hoặc
+        mất đoạn khi rớt mạng.
+  \item \textbf{Họp trộn ngôn ngữ Anh -- Việt:} người nói thường xuyên chuyển giữa tiếng Việt và thuật ngữ hoặc
+        câu tiếng Anh trong cùng một buổi họp, làm việc ghi chép và dịch tay dễ sai lệch nội dung.
+  \item \textbf{Chi phí và chủ quyền dữ liệu:} các dịch vụ ghi chú AI dạng SaaS tính phí định kỳ theo từng người
+        dùng, hỗ trợ họp trộn tiếng Việt còn hạn chế và yêu cầu tải toàn bộ audio cuộc họp lên cloud bên ngoài,
+        không phù hợp với các cuộc họp có thông tin nội bộ nhạy cảm.
+\end{itemize}
+
+Từ các vấn đề trên, dự án SumTalk được khởi động nhằm cung cấp một ứng dụng web ghi âm, phiên âm, tóm tắt và dịch
+biên bản cuộc họp có thể chạy trực tiếp trên máy người dùng (local/LAN) hoặc tự triển khai
+trên máy chủ riêng của đơn vị. Bảng~\ref{tab:ch1-as-is-to-be} đối chiếu hiện trạng với trạng thái mong muốn
+mà sản phẩm hướng tới.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chiếu hiện trạng và trạng thái mong muốn của bài toán}
+  \label{tab:ch1-as-is-to-be}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.0cm}LL@{}}
+    \toprule
+    \thead{Khía cạnh} & \thead{Hiện trạng} & \thead{Trạng thái mong muốn với SumTalk} \\
+    \midrule
+    Ghi biên bản & Thư ký gõ tay trong và sau họp, mất 30--60 phút mỗi buổi & Transcript có sẵn ngay khi kết thúc; tóm tắt và việc cần làm tự tạo \\
+    Họp trực tuyến & Phải ghi âm riêng, dễ mất đoạn khi rớt mạng & Thu micro và âm thanh tab/màn hình cuộc gọi (Chrome/Edge), lưu đệm offline \\
+    Họp trộn Anh -- Việt & Dễ nghe sót thuật ngữ, phải dịch lại thủ công & Giữ đúng ngôn ngữ từng câu nói, dịch Việt $\leftrightarrow$ Anh theo từng đoạn \\
+    Bảo mật và chi phí & Dịch vụ SaaS đưa audio ra nước ngoài, thu phí theo tài khoản & Tự host trên máy cá nhân hoặc AWS EC2/S3 riêng của đơn vị, tối ưu chi phí vận hành \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

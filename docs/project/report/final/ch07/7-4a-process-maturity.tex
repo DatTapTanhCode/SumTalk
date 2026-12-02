@@ -10,4 +10,98 @@
 \subsection{Chỉ số quy trình, năng suất và độ trưởng thành của nhóm}
 \label{subsec:process-maturity}
 
-\canDien[Mục 7.4a (Đạt - Class SM): So sánh trước -- sau cải tiến về kỷ luật lập board (0\% lên 100\%), tỷ lệ story có acceptance criteria và test (0\% lên 100\%), độ chính xác ước lượng và mức độ trưởng thành Scrum của nhóm]
+Bảng~\ref{tab:ch7-proc-kpi} so sánh chỉ số quy trình qua năm sprint, gồm cả chỉ số không cải thiện hoặc xấu đi. Tỉ lệ
+story có task acceptance criteria và task kiểm thử đã có ở Bảng~\ref{tab:qc-before-after}, tỉ lệ giờ thực tế trên ước
+lượng ở Bảng~\ref{tab:cost-sprint}, nên không lặp lại ở đây.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chỉ số quy trình qua năm sprint}
+  \label{tab:ch7-proc-kpi}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}L*{5}{Q{1.25cm}}P{2.1cm}@{}}
+    \toprule
+    \thead{Chỉ số} & \thead{S1} & \thead{S2} & \thead{S3} & \thead{S4} & \thead{S5} & \thead{Đánh giá} \\
+    \midrule
+    Work item tạo đúng hạn (\%) & 0 & 0 & 66,7 & 100 & 100 & Cải thiện \\
+    Thành viên có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
+    Ngày có commit trong sprint & 0 & 1 & 1 & 1 & 5 & Cải thiện \\
+    \midrule
+    Task đóng trong ngày đông nhất (\%) & 91,7 & 100 & 36,8 & 83,3 & 14,3 & Không bền \\
+    Task điều phối, regression (ngoài story) & 0 & 0 & 4 & 4 & 0 & Không bền \\
+    \midrule
+    Story có acceptance criteria xong trước khi code & 0/3 & 0/5 & 0/2 & 0/3 & 0/3 & Chưa đổi \\
+    Work item Bug được ghi & 0 & 0 & 0 & 0 & 0 & Chưa đổi \\
+    Hoàn thành cam kết SP (\%) & 100 & 100 & 100 & 78,3 & 33,3 & Xấu đi \\
+    Task thiếu Actual End & 0/12 & 0/21 & 0/19 & 0/18 & 14/14 & Xấu đi \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Story việc cần làm được tính ở Sprint 5, sprint mà nó hoàn thành; số điểm của Sprint 4 phụ thuộc kết quả xác minh P7.
+Hình~\ref{fig:ch7-proc-kpi} đặt một chỉ số đầu vào cạnh một chỉ số đầu ra để thấy hai xu hướng ngược nhau.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.9\linewidth, height=4.8cm, ymin=0, ymax=115,
+        symbolic x coords={S1,S2,S3,S4,S5}, xtick=data, enlarge x limits=0.08,
+        ylabel={\%}, grid=major, grid style={gray!25},
+        legend style={font=\small,draw=gray!40,at={(0.5,-0.18)},anchor=north,legend columns=2},
+        legend cell align=left, tick label style={font=\small},
+        /pgf/number format/.cd, use comma, 1000 sep={.}]
+      \addplot[very thick, primaryblue, mark=*] coordinates {(S1,0) (S2,0) (S3,66.7) (S4,100) (S5,100)};
+      \addlegendentry{Work item tạo đúng hạn}
+      \addplot[very thick, dashed, todored, mark=square*, mark options={solid}]
+        coordinates {(S1,100) (S2,100) (S3,100) (S4,78.3) (S5,33.3)};
+      \addlegendentry{Hoàn thành cam kết SP}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Chất lượng đầu vào và kết quả đầu ra của sprint}
+  \label{fig:ch7-proc-kpi}
+\end{figure}
+
+Hai đường này không chứng minh rằng lập kế hoạch tốt hơn làm kết quả kém đi. Mức 100\% của Sprint 1 và 2 ít ý nghĩa
+vì backlog được nhập sau khi đã biết kết quả; khi backlog được nhập trước, cam kết mới thực sự được kiểm tra. Nói cách
+khác, một phần mức giảm là do \textbf{số liệu đã trung thực hơn}. Phần còn lại là vấn đề thật ở P5, P6 và P10.
+
+Về chất lượng sản phẩm, bộ test backend tăng từ 88 test (12/11) lên \textbf{97}, tất cả đạt
+khi chạy lại ngày 01/12/2026; vì không có work item Bug nên chưa khẳng định được ``lỗi giảm'' (Mục~\ref{sec:qc-execution}).
+
+\heading{Mức trưởng thành của nhóm}
+
+Bảng~\ref{tab:ch7-proc-maturity} chấm mức trưởng thành theo thang: 0 -- chưa làm; 1 -- làm không đều; 2 -- làm ở mọi story
+hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây là thang mô tả, chưa phải số đo
+(\canDien[cả nhóm xác nhận điểm]).
+
+\begin{table}[H]
+  \centering
+  \caption{Mức trưởng thành theo khía cạnh}
+  \label{tab:ch7-proc-maturity}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}Q{1.6cm}Q{1.6cm}L@{}}
+    \toprule
+    \thead{Khía cạnh} & \thead{S1--S2} & \thead{S4--S5} & \thead{Căn cứ} \\
+    \midrule
+    Lập kế hoạch & 0 & 3 & Work item đúng hạn 0\% lên 100\%, có số đo \\
+    Yêu cầu & 0 & 2 & Mọi story có acceptance criteria, nhưng chưa xong trước khi code \\
+    Kiểm thử & 1 & 2 & Mọi story có task kiểm thử, chưa ghi Bug \\
+    Tích hợp code & 0 & 1 & 8 thành viên có commit; chưa có review ghi nhận và test tự động khi merge \\
+    Minh bạch tiến độ & 0 & 1 & Đóng task rải hơn ở S5, nhưng thiếu Actual End và tắc ở Testing \\
+    Vòng cải tiến & 0 & 1 & Có hành động nhưng thiếu biên bản; S5 không còn task điều phối \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Bài học chính}
+
+\begin{enumerate}
+  \item \textbf{Cải tiến cần một task và một người phụ trách.} A1 và A2 có task nên thay đổi được số liệu ngay. Sprint
+        5 không có task điều phối, thiếu Actual End và không đóng được hai story.
+  \item \textbf{Done là sản phẩm chạy được, không phải trạng thái trên board.} P7 và P10 là hai mặt của một lỗi: có
+        story Done mà chưa thấy code, và có code đã merge mà story chưa Done.
+  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà pull request của Sprint 5 chặn được một thay đổi ngoài phạm vi và hai lỗi.
+  \item \textbf{Việc ngoài board vẫn chiếm năng lực của nhóm.} 29 SP của Sprint 4 không nằm trong kế hoạch.
+\end{enumerate}

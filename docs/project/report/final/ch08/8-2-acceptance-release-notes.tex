@@ -1,11 +1,44 @@
 % =============================================================================
 %  Chương 8 - Mục 8.2: Tiêu chí nghiệm thu (SOW) và tóm tắt Release Notes
 %  Người viết: Nguyễn Phúc Điền (PO)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex (Chương 2 & 3),
-%                   RELEASE_NOTES_13112026_SumTalk.docx
-%  Quy ước label: sec:acceptance-release-notes, tab:ch8-..., fig:ch8-...
+%  Ghi chú: Bảng hạng mục SOW đã gộp vào Mục 8.1 (bảng mục tiêu SMART).
 % =============================================================================
-\section{Tiêu chí nghiệm thu (SOW) và tóm tắt Release Notes}
+\section{Điều kiện nghiệm thu và tóm tắt Release Notes}
 \label{sec:acceptance-release-notes}
 
-\canDien[Mục 8.2 (Điền - PO): Tóm tắt Statement of Work (SOW), bảng đối chiếu tiêu chí nghiệm thu và tóm tắt các phiên bản phát hành (v0.1 đến v0.4+)]
+\subsection{Điều kiện hoàn tất trước nghiệm thu}
+\label{subsec:ch8-sow}
+
+PO kiểm tra DoD từng story và xác nhận nghiệm thu cuối (dự kiến 03/12/2026); nhóm thực hiện bàn giao mã nguồn, bản web
+trên AWS và bộ tài liệu. Tình trạng đáp ứng của từng hạng mục được đánh giá ở Mục~\ref{sec:planned-vs-actual}. Vì mốc
+cắt dữ liệu là 01/12/2026, biên bản nghiệm thu và kế hoạch thu hồi tài nguyên AWS đang chờ ký. Trước khi ký, nhóm cần:
+(1) đóng hai story chia sẻ và sắp xếp cuộc họp trên board và triển khai bản v0.5 lên AWS; (2) đính kèm log E2E mới,
+kết quả từng case cho 23 test case thủ công, kết quả đánh giá chất lượng trên model AI thật và xác nhận không còn lỗi
+Critical/High; (3) chốt ngưỡng chrF++ với BA/QC và chốt bảng đóng góp cuối cùng.
+
+\subsection{Tóm tắt lịch sử phát hành (Release Notes)}
+\label{subsec:ch8-release-notes}
+
+Dự án phát hành luỹ tiến qua \textbf{5 phiên bản (v0.1--v0.5)} tương ứng với 5 sprint, hướng tới bản v1.0 sau
+khi nghiệm thu ngày 03/12/2026 (Bảng~\ref{tab:ch8-releases}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tóm tắt nội dung phát hành qua các phiên bản}
+  \label{tab:ch8-releases}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{1.6cm}P{2.6cm}L@{}}
+    \toprule
+    \thead{Phiên bản} & \thead{Sprint / Ngày} & \thead{Tính năng mới} \\
+    \midrule
+    v0.1 & Sprint 1 (25/09) & Ghi âm trên trình duyệt (micro và âm thanh tab họp), lưu đệm khi mất mạng, upload, phiên âm ngôn ngữ gốc và xuất transcript \\
+    v0.2 & Sprint 2 (09/10) & Transcript live; benchmark và chọn model LLM \\
+    v0.3 & Sprint 3 (30/10) & Tóm tắt tự động kèm việc cần làm, xử lý transcript dài; dịch song ngữ Việt $\leftrightarrow$ Anh \\
+    v0.4 & Sprint 4 (12/11) & Live streaming khoảng 1\,s; engine STT dùng chung; bản web trên AWS, lưu trữ và sao lưu trên S3 \\
+    v0.5 & Sprint 5 (27/11) & Liên kết chia sẻ chỉ đọc; đổi tên, gắn thẻ, tìm kiếm, lọc và sắp xếp cuộc họp; đăng nhập/đăng xuất \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Hạn chế đã biết:} hệ thống dùng một tài khoản thử nghiệm chung và chưa nhận diện người nói; thu âm thanh tab
+cuộc gọi chỉ hỗ trợ Chrome/Edge trên máy tính; trình duyệt iOS dừng micro khi khoá màn hình.

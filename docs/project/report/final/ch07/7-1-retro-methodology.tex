@@ -5,7 +5,40 @@
 %  Ghi chú: Biên bản mẫu đặt ở Phụ lục C (app-c-retro-minutes.tex).
 %  Quy ước label: sec:retro-methodology, tab:ch7-..., fig:ch7-...
 % =============================================================================
+\textbf{Kết luận:} nhóm cải thiện rõ ở đầu vào của sprint (board lập đúng hạn từ 0\% lên 100\%, story có acceptance
+criteria từ 0/8 lên 8/8) và ở việc tích hợp code (từ một lên tám tài khoản có commit trong sprint). Đầu ra của sprint
+chưa cải thiện: tỉ lệ hoàn thành cam kết giảm còn 78,3\% ở Sprint 4 và 33,3\% ở Sprint 5. Các cải tiến được giữ lâu
+nhất là những việc có task và người phụ trách trên board.
+
 \section{Phương pháp thực hiện Sprint Retrospective}
 \label{sec:retro-methodology}
 
-\canDien[Mục 7.1 (Đạt - Class SM): Trình bày quy trình 5 bước (Set the stage, Gather data, Generate insights, Decide what to do, Close) và định dạng tổ chức các buổi Sprint Retrospective của nhóm]
+Phương pháp được chọn là quy trình năm bước của Derby và Larsen (\emph{Agile Retrospectives}, 2006), với khung Start -- Stop -- Continue ở bước thu thập ý
+kiến. Kế hoạch truyền thông~\cite{pmp} đặt buổi họp ngay sau Sprint Review, dài 45 phút, cả nhóm tham gia, đầu ra là
+một đến ba hành động cải tiến. Bảng~\ref{tab:ch7-steps} mô tả từng bước; thời lượng từng
+bước là phân bổ đề xuất. \canDien[nhóm xác nhận sprint nào đã chạy đủ năm bước]
+
+\begin{table}[htbp]
+  \centering
+  \caption{Năm bước của buổi Sprint Retrospective}
+  \label{tab:ch7-steps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.4cm}Q{1.4cm}LL@{}}
+    \toprule
+    \thead{Bước} & \thead{Phút} & \thead{Cách làm} & \thead{Đầu ra} \\
+    \midrule
+    1. Set the stage & 5 & Nhắc mục tiêu sprint; rà hành động của lần trước & Trạng thái từng hành động cũ \\
+    2. Gather data & 10 & SM đưa số liệu từ board; mỗi người viết ý Start, Stop, Continue & Danh sách sự kiện và ý kiến \\
+    3. Generate insights & 15 & Gom nhóm, bỏ phiếu, hỏi ``vì sao'' cho vấn đề nhiều phiếu nhất & Nguyên nhân gốc \\
+    4. Decide what to do & 10 & Chọn tối đa ba hành động & Hành động, người phụ trách, hạn, cách đo \\
+    5. Close & 5 & Đọc lại quyết định; SM lưu biên bản & Biên bản và task trên board \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Giới hạn của nguồn dữ liệu}
+
+Hồ sơ Retrospective không đầy đủ: task báo cáo của Sprint 2 còn To Do, task của Sprint 3 Done nhưng
+không có tệp đính kèm, Sprint 4 và 5 không có task báo cáo. Vì vậy Mục~\ref{sec:problems-pitfalls} dựng lại vấn đề từ số
+liệu khách quan (board, git, pull request) và tóm tắt hồ sơ trong tài liệu 05~\cite{mcr}, không dựa vào trí nhớ. Các
+mục cần nhóm xác nhận được đánh dấu \canDien. Phần phân tích nguyên nhân là nhận định từ số liệu.
