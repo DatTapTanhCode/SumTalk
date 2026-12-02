@@ -7,4 +7,142 @@
 \section{Công cụ và quy trình kỹ thuật}
 \label{sec:tools-workflow}
 
-\canDien[Mục 3.5 (Hào - Dev): Hệ sinh thái công cụ và quy trình kỹ thuật gồm Azure DevOps (Boards/Sprint), Git branching và quy trình Pull Request gắn mã work item, kiểm thử tự động/CI và triển khai lên AWS EC2/S3]
+\textbf{Kết luận:} nhóm giữ nguyên tắc một công cụ làm nguồn duy nhất cho mỗi loại thông tin -- Azure Boards cho
+công việc, GitHub cho mã nguồn, Docker và script cho việc phát hành -- nên mọi con số trong báo cáo đều truy được về
+một bản xuất hoặc một tệp trong repo. Quy trình này đủ để phát hành sản phẩm, nhưng có một khoảng trống rõ: \textbf{chưa có
+CI chạy tự động}. Các cổng chất lượng đều tồn tại và đều chạy được, chỉ là chúng chạy trên máy người phát triển chứ
+không chạy trên máy chủ.
+
+\heading{Bộ công cụ theo giai đoạn}
+
+Bảng~\ref{tab:ch3-tools} liệt kê công cụ theo từng giai đoạn của vòng đời phát triển. Cột cuối ghi nơi có thể kiểm
+chứng lại việc dùng công cụ đó trong repo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Công cụ và quy trình kỹ thuật theo giai đoạn}
+  \label{tab:ch3-tools}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{2.3cm}P{2.7cm}P{3.5cm}L@{}}
+    \toprule
+    \thead{Giai đoạn} & \thead{Công cụ} & \thead{Dùng cho} & \thead{Bằng chứng trong repo} \\
+    \midrule
+    Kế hoạch, theo dõi & Azure Boards (Scrum) & 5 sprint, 16 story, 88 task; trường tuỳ chỉnh
+      \textit{Effort}, \textit{Activity}, \textit{Scope} & \path{docs/project/data/azure-devops-2026-11-30.tsv} \\
+    Mã nguồn, review & GitHub & Nhánh \texttt{feat/}, \texttt{docs/}, \texttt{chore/}; 13 pull request đã merge
+      & thư mục \path{.git} \\
+    Kiểm thử & pytest, ruff, Playwright & 88 test backend, lint, 3 bộ test E2E & \path{backend/tests},
+      \path{frontend/e2e} \\
+    Đóng gói & Docker & Ảnh máy chủ chứa cả backend và bản web đã build & \path{Dockerfile} \\
+    Triển khai & Docker Compose, Caddy, EC2, S3 & HTTPS tự động, audio trên S3, sao lưu database & \path{deploy} \\
+    Tài liệu, số liệu & LaTeX, Python & Báo cáo PDF; bảng số liệu sinh lại từ bản xuất & \path{docs/project/report},
+      \path{pm_calc.py} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Hình~\ref{fig:ch3-pipeline} tóm tắt đường đi của một thay đổi qua năm chặng. Điểm cần lưu ý là chặng thứ ba: cổng chất
+lượng có thật, nhưng do người phát triển tự gọi trước khi mở pull request.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      stage/.style={draw=primaryblue, rounded corners=2pt, align=center, font=\footnotesize,
+                    text width=2.3cm, minimum height=1.6cm, fill=accentblue, inner sep=3pt},
+      ar/.style={-{Latex[length=2mm]}, thick, primaryblue},
+      node distance=5mm]
+    \node[stage] (c) {\textbf{Commit}\\ nhánh \texttt{feat/}, \texttt{docs/}};
+    \node[stage, right=of c] (p) {\textbf{Pull Request}\\ GitHub, 13 lần merge};
+    \node[stage, right=of p] (g) {\textbf{Cổng chất lượng}\\ pytest, ruff, E2E, smoke};
+    \node[stage, right=of g] (b) {\textbf{Build}\\ ảnh Docker đa tầng};
+    \node[stage, right=of b] (d) {\textbf{Phát hành}\\ EC2 + Caddy + S3};
+    \draw[ar] (c) -- (p);
+    \draw[ar] (p) -- (g);
+    \draw[ar] (g) -- (b);
+    \draw[ar] (b) -- (d);
+  \end{tikzpicture}
+  \caption{Đường đi của một thay đổi từ commit đến bản phát hành}
+  \label{fig:ch3-pipeline}
+\end{figure}
+
+\heading{Azure DevOps: một nguồn cho công việc}
+
+Toàn bộ công việc nằm trong organization \texttt{CC3011-261-1}, project \texttt{Project-SumTalk}, process Scrum. Năm
+iteration và cách phân cấp work item được trình bày ở Mục~\ref{sec:devops-org}; ở đây chỉ ghi phần liên quan đến quy
+trình kỹ thuật. Taskboard có các cột To Do, In Progress, Blocked, Code Review, Ready for QA, Testing, Bug Fix, Ready
+for Release, Released và Done, nên một task phải đi qua bước review code và bước kiểm thử trước khi được đóng.
+
+Điểm mạnh của công cụ này là dữ liệu thô lấy ra được bằng API: 104 work item, kèm lịch sử thay đổi của Story Point và
+iteration. Nhờ vậy các bảng ở Chương~\ref{chap:execution} tính lại được bằng
+\path{docs/project/tools/devops_stats.py}~\cite{devopsstats} thay vì chép tay từ màn hình.
+
+\heading{Git và Pull Request trên GitHub}
+
+Mã nguồn nằm ở \path{DatTapTanhCode/SumTalk}. Lịch sử cho thấy ba tiền tố nhánh được dùng: \texttt{feat/} cho tính
+năng, \texttt{docs/} cho tài liệu và \texttt{chore/} cho việc hành chính; các nhánh được gộp vào \texttt{main} qua pull request: toàn bộ lịch sử có 71 commit và \textbf{13 lần merge pull
+request}.
+
+Thông điệp commit theo quy ước Conventional Commits với phạm vi: \texttt{docs(final):}, \texttt{feat(sprint5):},
+\texttt{test(ai):}. Phân bố trên toàn bộ nhánh là \textbf{29 commit tài liệu (40,8\%)}, \textbf{13 commit tính năng
+(18,3\%)}, 3 commit test, mỗi loại một commit \texttt{fix}, \texttt{chore}, \texttt{ops}, và \textbf{23 commit
+(32,4\%)} không theo quy ước. Như vậy quy ước được áp dụng nhưng chưa tuyệt đối.
+
+Hai quan sát cần ghi lại trung thực vì chúng ảnh hưởng đến cách đọc số liệu:
+
+\begin{itemize}
+  \item \textbf{Truy vết commit về work item còn yếu.} Tài liệu 03 mô tả quy ước ghi mã task vào commit, ví dụ
+        \texttt{(\#70)}. Trên thực tế chỉ \textbf{1/71 commit} có mã task trong tiêu đề
+        (\texttt{test(ai): ... (\#99)}). Việc nối commit với story vì thế phải làm qua tên nhánh và nội dung thay
+        đổi, không qua mã work item.
+  \item \textbf{Không dùng lịch sử Git để đếm đóng góp.} Git ghi 12 danh tính tác giả trong khi nhóm có 8 thành
+        viên, vì mỗi người commit dưới nhiều tên khác nhau. Ma trận đóng góp trong báo cáo vì thế lấy từ Azure
+        Boards, nơi mỗi work item có đúng một người phụ trách.
+\end{itemize}
+
+Một chi tiết khác của quy trình: nhiều commit có dòng \texttt{Co-Authored-By} ghi công cụ hỗ trợ lập trình AI. Đây
+là bằng chứng cho một trong bốn lý do giải thích khoảng cách giữa story point và COCOMO ở Mục~\ref{subsec:traditional-estimation}.
+
+\heading{Kiểm thử tự động và cổng chất lượng}
+
+Bộ kiểm thử được thiết kế để chạy nhanh, vì một cổng chất lượng chỉ có tác dụng khi nó không làm chậm việc phát
+triển:
+
+\begin{itemize}
+  \item \textbf{Backend:} 88 test pytest phủ API, xác thực, chia sẻ, lưu trữ và hai tính năng AI; dùng STT giả, LLM
+        mock và S3 giả lập nên cả bộ chạy trong khoảng 6 giây.
+  \item \textbf{Lint:} \texttt{ruff} với cấu hình trong \path{backend/ruff.toml}.
+  \item \textbf{End-to-end:} ba bộ Playwright trong \path{frontend/e2e} -- luồng chính, luồng Sprint 3 và luồng chia
+        sẻ thư viện.
+  \item \textbf{Ảnh máy chủ:} \texttt{HEALTHCHECK} trong \path{Dockerfile} gọi \path{/api/health} mỗi 30 giây, nên
+        container không lành sẽ tự bị đánh dấu.
+\end{itemize}
+
+Khoảng trống nằm ở chỗ không có tệp cấu hình CI nào trong repo: không có thư mục \path{.github}, không có
+\texttt{azure-pipelines.yml}, \texttt{Jenkinsfile} hay \texttt{Makefile}. Cổng chất lượng vì thế phụ thuộc vào kỷ luật
+của người mở pull request. Đây là hạn chế của quy trình, không phải của công cụ: mọi lệnh cần thiết đều đã có, chỉ
+thiếu nơi chạy chúng tự động.
+
+\heading{Triển khai bản web: Docker, Caddy, EC2 và S3}
+
+Bản web được đóng gói thành một ảnh Docker hai tầng: tầng thứ nhất dùng \path{node:22-slim} để build React, tầng
+thứ hai dùng \path{python:3.13-slim} để chạy FastAPI và chép kết quả build sang. Cùng một Dockerfile phục vụ hai
+cấu hình nhờ build argument: mặc định là CPU, còn tham số \texttt{GPU=1} bật thêm thư viện CUDA cho máy có GPU.
+Container chạy dưới người dùng không phải root (uid 1000) và giữ dữ liệu trong volume \path{/data}.
+
+Phía trước ứng dụng là Caddy, tự xin và gia hạn chứng chỉ HTTPS -- bắt buộc vì trình duyệt chỉ cho phép dùng
+micro trên \texttt{https} -- đồng thời tách hai luồng: \path{/v1/*} dành cho các ứng dụng khách bên ngoài gọi API
+phiên âm và được bảo vệ bằng API key riêng, phần còn lại vào ứng dụng có trang đăng nhập. Việc triển khai dựa trên hai script:
+\path{deploy/scripts/ec2-bootstrap.sh} cài Docker, tạo 2\,GB swap để build ảnh không hết bộ nhớ trên máy nhỏ, kiểm tra
+NVIDIA Container Toolkit và tạo tệp \path{.env} từ mẫu; \path{deploy/scripts/update.sh} thực hiện vòng cập nhật
+\texttt{git pull} $\rightarrow$ \texttt{docker compose up -d -{}-build} $\rightarrow$ dọn ảnh cũ.
+
+Audio và bản sao lưu database nằm trên S3, trình duyệt nhận qua presigned URL có hạn dùng; bucket để private và quyền
+được giới hạn bằng một IAM policy tối thiểu trong \path{deploy/aws/iam-policy-s3.json}. Bản web được đưa lên EC2 và nghiệm thu tại mốc M5 ngày
+27/11/2026; tài nguyên được dọn ngày 03/12/2026~\cite{pcr}. Hướng dẫn từng bước nằm ở
+\path{docs/deploy/AWS-EC2-S3.md}.
+
+Có thể nói quy trình kỹ thuật của nhóm đi trước quy trình đo lường: bản build tái lập được, bản phát hành có script,
+cổng chất lượng có thật, nhưng chưa có nơi tự động chạy và chưa có bước bắt buộc nào chặn một pull request kém chất
+lượng. Đó là việc cần bổ sung đầu tiên nếu dự án được làm tiếp, và cũng là nội dung được nhắc lại ở phần
+Retrospective (Chương~\ref{chap:retrospective}).

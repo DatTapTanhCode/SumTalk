@@ -10,4 +10,121 @@
 \subsection{Sprint 3, Sprint 4 và Sprint 5}
 \label{subsec:sprint3-5}
 
-\canDien[Mục 5.1b (Hào - Dev): Mục tiêu sprint, các increment bàn giao (tóm tắt, dịch, đăng nhập, dịch live, sửa transcript, action item, chia sẻ, sắp xếp cuộc họp), ảnh chụp Azure Boards và nhận xét thực thi của Sprint 3, Sprint 4 và Sprint 5]
+\textbf{Kết luận:} ba sprint cuối giao \textbf{8 story / 49 SP} và hoàn thành \textbf{6 story / 39 SP (79,6\%)}.
+Sprint 3 đạt đủ cam kết, Sprint 4 đạt 18/23 SP và chuyển story action item sang sprint sau, còn Sprint 5 chỉ đóng
+5/15 SP. Nguyên nhân của Sprint 5 không nằm ở code: hai story chia sẻ và sắp xếp cuộc họp đã xong phần phát triển và
+test end-to-end, nhưng task còn nằm ở cột Testing và Ready for Release khi sprint kết thúc, tổng Remaining Work chỉ
+còn 2 giờ.
+
+Số liệu trong mục này tính từ bản xuất Azure Boards ngày 30/11/2026 bằng
+\path{docs/project/tools/devops_stats.py}~\cite{devopsstats}. Bảng tổng hợp được dùng thay cho ảnh chụp màn hình
+board để mọi con số kiểm lại được bằng script; ảnh chụp là nguồn song song và không làm thay đổi các số dưới đây.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tóm tắt thực thi Sprint 3--5 (Azure Boards, 30/11/2026)}
+  \label{tab:ch5-s35-summary}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{1.2cm}P{2.7cm}LQ{2.1cm}Q{1.7cm}Q{1.8cm}@{}}
+    \toprule
+    \thead{Sprint} & \thead{Thời gian} & \thead{Nội dung} & \thead{SP cam kết / xong / chuyển}
+      & \thead{Giờ ƯL / TT} & \thead{Chi phí (triệu VND)} \\
+    \midrule
+    3 & 19/10--30/10 (11 ngày) & Tóm tắt và dịch transcript & 16 / 16 / 0 & 61 / 64,5 & 6,45 \\
+    4 & 02/11--12/11 (10 ngày) & Đăng nhập, dịch trực tiếp, sửa transcript, action item & 23 / 18 / 5
+      & 49 / 50,5 & 5,05 \\
+    5 & 13/11--27/11 (14 ngày) & Action item (chuyển tiếp), chia sẻ, đặt tên và tag & 15 / 5 / 10
+      & 38 / 43 & 4,30 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Chi phí tính theo 100.000~VND/giờ, cùng đơn giá và cùng số giờ với Bảng~\ref{tab:cost-sprint} ở
+Mục~\ref{sec:devops-analysis}.
+
+\heading{Sprint 3 -- Tóm tắt và dịch transcript (19/10--30/10, 11 ngày)}
+
+Mục tiêu của sprint là hai tính năng AI đầu tiên: tóm tắt cuộc họp và dịch transcript sang ngôn ngữ đích, kèm hai bộ
+test end-to-end cho chính hai tính năng đó. Cả hai story đóng đủ 16/16 SP, với 19 task và 64,5 giờ thực tế so với 61
+giờ ước lượng.
+
+Increment bàn giao gồm: bản tóm tắt tự động sinh sau khi có transcript cuối và tự chuyển sang map-reduce khi
+transcript dài hơn một lần gọi model; bản dịch chạy theo lô, lưu tiến độ từng lô nên lần chạy lại chỉ dịch phần còn
+thiếu; xuất TXT/SRT dạng bản dịch hoặc song ngữ; và chế độ xem song ngữ từng dòng, bản gốc nằm cạnh bản dịch.
+
+\begin{itemize}
+  \item \textbf{Vấn đề:} story được đưa lên board ngày 23/10, tức bốn ngày sau khi sprint bắt đầu. Hệ quả thấy trên
+        burndown: ngày áp chót còn 25 giờ (41\%) và toàn bộ phần còn lại đóng trong ngày cuối 30/10.
+  \item \textbf{Chi phí trên mỗi điểm cao nhất dự án:} hai story AI tốn 3,31 và 3,38 giờ/SP, so với 2,0--2,3 giờ/SP
+        của các story Sprint 4 (Bảng~\ref{tab:sp-per-story}), vì ngoài code còn phải viết dữ liệu tham chiếu và dựng
+        bước đánh giá chất lượng.
+  \item \textbf{Quyết định:} giữ nguyên phạm vi sprint, không cắt story nào; phần chậm được bù bằng cách dồn vào ngày
+        cuối.
+\end{itemize}
+
+\heading{Sprint 4 -- Đăng nhập, dịch trực tiếp, sửa transcript và action item (02/11--12/11, 10 ngày)}
+
+Sprint 4 đưa sản phẩm từ bản dùng thử thành bản có tài khoản: bốn story đăng nhập và quyền riêng tư (8 SP), dịch
+trực tiếp khi ghi âm (5 SP), sửa transcript (5 SP) và action item (5 SP), với 18 task, 49 giờ ước lượng và 50,5 giờ
+thực tế. Sprint đóng 18/23 SP; story action item mới xong một phần năm khối lượng nên 5 SP chuyển sang Sprint 5.
+
+\begin{itemize}
+  \item \textbf{Tài khoản:} API đăng nhập có băm mật khẩu và token, màn hình đăng ký/đăng nhập, và kiểm tra quyền sở
+        hữu cho meeting, audio và phần xuất.
+  \item \textbf{Dịch trực tiếp:} dịch từng câu vừa được chốt và hiển thị ngay dưới dòng tương ứng.
+  \item \textbf{Sửa transcript:} lưu bản sửa nhưng giữ bản gốc, có hoàn tác, đánh dấu dòng đã sửa và cảnh báo bản
+        tóm tắt đã cũ.
+  \item \textbf{Action item:} chỉ xong phần trích xuất có cấu trúc ở backend; phần hiển thị, liên kết mốc thời gian
+        và xuất file chuyển sang sprint sau.
+  \item \textbf{Vấn đề:} sprint mở ngày 02/11 nhưng task lập kế hoạch và các task phát triển đầu tiên chỉ bắt đầu từ
+        05/11, nên burndown đứng yên ba ngày đầu.
+  \item \textbf{Ngoài board:} engine STT dùng chung với chế độ remote và phần chuẩn bị hạ tầng AWS hoàn thành trong
+        sprint này nhưng làm trực tiếp trên GitHub, không có story trên board (Mục~\ref{sec:devops-org}). Board vì
+        thế ghi thấp hơn increment thực tế của Sprint 4.
+\end{itemize}
+
+\heading{Sprint 5 -- Action item, chia sẻ và sắp xếp cuộc họp (13/11--27/11, 14 ngày)}
+
+Sprint 5 nhận story action item chuyển tiếp (5 SP) và hai story mới: chia sẻ cuộc họp (5 SP) và đặt tên, gắn tag cho
+cuộc họp (5 SP), tức 15 SP cam kết, 14 task, 38 giờ ước lượng và 43 giờ thực tế. Sprint chỉ đóng 5/15 SP; 10 SP còn
+lại chuyển sang sau sprint.
+
+\begin{itemize}
+  \item \textbf{Story action item xong ngày 25/11} (5 SP): danh sách action item liên kết tới mốc thời gian trong
+        transcript, xuất Markdown/TXT và test trên cuộc họp mẫu.
+  \item \textbf{Story chia sẻ cuộc họp đã xây xong nhưng chưa nghiệm thu:} API tạo, tắt và mở link chia sẻ, hộp thoại
+        chia sẻ trên trang meeting, trang cuộc họp chỉ đọc, và test end-to-end đã Done ngày 26/11.
+  \item \textbf{Story đặt tên và gắn tag đã xây xong nhưng chưa nghiệm thu:} API đặt tên và tag kèm lọc, tìm, sắp
+        xếp; giao diện đổi tên và sửa tag; thanh lọc, tìm, sắp xếp trên danh sách meeting; và test end-to-end đã Done
+        ngày 26/11.
+  \item \textbf{Vấn đề:} burndown gần như không giảm từ 18/11 đến 24/11, và sprint kết thúc còn 23 giờ ước lượng ở 7
+        task chưa Done. Remaining Work của các task còn mở chỉ còn \textbf{2 giờ}, nên phần lớn khối lượng đã được
+        làm xong.
+  \item \textbf{Nguyên nhân:} khi sprint hết ngày 27/11, bốn task nằm ở cột Ready for Release và hai task ở cột
+        Testing. Mã và test đã hoàn tất từ 26/11 nhưng story không được chuyển sang Done, nên hai story này vẫn ở
+        trạng thái In Progress.
+  \item \textbf{Hệ quả:} velocity của Sprint 5 trên board (5 SP) thấp hơn khối lượng thực tế. Nếu hai story được
+        nghiệm thu, sprint đã đóng 15/15 SP.
+\end{itemize}
+
+\heading{Nhận xét chung}
+
+Ba sprint cuối cho thấy quy trình đã ổn định ở phần lập kế hoạch nhưng còn yếu ở phần đóng story:
+
+\begin{itemize}
+  \item \textbf{Board được lập đúng hạn:} 100\% work item của Sprint 4 và Sprint 5 có mặt trước hoặc ngay ngày đầu
+        sprint, so với 0\% ở Sprint 1--2; số liệu theo ngày tạo work item nằm trong
+        \path{docs/project/data/part2/board_timeliness.csv}. Vấn đề của Sprint 3 là ngoại lệ duy nhất còn lại.
+  \item \textbf{Năng suất không sụt trong Sprint 5:} 43 giờ thực tế cao hơn 38 giờ ước lượng, tức nhóm vẫn làm đủ
+        việc. Con số 5 SP phản ánh bước chuyển trạng thái cuối chứ không phản ánh khối lượng đã hoàn thành.
+  \item \textbf{Nút thắt nằm ở luồng Testing $\rightarrow$ Ready for Release $\rightarrow$ Done:} đây là thay đổi
+        quy trình cần thiết, và là đầu vào cho phần Retrospective ở Chương~\ref{chap:retrospective}.
+  \item \textbf{Phạm vi trên board hẹp hơn phạm vi thật:} công việc theo yêu cầu thay đổi (engine STT dùng chung,
+        bản web trên AWS) không có story, nên cả ba sprint đều có giờ công không xuất hiện trên board.
+\end{itemize}
+
+Story action item được tính là cam kết ở cả Sprint 4 và Sprint 5, nên tổng $16+23+15=54$ SP của ba sprint đếm story
+này hai lần; phạm vi duy nhất của ba sprint là \textbf{8 story / 49 SP}. Phân tích velocity, burndown dựng lại từ dữ
+liệu task và độ chính xác ước lượng nằm ở Mục~\ref{sec:sp-summary} và Mục~\ref{sec:devops-analysis}; kết quả kiểm thử
+và lỗi nằm ở Chương~\ref{chap:qa}.
