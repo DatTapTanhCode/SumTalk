@@ -7,4 +7,36 @@
 \section{Lựa chọn phương pháp quản lý dự án}
 \label{sec:project-approach}
 
-\canDien[Mục 3.1 (Sơn - BA): Đặc điểm dự án (yêu cầu AI chưa rõ ở mức chất lượng, rủi ro công nghệ, thay đổi phạm vi), so sánh Agile Scrum với Waterfall và lý do lựa chọn Scrum]
+\textbf{Quyết định: dùng Scrum}, tức kết hợp phát triển tiến hoá và bàn giao tăng dần, với sprint 10--14 ngày và backlog
+trên Azure Boards. Lý do chính là chất lượng AI (độ chính xác STT, chất lượng tóm tắt) chỉ biết được sau khi thử, và
+phạm vi đã thay đổi 13 lần (Mục~\ref{sec:change-control}).
+
+Dự án có độ bất định cao (yêu cầu rõ ở mức tính năng nhưng mơ hồ ở mức chất lượng AI), rủi ro công nghệ cao (Whisper,
+LLM, GPU đều mới với nhóm), phạm vi hay thay đổi và nhóm 8 sinh viên làm bán thời gian với hạn nộp cố định~\cite{pid}.
+Theo quy tắc kinh nghiệm của Hughes và Cotterell~\cite{hughes}, độ bất định cao và lịch chặt thì nên chọn cách tiếp cận
+tiến hoá hoặc tăng dần; Waterfall chỉ hợp khi cả độ bất định và độ phức tạp đều thấp. Bảng~\ref{tab:ch3-methods} so
+sánh hai phương pháp.
+
+\begin{table}[htbp]
+  \centering
+  \caption{So sánh Waterfall và Scrum cho dự án SumTalk}
+  \label{tab:ch3-methods}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}LL@{}}
+    \toprule
+    \thead{Tiêu chí} & \thead{Waterfall} & \thead{Scrum} \\
+    \midrule
+    Yêu cầu thay đổi & Đắt, phải làm lại tài liệu & Rẻ, đưa vào sprint sau \\
+    Thấy sản phẩm chạy được & Cuối dự án & Mỗi sprint \\
+    Kiểm soát rủi ro kỹ thuật & Muộn & Sớm (POC, benchmark ở Sprint 1) \\
+    Kế hoạch, ngân sách cố định & Tốt & Theo velocity, bổ sung EVA \\
+    Báo cáo cho PO, Sponsor & Tốt & Tốt khi có bộ tài liệu quản lý 01--06 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cách tiếp cận này thể hiện ở Sprint 1 làm prototype thử nghiệm (POC, benchmark model \#9, mock-up \#15), mỗi sprint phát
+hành một phiên bản từ v0.1 đến v0.5, sprint cố định thời gian với backlog xếp ưu tiên MoSCoW
+(Mục~\ref{sec:product-backlog}), và test được thiết kế từ acceptance criteria trước khi code theo DoR. Kế hoạch dự án đi
+theo các bước Step Wise: mục tiêu và bên liên quan ở Chương~\ref{chap:overview}, sản phẩm và hoạt động ở
+Mục~\ref{sec:schedule-release}, ước lượng, rủi ro và nguồn lực ở Mục~\ref{sec:estimation}--\ref{sec:risk-management}.

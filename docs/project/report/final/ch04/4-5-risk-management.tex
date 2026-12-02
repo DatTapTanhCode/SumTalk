@@ -8,4 +8,92 @@
 \section{Quản lý rủi ro}
 \label{sec:risk-management}
 
-\canDien[Mục 4.5 (Duy - Dev): Thang đánh giá, sổ rủi ro (Risk Register), ma trận xác suất -- tác động, kế hoạch giảm thiểu rủi ro và tổng hợp các rủi ro đã thực sự xảy ra trong dự án (ví dụ R11 GitHub push, độ trễ live, AWS)]
+\textbf{Kết luận:} Risk Register có 14 rủi ro, 5 rủi ro ở vùng Cao. Hai rủi ro đã thực sự xảy ra là R5 (phình phạm
+vi, CR-03 đến CR-06) và R11 (push bị từ chối 403). Ba vấn đề quy trình lớn nhất của dự án (Done chưa kiểm chứng,
+merge không review, tắc ở bước Testing) không có trong sổ rủi ro.
+
+Rủi ro được nhận diện ở Sprint Planning và Retrospective, theo dõi trong Daily và rà toàn bộ ở Sprint Review~\cite{pmp}.
+Mỗi rủi ro được chấm xác suất P và tác động I theo thang 1--5 (P từ dưới 10\% đến trên 80\%; I từ không đáng kể đến
+mục tiêu thất bại, mức 3--4 tương ứng vượt dưới 10\% và 10--20\% ngân sách). Mức $P \times I$ từ 12 trở lên là Cao,
+phải xử lý ngay và báo Sponsor. Bảng~\ref{tab:ch4-risks} ghi điểm \emph{trước} ứng phó và trạng thái tại 01/12/2026.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Risk Register: đánh giá, chiến lược và trạng thái}
+  \label{tab:ch4-risks}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{0.8cm}LQ{0.5cm}Q{0.5cm}Q{1.0cm}P{1.9cm}P{3.6cm}@{}}
+  \toprule
+  \thead{ID} & \thead{Rủi ro} & \thead{P} & \thead{I} & \thead{Mức} & \thead{Chiến lược} & \thead{Trạng thái 01/12} \\
+  \midrule
+  R1 & STT sai với tiếng Việt, họp trộn Anh -- Việt & 3 & 4 & \textbf{12} & Giảm & Đang theo dõi; chưa có WER đo trên model thật \\
+  R2 & Máy không có GPU, CPU quá chậm cho live & 4 & 3 & \textbf{12} & Giảm & Đã xử lý bằng engine remote (E6) \\
+  R3 & Trễ tiến độ do làm bán thời gian & 4 & 3 & \textbf{12} & Giảm & Đang theo dõi \\
+  R4 & Mất dữ liệu ghi âm khi rớt mạng & 2 & 4 & 8 & Tránh & Đã xử lý (IndexedDB, đồng bộ) \\
+  R5 & Phình phạm vi & 4 & 3 & \textbf{12} & Chấp nhận có kiểm soát & \textbf{Đã xảy ra}: +29 SP ngoài board \\
+  R6 & Chi phí API LLM/STT vượt ngân sách & 3 & 3 & 9 & Giảm, dự phòng & Đang theo dõi \\
+  R7 & LLM local (Ollama) quá nặng cho máy nhóm & 3 & 2 & 6 & Chuyển giao & Đã xử lý (đổi sang LLM cloud) \\
+  R8 & Rate limit của Whisper API (lỗi 429) & 3 & 3 & 9 & Giảm, dự phòng & Đang theo dõi \\
+  R9 & Lộ dữ liệu họp khi deploy công khai & 2 & 5 & 10 & Giảm & Đã xử lý (HTTPS, đăng nhập, S3 private) \\
+  R10 & Chi phí AWS do quên tắt máy hoặc Elastic IP & 3 & 3 & 9 & Giảm, dự phòng & Đang theo dõi; kế hoạch thu hồi tài nguyên 03/12 \\
+  R11 & Mất quyền repo (push bị 403), mất code chưa push & 3 & 4 & \textbf{12} & Giảm & \textbf{Đã xảy ra} 12/11; đã khắc phục (A4) \\
+  R12 & Bộ cài Windows chưa ký số & 4 & 2 & 8 & Chấp nhận & Đóng: E5 bị loại \\
+  R13 & iOS dừng micro khi khoá màn hình & 5 & 2 & 10 & Chấp nhận & Hạn chế đã biết (L-01) \\
+  R14 & Thành viên chủ chốt vắng hoặc rời nhóm & 2 & 4 & 8 & Giảm & Đang theo dõi \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ngoài bốn chiến lược tránh, giảm, chuyển giao và chấp nhận, dự án giữ khoản dự phòng 10\% ngân sách (3,13 triệu VND)
+cho R6, R8, R10 và dùng 3 ngày UAT cuối cùng dự trữ của luồng LLM làm vùng đệm thời gian. Hình~\ref{fig:ch4-risk-matrix}
+đặt các rủi ro lên ma trận xác suất $\times$ tác động.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      cell/.style={draw=white,line width=1.2pt,minimum width=2.3cm,minimum height=1.05cm,
+                   align=center,font=\footnotesize,inner sep=1pt}]
+    \foreach \p in {1,...,5} {
+      \foreach \i in {1,...,5} {
+        \pgfmathtruncatemacro{\lv}{\p*\i}
+        \ifnum\lv>11 \def\cellcol{todored!25}\else\ifnum\lv>5 \def\cellcol{accentblue}\else\def\cellcol{gray!10}\fi\fi
+        \node[cell,fill=\cellcol] (c\p\i) at ({(\i-1)*2.3},{(\p-1)*1.05}) {};
+        \node[font=\tiny,text=chartgray,anchor=north east,inner sep=2pt] at (c\p\i.north east) {\lv};
+      }
+    }
+    \begin{scope}[every node/.style={font=\footnotesize}]
+      \node at (c52) {R13};
+      \node at (c42) {R12};
+      \node at (c43) {R2, R3, \textbf{R5}};
+      \node at (c32) {R7};
+      \node at (c33) {R6, R8, R10};
+      \node at (c34) {R1, \textbf{R11}};
+      \node at (c24) {R4, R14};
+      \node at (c25) {R9};
+      \node[text=chartgray,font=\footnotesize\itshape] at (c22) {R2 (sau)};
+    \end{scope}
+    \draw[-{Stealth[length=2mm]},chartgray,dashed,thick] ($(c43.south west)+(0.3,0.2)$) -- ($(c22.north east)+(-0.4,-0.3)$);
+    \foreach \p/\lab in {1/Hiếm,2/Thấp,3/Trung bình,4/Cao,5/Gần chắc chắn}
+      \node[anchor=east,font=\footnotesize,align=right] at ($(c\p1.west)+(-0.1,0)$) {\p\ -- \lab};
+    \foreach \i in {1,...,5}
+      \node[anchor=north,font=\footnotesize] at ($(c1\i.south)+(0,-0.05)$) {\i};
+    \node[font=\small\bfseries,anchor=north] at ($(c13.south)+(0,-0.5)$) {Tác động (I)};
+    \node[font=\small\bfseries,rotate=90,anchor=south] at ($(c31.west)+(-3.1,0)$) {Xác suất (P)};
+  \end{tikzpicture}
+  \caption{Ma trận rủi ro trước ứng phó; in đậm là rủi ro đã xảy ra, mũi tên là R2 sau khi có engine remote}
+  \label{fig:ch4-risk-matrix}
+\end{figure}
+
+\needspace{6\baselineskip}
+\heading{Rủi ro đã xảy ra}
+
+\begin{itemize}
+  \item \textbf{R5 -- phình phạm vi:} CR-03 đến CR-06 thêm 29 SP ở cuối Sprint 4 và được ghi sau khi làm, nên biện
+        pháp ``mọi thay đổi qua PO và Change Log'' không có tác dụng (Mục~\ref{sec:change-control}).
+  \item \textbf{R11 -- mất quyền repo:} ngày 12/11 push bị từ chối 403, các nhánh chỉ có trên máy dev. Nhóm khắc phục
+        bằng cách thêm đúng tài khoản collaborator và push sau mỗi task (hành động A4).
+\end{itemize}
+R2 được chặn trước khi ảnh hưởng người dùng nhờ engine STT remote; độ trễ live đạt 1--2\,s so với ngưỡng 3--5\,s. Rủi ro
+ước lượng phi thực tế (một trong 10 rủi ro phát triển của Boehm~\cite{hughes}) chưa có trong sổ nhưng đã xảy ra ở Sprint
+4 (P6); ba vấn đề P7, P9, P10 (Mục~\ref{sec:problems-pitfalls}) nên được bổ sung vào sổ như rủi ro chất lượng.

@@ -8,4 +8,49 @@
 \section{Thích nghi Scrum, các buổi họp và kế hoạch truyền thông}
 \label{sec:scrum-ceremonies-comm}
 
-\canDien[Mục 3.3 (Sơn - BA): Cách nhóm thích nghi Scrum (độ dài sprint, tách vai trò Class SM và BA/QC), lịch họp các buổi nghi thức Scrum (Planning, Daily, Review, Retrospective) và bảng kế hoạch truyền thông]
+\textbf{Nhóm giữ đủ các sự kiện của Scrum nhưng điều chỉnh cho một nhóm bán thời gian:} sprint kế hoạch 2 tuần nhưng
+Sprint 3 và 4 chỉ dài 11 và 10 ngày (Bảng~\ref{tab:iterations}); Daily họp 2--3 buổi/tuần; BA, QC và Class SM là vai trò
+bổ sung; Charter, WBS, CPM, EVA và Risk Register được cập nhật theo sprint để báo cáo cho PO và Sponsor~\cite{pid}.
+Bảng~\ref{tab:ch3-meetings} là lịch họp trong một sprint.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lịch họp Scrum}
+  \label{tab:ch3-meetings}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{2.7cm}P{2.6cm}Q{1.7cm}P{2.9cm}L@{}}
+    \toprule
+    \thead{Sự kiện} & \thead{Khi nào} & \thead{Thời lượng} & \thead{Thành phần} & \thead{Đầu ra} \\
+    \midrule
+    Sprint Planning & Đầu sprint & Khoảng 1 giờ & Cả nhóm & Mục tiêu sprint, sprint backlog, Story Point \\
+    Daily Scrum & 2--3 buổi/tuần & 15 phút & Nhóm thực hiện, SM & Tiến độ, việc tiếp theo, vướng mắc \\
+    Backlog Refinement & Giữa sprint & Khoảng 30 phút & PO, BA, đại diện Dev và QC & Story sẵn sàng theo DoR \\
+    Sprint Review & Cuối sprint & 1 giờ & Cả nhóm, giảng viên & Demo, phản hồi, cập nhật backlog \\
+    Retrospective & Sau Review & 45 phút & Cả nhóm & 1--3 hành động cải tiến (Mục~\ref{sec:retro-methodology}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Kế hoạch truyền thông (Bảng~\ref{tab:ch3-comms}) xác định ai nhận thông tin gì, qua kênh nào và với tần suất nào. Vấn đề
+được xử lý ở cấp thấp nhất có thể: người làm task, rồi SM trong Daily, rồi PO nếu ảnh hưởng mục tiêu sprint, và Sponsor
+nếu ảnh hưởng mốc, phạm vi hoặc ngân sách quá 10\%.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kế hoạch truyền thông}
+  \label{tab:ch3-comms}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{3.4cm}P{2.6cm}LP{2.0cm}P{1.9cm}@{}}
+    \toprule
+    \thead{Thông tin} & \thead{Gửi cho} & \thead{Kênh} & \thead{Tần suất} & \thead{Người gửi} \\
+    \midrule
+    Tiến độ task & Cả nhóm & Azure Boards & Liên tục & Người làm task \\
+    Vướng mắc & SM, người liên quan & Nhóm chat, Daily & Khi phát sinh & Bất kỳ \\
+    Code, review & Dev, Class SM & Pull request trên GitHub & Mỗi task & Dev \\
+    Trạng thái (burndown, CPI/SPI, rủi ro) & Sponsor, cả nhóm & Báo cáo sprint~\cite{mcr} & Mỗi sprint & PM \\
+    Demo tính năng & Sponsor, người dùng thử & Sprint Review, bản web AWS & Mỗi sprint & PO \\
+    Thay đổi phạm vi & Sponsor, cả nhóm & Change Log & Khi có thay đổi & PO, PM \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

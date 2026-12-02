@@ -140,7 +140,10 @@ Product defect rate & N/A & 30 Nov & No usable defect history in the export \\
 \end{tabularx}
 \end{table}
 The 23-case execution completion rate is $23/23=100\%$, while the manual case pass rate remains
-unavailable. Do not combine different suites or dates into a single test total. Machine-readable
+unavailable. Do not combine different suites or dates into a single test total. The desktop app was
+withdrawn from the final release on 1 December 2026 (CR-14, PR \#20), so the desktop smoke results, the
+Desktop layer in Table~\ref{tab:qc-strategy} and the six Desktop workbook cases are kept as historical
+evidence only and do not count toward acceptance of the web release. Machine-readable
 values, dates and qualifications are retained in \path{data/qc/release_quality_summary.csv}.
 
 \subsection{Sources and reconciliation}
@@ -238,7 +241,7 @@ before and after release. Do not plot a decreasing defect curve from zeros or pr
 numbers as actual results.
 
 The four documented limitations L-01--L-04 are: the iOS microphone stopping on screen lock (Medium),
-an unsigned installer (Low), coarse block-level language detection with public remote services (Low),
+an unsigned installer (Low; closed with the desktop withdrawal), coarse block-level language detection with public remote services (Low),
 and live text splitting during long uninterrupted sentences (Low). They are documented limitations,
 not quantified Bugs closed on the board.
 

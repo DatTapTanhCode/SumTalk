@@ -8,4 +8,44 @@
 \section{Tổng quan Product Backlog}
 \label{sec:product-backlog}
 
-\canDien[Mục 2.2 (Sơn - BA): Tổng hợp các Epic (E1--E7), các User Story nổi bật, cách áp dụng tiêu chí INVEST và phân độ ưu tiên MoSCoW; dẫn chiếu sang Phụ lục A cho danh sách đầy đủ]
+\textbf{Kết luận:} Product Backlog có 7 epic với tổng \textbf{134 SP đề xuất}~\cite{srs}. Sau khi loại ứng dụng desktop
+(E5, 8 SP), phạm vi bàn giao còn 6 epic, \textbf{126 SP}. Trên Azure Boards có 16 user story với 102 SP đã vote
+(Mục~\ref{sec:devops-org}).
+
+Bảng~\ref{tab:ch2-epics} tổng hợp các epic theo story point đề xuất và độ ưu tiên MoSCoW: M (Must), S (Should),
+C (Could), W (Won't, không làm ở phiên bản này).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp Product Backlog theo epic}
+  \label{tab:ch2-epics}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{1cm}LQ{1.3cm}Q{1.8cm}Q{1.9cm}P{3.8cm}@{}}
+    \toprule
+    \thead{Epic} & \thead{Tên epic} & \thead{Story} & \thead{SP} & \thead{MoSCoW} & \thead{Trạng thái bàn giao} \\
+    \midrule
+    E1 & Ghi lại cuộc họp & 3 & 34 & M & Done \\
+    E2 & Transcript & 4 & 34 & M & Done \\
+    E3 & Tóm tắt (\#67) & 1 & 18 & M & Done \\
+    E4 & Dịch (\#60) & 1 & 19 & M & Done \\
+    E5 & App desktop & 1 & 8 & S & Loại khỏi bàn giao ngày 01/12 \\
+    E6 & Engine STT dùng chung & 2 & 13 & M, S & Done \\
+    E7 & Triển khai web AWS & 1 & 8 & S & Done, chạy HTTPS trên AWS \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Tổng (đề xuất / bàn giao)}} & \textbf{13} & \textbf{134 / 126} & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bốn epic Must (E1--E4, 105 SP) là phạm vi gốc. E5--E7 đến từ các yêu cầu thay đổi ở Sprint 4
+(Mục~\ref{sec:change-control}). Khi thu hẹp phạm vi để tập trung vào web/PWA và AWS, nhóm bỏ E5, một epic Should
+mà nhu cầu chính (thu âm thanh cuộc họp trực tuyến) đã có trên web qua chia sẻ tab có âm thanh trên Chrome/Edge
+(Mục~\ref{sec:scope-users}). Cách làm này đúng với nguyên tắc MoSCoW: hạng mục Should hoặc Could bị cắt trước để
+bảo vệ hạng mục Must. Các story nổi bật trên board gồm \#20, \#32, \#37 (ghi âm, phiên âm, transcript
+live), \#67, \#60 (tóm tắt, dịch) và \#73, \#114, \#115 (đăng nhập, chia sẻ, thẻ). Backlog tương lai gồm nhận diện
+người nói (S), tài khoản và phân quyền đầy đủ (S, bắt buộc trước khi thương mại hoá), dịch trực tiếp (C) và ứng
+dụng di động native (C).
+
+Story theo tiêu chí INVEST: viết theo mẫu ``Là\ldots{} tôi muốn\ldots{} để\ldots'', dời được độc lập (\#60 sang Sprint 3,
+CR-02), story trên 13 điểm phải tách nhỏ, và acceptance criteria đánh số để QC viết test case. Danh sách đầy đủ ở
+Phụ lục~\ref{app:backlog}.

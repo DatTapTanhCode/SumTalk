@@ -4,9 +4,184 @@
 %  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 2 & 4),
 %                   docs/project/tools/pm_calc.py
 %  Ghi chú: Gói pgfgantt đã được nạp sẵn trong final-report.tex.
+%           CPM tính lại sau khi bỏ công việc T (app desktop, dự trữ 4 ngày): đường găng không đổi.
 %  Quy ước label: sec:ch4-..., tab:ch4-..., fig:ch4-...
 % =============================================================================
 \section{Lịch trình và kế hoạch phát hành}
 \label{sec:schedule-release}
 
-\canDien[Mục 4.3 (Nhật - Dev): Cấu trúc phân rã công việc (WBS), danh sách công việc phụ thuộc, sơ đồ mạng AON/CPM xác định đường găng, biểu đồ Gantt và lộ trình phát hành theo các sprint (v0.1--v0.4+)]
+\textbf{Kết luận:} đường găng là A $\rightarrow$ B $\rightarrow$ C/F $\rightarrow$ G $\rightarrow$ U $\rightarrow$ V
+$\rightarrow$ W, dài \textbf{33 ngày làm việc}. Bỏ công việc app desktop (T, dự trữ 4 ngày) không làm đổi đường găng.
+Lịch thực tế kéo dài đến 27/11/2026, muộn khoảng một tháng so với mô hình (27/10/2026), vì nhóm làm bán thời gian và
+có khoảng nghỉ 10 ngày giữa Sprint 2 và 3.
+
+\heading{Sản phẩm, WBS và đường găng}
+
+Sản phẩm bàn giao gồm ứng dụng web/PWA, bản triển khai AWS, bộ tài liệu 01--06, báo cáo và slide. WBS trong tài liệu
+03~\cite{pmp} chia nhánh quản lý dự án và kiểm thử theo công việc, các nhánh còn lại theo epic; sau khi bỏ nhánh E5 còn
+8 nhánh cấp 1 và 30 gói, mỗi gói tối đa 3 ngày và ánh xạ 1--1 với task trên board. Mô hình CPM dùng 22 công việc với
+quan hệ kết thúc -- bắt đầu, ngày làm việc đánh số từ ngày 0 (11/09/2026). Bảng~\ref{tab:ch4-cpm} cho ES, EF (lượt đi
+xuôi), LS, LF (lượt đi ngược), dự trữ toàn phần $\mathrm{TF} = \mathrm{LF} - \mathrm{ES} - d$ và dự trữ tự do FF
+(số ngày trễ được mà không làm trễ công việc sau).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Danh sách công việc và kết quả CPM (ngày làm việc)}
+  \label{tab:ch4-cpm}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}Q{0.5cm}LQ{1.0cm}P{1.9cm}rrrrrr@{}}
+    \toprule
+    \thead{ID} & \thead{Công việc} & \thead{Ngày} & \thead{Phụ thuộc} & \thead{ES} & \thead{EF} & \thead{LS}
+      & \thead{LF} & \thead{TF} & \thead{FF} \\
+    \midrule
+    \textbf{A} & Khởi động: charter, backlog, yêu cầu, UI/UX & 5 & -- & 0 & 5 & 0 & 5 & \textbf{0} & 0 \\
+    \textbf{B} & Kiến trúc và môi trường dev & 3 & A & 5 & 8 & 5 & 8 & \textbf{0} & 0 \\
+    \textbf{C} & Ghi âm trên trình duyệt, gửi chunk & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
+    D & Offline/mobile (IndexedDB, đồng bộ) & 6 & C & 16 & 22 & 24 & 30 & 8 & 8 \\
+    E & Upload file lớn, chuẩn hoá audio & 6 & B & 8 & 14 & 24 & 30 & 16 & 16 \\
+    \textbf{F} & STT Whisper, transcript ngôn ngữ gốc & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
+    \textbf{G} & Phiên âm live & 5 & C, F & 16 & 21 & 16 & 21 & \textbf{0} & 0 \\
+    H & Benchmark model LLM & 4 & A & 5 & 9 & 10 & 14 & 5 & 0 \\
+    I & \#68 Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 & 0 \\
+    J & \#69 Transcript dài (map-reduce) & 3 & I & 12 & 15 & 24 & 27 & 12 & 3 \\
+    K & \#70 Bước tóm tắt, lưu trữ, API & 4 & I, F & 16 & 20 & 19 & 23 & 3 & 0 \\
+    L & \#71 Tab Summary và Regenerate & 3 & K & 20 & 23 & 23 & 26 & 3 & 0 \\
+    M & \#61 Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 & 0 \\
+    N & \#62 Lưu bản dịch và API & 3 & M & 12 & 15 & 17 & 20 & 5 & 0 \\
+    O & \#63 Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 & 0 \\
+    P & \#64 Chọn ngôn ngữ, song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 & 2 \\
+    Q & \#65 Xuất TXT/SRT & 2 & N & 15 & 17 & 24 & 26 & 9 & 6 \\
+    R & \#66/\#72 Đánh giá chất lượng & 3 & J, O & 18 & 21 & 27 & 30 & 9 & 9 \\
+    S & \#99/\#100 Test E2E Sprint 3 & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 & 3 \\
+    \textbf{U} & Streaming, STT remote, file dài (E6) & 5 & G & 21 & 26 & 21 & 26 & \textbf{0} & 0 \\
+    \textbf{V} & Deploy AWS: Docker, S3, hướng dẫn (E7) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} & 0 \\
+    \textbf{W} & UAT, phát hành, đóng dự án & 3 & D, E, R, S, V & 30 & 33 & 30 & 33 & \textbf{0} & 0 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Tám công việc găng được in đậm; C (ghi âm) và F (STT) là hai nhánh găng song song. Luồng LLM (H--S) có dự trữ 3--12
+ngày nhưng phần lớn là dự trữ giao thoa, còn E (16 ngày) và R (9 ngày) có toàn bộ là dự trữ tự do nên là nơi lấy người
+hỗ trợ việc găng an toàn nhất. Các mốc M0--M5 (Hình~\ref{fig:ch1-milestones}) là hoạt động có thời lượng 0.
+Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô đỏ.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      nd/.style={draw=primaryblue,fill=accentblue,rounded corners=1.5pt,align=center,font=\scriptsize,
+                 text width=1.45cm,minimum height=0.9cm,inner sep=2pt,
+                 execute at begin node=\setstretch{1}},
+      cr/.style={nd,draw=todored,fill=todored!10,line width=0.9pt},
+      ar/.style={-{Stealth[length=1.8mm]},primaryblue},
+      ca/.style={-{Stealth[length=2mm]},todored,line width=1pt}]
+    \node[cr] (A) at (0,0)     {\textbf{A} (5)\\ Khởi động};
+    \node[cr] (B) at (2,1.4)   {\textbf{B} (3)\\ Kiến trúc};
+    \node[nd] (E) at (4,4.2)   {\textbf{E} (6)\\ Upload};
+    \node[cr] (C) at (4,2.8)   {\textbf{C} (8)\\ Ghi âm};
+    \node[nd] (D) at (6,2.8)   {\textbf{D} (6)\\ Offline};
+    \node[cr] (F) at (4,1.4)   {\textbf{F} (8)\\ STT gốc};
+    \node[cr] (G) at (6,1.4)   {\textbf{G} (5)\\ Live};
+    \node[cr] (U) at (8,1.4)   {\textbf{U} (5)\\ Streaming};
+    \node[cr] (V) at (10,1.4)  {\textbf{V} (4)\\ Deploy AWS};
+    \node[nd] (H) at (2,-1.4)  {\textbf{H} (4)\\ Benchmark};
+    \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ \#68};
+    \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ \#70};
+    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ \#71};
+    \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ \#99/\#100};
+    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ \#69};
+    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ \#66/\#72};
+    \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ \#61};
+    \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ \#63};
+    \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ \#64};
+    \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ \#62};
+    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ \#65};
+    \node[cr,minimum height=7.9cm] (W) at (14,0.7) {\textbf{W} (3)\\ UAT, phát hành};
+    \draw[ca] (A) -- (B);
+    \draw[ca] (B) -- (C);
+    \draw[ca] (B) -- (F);
+    \draw[ca] (C) -- (G);
+    \draw[ca] (F) -- (G);
+    \draw[ca] (G) -- (U);
+    \draw[ca] (U) -- (V);
+    \draw[ca] (V) -- (V -| W.west);
+    \draw[ar] (A) -- (H);
+    \draw[ar] (B) |- (E);
+    \draw[ar] (C) -- (D);
+    \draw[ar] (F) -- (K);
+    \draw[ar] (E) -- (E -| W.west);
+    \draw[ar] (D) -- (D -| W.west);
+    \draw[ar] (S) -- (S -| W.west);
+    \draw[ar] (H) -- (I);
+    \draw[ar] (H) |- (M);
+    \draw[ar] (I) -- (K);
+    \draw[ar] (I) -- (J);
+    \draw[ar] (K) -- (L);
+    \draw[ar] (L) -- (S);
+    \draw[ar] (J) -- (R);
+    \draw[ar] (M) -- (O);
+    \draw[ar] (M) -- (N);
+    \draw[ar] (N) -- (O);
+    \draw[ar] (N) -- (Q);
+    \draw[ar] (O) -- (P);
+    \draw[ar] (O) -- (R);
+    \draw[ar] (R) -- (R -| W.west);
+    \draw[white,line width=3pt] (12,-2.62) -- (12,-2.98);
+    \draw[ar] (Q.east) -| (S.south);
+    \draw[primaryblue] (P.east) -- (P.east -| S.south);
+    \fill[primaryblue] (P.east -| S.south) circle (1.3pt);
+  \end{tikzpicture}
+  \caption{Sơ đồ mạng AON; số trong ngoặc là thời lượng (ngày làm việc), đường găng tô đỏ}
+  \label{fig:ch4-network}
+\end{figure}
+
+Biểu đồ Gantt (Hình~\ref{fig:ch4-gantt}) đặt các công việc lên trục thời gian theo ES và EF, mỗi cột là một ngày làm
+việc từ 11/09/2026, bỏ qua cuối tuần.
+
+\begin{figure}[htbp]
+  \centering
+  \newcommand{\gcrit}[3]{\ganttbar[bar/.append style={fill=todored!80,draw=todored}]{#1}{#2}{#3}}
+  \newcommand{\gtask}[3]{\ganttbar[bar/.append style={fill=primaryblue!70,draw=primaryblue}]{#1}{#2}{#3}}
+  \newcommand{\gslack}[2]{\ganttbar[bar/.append style={fill=gray!12,draw=chartgray,dashed},bar height=0.3]{}{#1}{#2}}
+  \begin{ganttchart}[
+      x unit=0.3cm, y unit chart=0.47cm, y unit title=0.5cm,
+      hgrid={draw=gray!15}, vgrid={*4{draw=none},*1{gray!35}},
+      title/.append style={fill=accentblue,draw=primaryblue!50},
+      title label font=\scriptsize, bar label font=\scriptsize,
+      bar height=0.55, bar top shift=0.225,
+      bar label node/.append style={align=right}]
+                {1}{35}
+    \gantttitle{Tuần 1}{5} \gantttitle{Tuần 2}{5} \gantttitle{Tuần 3}{5} \gantttitle{Tuần 4}{5}
+    \gantttitle{Tuần 5}{5} \gantttitle{Tuần 6}{5} \gantttitle{Tuần 7}{5} \\
+    \gantttitle{11/09}{5} \gantttitle{18/09}{5} \gantttitle{25/09}{5} \gantttitle{02/10}{5}
+    \gantttitle{09/10}{5} \gantttitle{16/10}{5} \gantttitle{23/10}{5} \\
+    \gcrit{A -- Charter, backlog, yêu cầu}{1}{5} \\
+    \gcrit{B -- Kiến trúc, môi trường}{6}{8} \\
+    \gcrit{C -- Ghi âm trình duyệt}{9}{16} \\
+    \gtask{E -- Upload file lớn}{9}{14} \gslack{15}{30} \\
+    \gcrit{F -- STT ngôn ngữ gốc}{9}{16} \\
+    \gtask{D -- Offline/mobile}{17}{22} \gslack{23}{30} \\
+    \gcrit{G -- Phiên âm live}{17}{21} \\
+    \gtask{H -- Benchmark LLM}{6}{9} \gslack{10}{14} \\
+    \gtask{I -- \#68 Model, prompt}{10}{12} \gslack{13}{19} \\
+    \gtask{J -- \#69 Map-reduce}{13}{15} \gslack{16}{27} \\
+    \gtask{K -- \#70 Bước tóm tắt, API}{17}{20} \gslack{21}{23} \\
+    \gtask{L -- \#71 Tab Summary}{21}{23} \gslack{24}{26} \\
+    \gtask{M -- \#61 Model dịch}{10}{12} \gslack{13}{17} \\
+    \gtask{N -- \#62 Lưu bản dịch, API}{13}{15} \gslack{16}{20} \\
+    \gtask{O -- \#63 Bước dịch}{16}{18} \gslack{19}{23} \\
+    \gtask{P -- \#64 Song ngữ}{19}{21} \gslack{22}{26} \\
+    \gtask{Q -- \#65 Xuất TXT/SRT}{16}{17} \gslack{18}{26} \\
+    \gtask{R -- \#66/\#72 Đánh giá}{19}{21} \gslack{22}{30} \\
+    \gtask{S -- \#99/\#100 Test E2E}{24}{27} \gslack{28}{30} \\
+    \gcrit{U -- Streaming, STT remote}{22}{26} \\
+    \gcrit{V -- Deploy AWS}{27}{30} \\
+    \gcrit{W -- UAT, phát hành}{31}{33}
+  \end{ganttchart}
+  \caption{Biểu đồ Gantt theo mô hình CPM từ 11/09/2026; công việc găng màu đỏ, dự trữ vẽ bằng nét đứt}
+  \label{fig:ch4-gantt}
+\end{figure}
+
+Theo lịch sprint thực tế (Bảng~\ref{tab:iterations}), U và V (E6, E7) được làm ở Sprint 4. Mỗi sprint phát hành một
+phiên bản, từ v0.1 (25/09) đến v0.5 (27/11), v1.0 dự kiến sau nghiệm thu ngày 03/12/2026
+(Mục~\ref{subsec:ch8-release-notes}).

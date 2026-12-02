@@ -2,7 +2,7 @@
 %  Chương 4 - Mục 4.2 (phần b): Đối chiếu COCOMO và Function Point
 %  Người viết: Châu Hùng Hào (Dev)
 %  Lưu ý: Mục 4.1 và mục 4.2.1 (Agile Estimation) đã được Khôi (SM) viết hoàn chỉnh
-%         trong final/sm-ch4.tex (kết thúc bằng ước lượng 291 giờ cho backlog 125 SP
+%         trong final/sm-ch4.tex (kết thúc bằng ước lượng 294 giờ cho backlog web 126 SP
 %         theo hệ số 2,33 giờ/SP). File này nối tiếp bằng \subsection trực tiếp.
 %  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Mục 2.4--2.6),
 %                   docs/project/tools/pm_calc.py
@@ -11,4 +11,35 @@
 \subsection{Đối chiếu bằng phương pháp truyền thống (COCOMO và Function Point)}
 \label{subsec:traditional-estimation}
 
-\canDien[Mục 4.2b (Hào - Dev): Trình bày kết quả ước lượng đối chiếu bằng COCOMO 81 (cơ bản) và Function Point (IFPUG), kèm bảng so sánh trực tiếp giữa Story Point (291 giờ cho 125 SP theo Mục 4.2.1), COCOMO và Function Point]
+\textbf{Kết luận:} các mô hình tham số cho \textbf{1.560--4.600 giờ} cho phần web, gấp 5--16 lần ước lượng Story Point
+(294 giờ). Chúng chỉ dùng để kiểm tra quy mô sản phẩm, không dùng để lập kế hoạch.
+
+Số liệu đầu vào lấy từ tài liệu 03~\cite{pmp}. Kích thước code đo ngày 12/11/2026 (chỉ code viết tay, không tính 749 dòng
+của app desktop đã bị loại) là \textbf{7,90 KLOC}. COCOMO~81 cơ bản~\cite{boehm} tính $E = a \cdot \mathrm{KLOC}^{\,b}$
+người-tháng, quy đổi 152 giờ/tháng: chế độ organic ($a=2{,}4$; $b=1{,}05$) cho 21,0 người-tháng, chế độ semi-detached
+($a=3{,}0$; $b=1{,}12$), phù hợp hơn vì dự án có AI, cho 30,4 người-tháng. Function Point đếm theo IFPUG~\cite{ifpug} từ
+27 endpoint API và 6 bảng dữ liệu được 189 UFP, nhân hệ số điều chỉnh 1,03 thành 195 FP; với 8 giờ/FP là khoảng 1.560
+giờ. Bảng~\ref{tab:ch4-effort-compare} đặt các kết quả cạnh nhau.
+
+\begin{table}[htbp]
+  \centering
+  \caption{So sánh các phương pháp ước lượng effort}
+  \label{tab:ch4-effort-compare}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{5.2cm}Q{2.2cm}L@{}}
+    \toprule
+    \thead{Phương pháp} & \thead{Effort (giờ)} & \thead{Phạm vi và ghi chú} \\
+    \midrule
+    Story Point (126 SP $\times$ 2,33 giờ/SP) & $\approx$ 294 & Backlog web của tài liệu 02 (134 SP trừ 8 SP của E5) \\
+    Giờ thực tế trên board & 262 & 16 story; chưa gồm việc ngoài board của E6, E7 \\
+    Function Point (195 FP $\times$ 8 giờ) & $\approx$ 1.560 & Chưa gồm API của Sprint 5 \\
+    COCOMO 81 organic & $\approx$ 3.200 & 7,90 KLOC; gồm cả quản lý và tài liệu \\
+    COCOMO 81 semi-detached & $\approx$ 4.600 & Như trên \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Chênh lệch chủ yếu nằm ở năng suất: kích thước đo từ hệ thống thật, nhưng 8 giờ/FP và các hằng số COCOMO là số chuẩn
+của ngành, được hiệu chỉnh trên các dự án những năm 1970--80, trong khi nhóm dùng framework có sẵn (FastAPI, React,
+faster-whisper) và công cụ AI hỗ trợ viết code. Dữ liệu của dự án này (khoảng 1,3 giờ/FP trên board) là đầu vào cho lần
+ước lượng sau.

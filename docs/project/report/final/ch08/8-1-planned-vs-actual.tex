@@ -10,7 +10,8 @@
 các mở rộng kiến trúc giữ lại trong phạm vi web (E6 engine STT dùng chung, E7 bản web trên AWS) và phần mềm cho
 Sprint 5 (v0.5 trên nhánh tích hợp); ứng dụng desktop (E5) đã được thống nhất loại khỏi phạm vi bàn giao cuối.
 Hiệu năng live đạt \textbf{1--2\,s} (tốt hơn ngưỡng 3--5\,s), chi phí Sprint 2--4 đạt \textbf{CPI 0,93} và toàn dự
-án ghi nhận \textbf{262 giờ công (26,20 triệu VND)} trên Azure Boards. Nghiệm thu cuối cùng với Project Sponsor
+án ghi nhận \textbf{262 giờ công (26,20 triệu VND)} trên Azure Boards. CPI luỹ kế cả dự án là 0,87 cho đến khi
+\#114, \#115 được nghiệm thu, và lên 0,97 sau đó (Mục~\ref{sec:eva}). Nghiệm thu cuối cùng với Project Sponsor
 được lên lịch ký kết vào ngày \textbf{03/12/2026}.
 
 \heading{Đánh giá theo sáu mục tiêu SMART}
@@ -34,7 +35,7 @@ cần hoàn thiện trước buổi nghiệm thu 03/12/2026.
     M3 & Tự động tóm tắt và dịch Việt $\leftrightarrow$ Anh & Story \#67, \#60 Done; nhóm xác nhận đã chạy 23/23 test case thủ công (27/11), song thiếu log kết quả từng case và điểm đo trên model AI thật & \pass{} Đạt luồng chính; chờ log chi tiết \\
     M4 & Xử lý cuộc họp từ 60 phút trở lên & Đo file 11,6 phút xong trong 17,8\,s (remote) / 56,7\,s (GPU local), dòng đầu sau 3,1--4,6\,s; map-reduce cho tóm tắt dài & \pass{} Đạt theo thước đo \\
     M5 & Bản web AWS và engine STT remote cho máy không GPU & Web AWS đã chạy HTTPS tại \path{18-141-254-161.sslip.io} với Docker + Caddy + S3 và API \path{/v1}; bản v0.5 (\path{/login}) đang được triển khai cập nhật & \pass{} Đạt trên nền tảng web; đang deploy v0.5 \\
-    M6 & Nằm trong ngân sách ($\mathrm{CPI} \geq 0{,}9$) & Sprint 2--4: AC 19,10 triệu so với BAC 17,70 triệu ($\mathrm{CPI} = 0{,}93$); tổng 5 sprint trên board là 262 giờ (26,20 triệu VND) so với dự toán nhân công 253 giờ (25,30 triệu) & \pass{} Đạt trong vùng dự phòng \\
+    M6 & Nằm trong ngân sách ($\mathrm{CPI} \geq 0{,}9$) & Sprint 2--4: AC 19,10 triệu so với BAC 17,70 triệu ($\mathrm{CPI} = 0{,}93$); tổng 5 sprint trên board là 262 giờ (26,20 triệu VND) so với dự toán nhân công 253 giờ (25,30 triệu); CPI luỹ kế 0,87, lên 0,97 khi \#114, \#115 được nghiệm thu (Mục~\ref{sec:eva}) & \pass{} Đạt ở mốc M4; cả dự án đạt khi đóng \#114, \#115 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -43,8 +44,8 @@ cần hoàn thiện trước buổi nghiệm thu 03/12/2026.
 
 Bảng~\ref{tab:ch8-plan-actual} tổng hợp sai lệch giữa kế hoạch ban đầu và thực tế thực thi trên bốn khía cạnh
 Phạm vi, Thời gian, Chi phí và Chất lượng. Về phạm vi (Hình~\ref{fig:ch8-scope}), sau khi rà soát và loại bỏ
-phần ứng dụng desktop (E5, 13 SP) để tập trung vào nền tảng web, phần mở rộng còn lại gồm 2 epic (E6 engine STT
-dùng chung và E7 bản web trên AWS, tổng 16 SP) tương ứng mức mở rộng khoảng \textbf{15,2\%} so với 4 epic gốc
+phần ứng dụng desktop (E5, 8 SP) để tập trung vào nền tảng web, phần mở rộng còn lại gồm 2 epic (E6 engine STT
+dùng chung 13 SP và E7 bản web trên AWS 8 SP, tổng 21 SP) tương ứng mức mở rộng \textbf{20,0\%} so với 4 epic gốc
 (105 SP), cộng thêm các hạng mục Sprint 5 (\texttt{\#114}, \texttt{\#115}, \texttt{/login}).
 
 \begin{table}[htbp]
@@ -57,7 +58,7 @@ dùng chung và E7 bản web trên AWS, tổng 16 SP) tương ứng mức mở r
     \toprule
     \thead{Khía cạnh} & \thead{Kế hoạch} & \thead{Thực tế (30/11--01/12)} & \thead{Chênh lệch} & \thead{Giải thích và đối chiếu} \\
     \midrule
-    Phạm vi & E1--E4 (105 SP đề xuất); chưa gồm cloud/remote STT & Đã giữ E1--E4 + E6, E7 (16 SP) + Sprint 5 (\texttt{\#114}, \texttt{\#115}, \texttt{/login}); trên board đạt 92/102 SP (90,2\%) & +2 epic web (+15,2\%) & E5 (desktop) đã loại khỏi phạm vi bàn giao; \texttt{\#114}/\texttt{\#115} đã merge nhưng chưa đóng trên board; \texttt{\#84}, \texttt{\#101} chưa có trong \texttt{main} \\
+    Phạm vi & E1--E4 (105 SP đề xuất); chưa gồm cloud/remote STT & Đã giữ E1--E4 + E6, E7 (21 SP) + Sprint 5 (\texttt{\#114}, \texttt{\#115}, \texttt{/login}); trên board đạt 92/102 SP (90,2\%) & +2 epic web (+20,0\%) & E5 (desktop) đã loại khỏi phạm vi bàn giao; \texttt{\#114}/\texttt{\#115} đã merge nhưng chưa đóng trên board; \texttt{\#84}, \texttt{\#101} chưa có trong \texttt{main} \\
     Thời gian & 5 sprint (11/09--27/11/2026); nghiệm thu 03/12/2026 & Sprint 1--4 xong đúng mốc M4 (12/11); Sprint 5 đóng 27/11 còn 2 story In Progress & Đúng hạn M4; trễ đóng 2 story S5 & Sprint 3--4 rút còn 10--11 ngày; ở Sprint 5 các task dev nằm ở Testing/Ready for Release \\
     Chi phí nhân công & Dự toán khởi động 253 giờ (25,30 triệu); BAC S2--S4 là 17,70 triệu (177 giờ) & Tổng 5 sprint là 262 giờ (26,20 triệu); riêng S2--S4 là 191 giờ (19,10 triệu), $\mathrm{CPI}=0{,}93$, $\mathrm{SPI}=1{,}00$ & $+8{,}8\%$ giờ ước lượng (S2--S5); $\mathrm{VAC}_{S2-4} = -1{,}40$ triệu & Đã dùng khoảng 45\% khoản dự phòng 3,13 triệu VND; chi phí hạ tầng AWS theo dõi riêng \\
     Chất lượng & 0 lỗi Critical/High khi phát hành; đạt toàn bộ tiêu chí kiểm thử & 88/88 pytest và 8/8 Docker local (12/11); 23/23 case thủ công đã chạy (27/11); 0 Bug work item trên board & Chưa đo được tỷ lệ lỗi & Thiếu Bug log, log kết quả từng case và điểm đo AI trên model thật (chi tiết Chương~\ref{chap:qa}) \\
@@ -88,10 +89,10 @@ dùng chung và E7 bản web trên AWS, tổng 16 SP) tương ứng mức mở r
       \addlegendentry{Phạm vi ban đầu (105 SP)}
       \addplot[fill=todored!75, draw=todored, nodes near coords,
                every node near coord/.append style={font=\footnotesize}]
-        coordinates {(E6,8) (E7,8)};
-      \addlegendentry{Mở rộng giữ lại (16 SP; E5 đã loại)}
+        coordinates {(E6,13) (E7,8)};
+      \addlegendentry{Mở rộng giữ lại (21 SP; E5 đã loại)}
     \end{axis}
   \end{tikzpicture}
-  \caption{Mở rộng phạm vi giữ lại trong sản phẩm bàn giao (105 SP ban đầu và +16 SP của E6, E7)}
+  \caption{Mở rộng phạm vi giữ lại trong sản phẩm bàn giao (105 SP ban đầu và +21 SP của E6, E7)}
   \label{fig:ch8-scope}
 \end{figure}
