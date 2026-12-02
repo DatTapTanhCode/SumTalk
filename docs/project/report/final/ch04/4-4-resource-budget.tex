@@ -11,7 +11,7 @@
 giờ mỗi sprint, cao nhất ở Sprint 2. Chi phí nhân công thực tế là 26,2 triệu VND, vượt kế hoạch 0,9 triệu VND và nằm
 trong khoản dự phòng 3,13 triệu VND.
 
-Nguồn lực gồm con người (3 Developer, BA, QC, PO, SM, Class SM), máy móc (laptop RTX 4050 để đo Whisper trên GPU) và
+Nguồn lực gồm con người (4 Developer, BA, QC, PO, SM), máy móc (laptop có GPU để đo tốc độ phiên âm) và
 dịch vụ (AWS EC2, S3, Whisper và LLM API, Azure Boards, GitHub)~\cite{pmp}. Khi giao việc cho từng người, nhóm xét mức
 sẵn sàng (giờ rảnh mỗi tuần), tính găng (việc găng giao cho Developer) và rủi ro (review chéo, R14).
 Hình~\ref{fig:ch4-histogram} cộng giờ thực tế trên board (Bảng~\ref{tab:contribution}) theo nhóm vai trò.
@@ -26,16 +26,14 @@ Hình~\ref{fig:ch4-histogram} cộng giờ thực tế trên board (Bảng~\ref{
         symbolic x coords={S1,S2,S3,S4,S5}, xtick=data,
         xticklabels={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
         ylabel={Giờ thực tế},
-        legend style={at={(0.5,-0.18)},anchor=north,legend columns=4,font=\footnotesize,draw=none},
+        legend style={at={(0.5,-0.18)},anchor=north,legend columns=3,font=\footnotesize,draw=none},
         grid=major, xmajorgrids=false, grid style={gray!25},
         tick label style={font=\small},
         /pgf/number format/.cd, use comma, 1000 sep={.}]
-      \addplot[fill=primaryblue, draw=primaryblue] coordinates {(S1,15) (S2,32) (S3,25) (S4,22.5) (S5,20)};
+      \addplot[fill=primaryblue, draw=primaryblue] coordinates {(S1,21) (S2,42) (S3,34) (S4,29.5) (S5,29)};
       \addlegendentry{Developer}
       \addplot[fill=primaryblue!45, draw=primaryblue] coordinates {(S1,7) (S2,25) (S3,19.5) (S4,16) (S5,14)};
       \addlegendentry{BA và QC}
-      \addplot[fill=accentblue, draw=primaryblue] coordinates {(S1,6) (S2,10) (S3,9) (S4,7) (S5,9)};
-      \addlegendentry{Class SM}
       \addplot[fill=gray!35, draw=chartgray] coordinates {(S1,0) (S2,9) (S3,11) (S4,5) (S5,0)};
       \addlegendentry{PO và SM}
       \node[font=\footnotesize,anchor=south] at (axis cs:S1,28) {28};
@@ -49,10 +47,10 @@ Hình~\ref{fig:ch4-histogram} cộng giờ thực tế trên board (Bảng~\ref{
   \label{fig:ch4-histogram}
 \end{figure}
 
-Developer chiếm 114,5 giờ (43,7\%); tính theo ngày, Sprint 3 có tải cao nhất (khoảng 5,9 giờ/ngày cho cả nhóm). Trường
+Developer chiếm 155,5 giờ (59,4\%); tính theo ngày, Sprint 3 có tải cao nhất (khoảng 5,9 giờ/ngày cho cả nhóm). Trường
 Capacity trên board bằng 0 nên chưa so được tải với năng lực. Hai xung đột nguồn lực đã xảy ra: ở Sprint 1--2, BA và QC
 làm task phát triển nên không có task acceptance criteria và kiểm thử theo story (P2); ở Sprint 4, cùng các Developer
-vừa làm 23 SP trên board vừa làm 29 SP ngoài board, và cách gỡ duy nhất còn lại là dời \#79 sang Sprint 5 (P6). Khi san
+vừa làm 23 SP trên board vừa làm 29 SP ngoài board, và cách gỡ duy nhất còn lại là dời story việc cần làm sang Sprint 5 (P6). Khi san
 tải, nhóm ưu tiên công việc găng (ghi âm, STT làm trước ở Sprint 2) và dời các công việc có dự trữ lớn như E (16 ngày)
 hoặc J (12 ngày) theo Bảng~\ref{tab:ch4-cpm}.
 

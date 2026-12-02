@@ -28,11 +28,11 @@ phẩm, M5 bảo đảm khả năng triển khai thực tế trên nền tảng 
     M2 & Hiển thị transcript trực tiếp ngay khi đang nói
        & Độ trễ chữ $\leq$ 3--5\,s (đo thực tế trên cấu hình thử nghiệm: $\approx$ 1\,s cho từ mới, trung bình 1,93\,s cho câu chốt) & Sprint 4 \\
     M3 & Tự động tóm tắt (tổng quan, ý chính, quyết định, việc cần làm) và dịch Việt $\leftrightarrow$ Anh
-       & Hoàn thành Story \#67, \#60 đạt tiêu chí chấp nhận; 23 test case thủ công tóm tắt/dịch được thực thi đầy đủ & Sprint 3 \\
+       & Hoàn thành story tóm tắt và dịch đạt tiêu chí chấp nhận; 23 test case thủ công tóm tắt/dịch được thực thi đầy đủ & Sprint 3 \\
     M4 & Xử lý được cuộc họp dài từ 60 phút trở lên
-       & Cắt đoạn theo khoảng lặng và tóm tắt map-reduce; đo thực tế file 11,6 phút xong trong 17,8--56,7\,s, dòng đầu sau 3,1--4,6\,s & Sprint 4 \\
+       & Chia file dài thành đoạn để phiên âm và tóm tắt; đo thực tế file 11,6 phút xong trong 17,8--56,7\,s, dòng đầu sau 3,1--4,6\,s & Sprint 4 \\
     M5 & Có bản web trên AWS để demo/test và hỗ trợ engine STT remote cho máy không có GPU
-       & Có URL HTTPS kèm đăng nhập, lưu trữ S3 và kiểm thử Docker/S3/remote STT đạt & Sprint 4 \\
+       & Có URL HTTPS kèm đăng nhập, lưu trữ đám mây và kiểm thử triển khai đạt & Sprint 4 \\
     M6 & Hoàn thành trong phạm vi ngân sách dự kiến
        & Chi phí thực tế nằm trong tổng ngân sách 34,43 triệu VND, chỉ số hiệu quả chi phí $\mathrm{CPI} \geq 0{,}9$ & Cuối dự án \\
     \bottomrule
@@ -60,7 +60,7 @@ ngày 27/11/2026) và mốc nghiệm thu cuối dự kiến ngày 03/12/2026, nh
     }
     \foreach \x/\m/\when/\what in {
         3.4/M1/25--09--2026/{Nền tảng kỹ thuật, benchmark AI (POC)},
-        7.9/M3/30--10--2026/{Tóm tắt (\#67), dịch (\#60), E2E (\#99, \#100)},
+        7.9/M3/30--10--2026/{Tóm tắt, dịch, kiểm thử E2E},
         12.1/M5/27--11--2026/{Sprint 5: chia sẻ, gắn tag, đăng nhập}} {
       \node[ms] at (\x,0) {};
       \node[lbl,below=7pt] at (\x,0) {\textbf{\m} (\when)\\ \what};

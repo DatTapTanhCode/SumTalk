@@ -7,38 +7,29 @@
 \section{Cấu trúc nhóm Scrum, vai trò và ma trận RACI}
 \label{sec:scrum-team-raci}
 
-\textbf{Nhóm 8 người làm Scrum với một Product Owner, một Scrum Master kiêm Project Manager, một Class Scrum Master
-(kiêm Dev, phụ trách Retrospective và quy trình Git), một BA, một QC và ba Developer.} Họ tên và phần phụ trách ở
-Bảng~\ref{tab:roster}; ma trận RACI (Bảng~\ref{tab:ch3-raci}) có đúng một người chịu trách nhiệm cuối (A) cho mỗi đầu
-việc.
+Nhóm 8 người gồm một Product Owner, một Scrum Master kiêm Project Manager, một BA, một QC và bốn Developer
+(Bảng~\ref{tab:roster}). Ma trận RACI (Bảng~\ref{tab:ch3-raci}) có đúng một người chịu trách nhiệm cuối (A) cho mỗi
+đầu việc. Ở Sprint 1--2, BA và QC còn nhận task phát triển nên không ai viết acceptance criteria và task kiểm thử theo
+story (P2); từ Sprint 3, mỗi vai trò có task riêng.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ma trận RACI cho các đầu việc chính (R: thực hiện, A: chịu trách nhiệm cuối, C: hỏi ý kiến, I: thông báo)}
+  \caption{Ma trận RACI (R: thực hiện, A: chịu trách nhiệm cuối, C: hỏi ý kiến, I: thông báo)}
   \label{tab:ch3-raci}
   \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\linewidth}{@{}LQ{1.1cm}Q{1.65cm}Q{1.4cm}Q{1.0cm}Q{1.0cm}Q{1.0cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}LQ{1.2cm}Q{1.6cm}Q{1.2cm}Q{1.2cm}Q{1.2cm}@{}}
     \toprule
-    \thead{Đầu việc} & \thead{PO} & \thead{SM/PM} & \thead{Class SM} & \thead{BA} & \thead{QC} & \thead{Dev} \\
+    \thead{Đầu việc} & \thead{PO} & \thead{SM/PM} & \thead{BA} & \thead{QC} & \thead{Dev} \\
     \midrule
-    Charter, business case, ngân sách & C & \textbf{A/R} & I & I & I & I \\
-    Product Backlog, ưu tiên & \textbf{A/R} & C & C & R & C & C \\
-    Acceptance criteria, dữ liệu mẫu AI & \textbf{A} & I & I & R & C & C \\
-    Kế hoạch sprint, ước lượng & C & \textbf{A/R} & R & R & R & R \\
-    Kiến trúc, công nghệ & C & C & C & I & I & \textbf{A/R} \\
-    Phát triển, triển khai AWS & C & I & R & C & C & \textbf{A/R} \\
-    Test case, kiểm thử, báo cáo test & C & I & I & C & \textbf{A/R} & C \\
-    DoD, nghiệm thu story & \textbf{A} & C & C & C & R & R \\
-    Rủi ro, chi phí, báo cáo trạng thái & C & \textbf{A/R} & C & C & C & C \\
-    Change Log; thay đổi $>$ 10\% & C & \textbf{A} & R & I & I & I \\
-    Retrospective, cải tiến quy trình & C & C & \textbf{A/R} & R & R & R \\
-    Nghiệm thu cuối, SOW & \textbf{A} & R & I & I & C & I \\
+    Charter, business case, ngân sách & C & \textbf{A/R} & I & I & I \\
+    Product Backlog, ưu tiên & \textbf{A/R} & C & R & C & C \\
+    Acceptance criteria & \textbf{A} & I & R & C & C \\
+    Kế hoạch sprint, ước lượng & C & \textbf{A/R} & R & R & R \\
+    Kiến trúc, phát triển, triển khai & C & I & C & C & \textbf{A/R} \\
+    Kiểm thử, báo cáo test & C & I & C & \textbf{A/R} & C \\
+    Nghiệm thu story và nghiệm thu cuối & \textbf{A} & R & C & R & R \\
+    Rủi ro, chi phí, Change Log & C & \textbf{A/R} & C & C & C \\
+    Retrospective, cải tiến quy trình & C & \textbf{A/R} & R & R & R \\
     \bottomrule
   \end{tabularx}
 \end{table}
-
-Về quản lý con người, ở Sprint 1--2 BA và QC còn nhận task phát triển nên không ai viết acceptance criteria và task
-kiểm thử theo story (P2); từ Sprint 3 mỗi story có task riêng cho BA và QC. Quyền ghi repo không được kiểm tra khi bắt
-đầu, dẫn tới push bị từ chối 403 ở Sprint 4 (R11). Sprint 4 cũng là giai đoạn áp lực nhất: 23 SP trên board cộng 29 SP
-ngoài board trong 10 ngày, 15/18 task đóng vào ngày cuối (Mục~\ref{sec:problems-pitfalls}).

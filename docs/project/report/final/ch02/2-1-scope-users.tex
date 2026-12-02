@@ -6,17 +6,16 @@
 \section{Phạm vi dự án và người dùng mục tiêu}
 \label{sec:scope-users}
 
-\textbf{Kết luận:} bám sát mã nguồn thực tế trên nhánh \texttt{main}, phạm vi bàn giao của SumTalk tập trung vào
+\textbf{Kết luận:} bám sát sản phẩm thực tế, phạm vi bàn giao của SumTalk tập trung vào
 \textbf{nền tảng Web/PWA và triển khai AWS}, bao gồm toàn bộ luồng lõi từ ghi âm/tải file đến phiên âm, tóm tắt,
 dịch (E1--E4), các mở rộng kiến trúc còn lại (E6 engine STT dùng chung, E7 bản web trên AWS), cùng các tính
-năng Sprint 5 gồm chia sẻ cuộc họp (\texttt{\#114}), sắp xếp theo tên/thẻ (\texttt{\#115}) và đăng nhập/đăng xuất
-(\texttt{\#73}). Ứng dụng desktop (E5) đã được thống nhất loại khỏi phạm vi bàn giao.
+năng Sprint 5 gồm chia sẻ cuộc họp, sắp xếp theo tên/thẻ và đăng nhập/đăng xuất. Ứng dụng desktop (E5) đã được thống nhất loại khỏi phạm vi bàn giao.
 
 Bảng~\ref{tab:ch2-scope} tóm tắt phạm vi theo epic.
 
 \begin{table}[htbp]
   \centering
-  \caption{Phạm vi bàn giao (đã hiện thực trên \texttt{main}) và ngoài phạm vi}
+  \caption{Phạm vi bàn giao (đã hiện thực) và ngoài phạm vi}
   \label{tab:ch2-scope}
   \small
   \begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
@@ -24,20 +23,20 @@ Bảng~\ref{tab:ch2-scope} tóm tắt phạm vi theo epic.
     \thead{Hạng mục} & \thead{Nội dung} \\
     \midrule
     \multicolumn{2}{@{}l}{\textbf{Trong phạm vi}}\\
-    Ghi âm, upload (E1) & Micro hoặc micro kèm âm thanh tab họp (Chrome/Edge); lưu đệm IndexedDB, PWA offline; upload
-      audio/video đến 1\,GB theo phần 8\,MB, chuẩn hoá WAV 16\,kHz \\
-    Transcript (E2, E6) & \texttt{faster-whisper} local hoặc engine STT remote (\path{/v1/audio/transcriptions}); ngôn
+    Ghi âm, upload (E1) & Micro hoặc micro kèm âm thanh tab họp (Chrome/Edge); lưu đệm khi mất mạng, cài như ứng dụng (PWA);
+      upload audio/video đến 1\,GB, có khôi phục khi rớt mạng \\
+    Transcript (E2, E6) & Whisper chạy trên máy hoặc qua engine STT dùng chung; ngôn
       ngữ theo từng câu; live 1--2\,s; file $\geq$ 60 phút; phát lại đồng bộ, tìm kiếm, xuất TXT/SRT/VTT/JSON/WAV \\
-    Tóm tắt, dịch (E3, E4) & Tổng quan, ý chính, quyết định, action items; map-reduce; dịch Việt $\leftrightarrow$ Anh
-      song ngữ; LLM local (Ollama) hoặc cloud (\texttt{gpt-4o-mini}) \\
-    Web AWS (E7) & FastAPI + React/Vite, Docker Compose, Caddy HTTPS, lưu trữ và sao lưu trên S3 \\
-    Sprint 5 (v0.5) & Link chia sẻ chỉ đọc \path{/share/:token} (\#114); đổi tên, gắn thẻ, lọc, sắp xếp (\#115);
-      đăng nhập/đăng xuất với một tài khoản dùng chung (\#73) \\
+    Tóm tắt, dịch (E3, E4) & Tổng quan, ý chính, quyết định, action items; xử lý được transcript dài; dịch Việt $\leftrightarrow$ Anh
+      song ngữ; dùng LLM chạy trên máy hoặc trên cloud \\
+    Web AWS (E7) & Bản web HTTPS trên AWS, lưu trữ và sao lưu dữ liệu trên S3 \\
+    Sprint 5 (v0.5) & Link chia sẻ chỉ đọc; đổi tên, gắn thẻ, lọc, sắp xếp cuộc họp;
+      đăng nhập/đăng xuất với một tài khoản dùng chung \\
     \midrule
     \multicolumn{2}{@{}l}{\textbf{Ngoài phạm vi}}\\
-    App desktop (E5) & Loại khỏi bàn giao, gỡ mã \path{desktop/} (CR-14) \\
-    Tài khoản, phân quyền & Chỉ một tài khoản thử nghiệm qua \path{LOGIN_USER}; chưa có RBAC \\
-    Dịch live (\#84), sửa dòng (\#101) & Done trên board nhưng chưa có trong \texttt{main}; đưa vào lộ trình sau nghiệm thu \\
+    App desktop (E5) & Loại khỏi bàn giao, gỡ mã nguồn (CR-14) \\
+    Tài khoản, phân quyền & Chỉ một tài khoản thử nghiệm dùng chung; chưa phân quyền theo người dùng \\
+    Dịch live, sửa dòng transcript & Done trên board nhưng chưa có trong sản phẩm; đưa vào lộ trình sau nghiệm thu \\
     Khác & Trang việc cần làm liên cuộc họp, nhận diện người nói, app iOS/Android native, SLA thương mại \\
     \bottomrule
   \end{tabularx}

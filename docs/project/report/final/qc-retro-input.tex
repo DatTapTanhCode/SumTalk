@@ -3,10 +3,10 @@
 \label{sec:qc-retro-input}
 QC analysis of the board snapshots adds three observations to Table~\ref{tab:ch7-problems}:
 \begin{itemize}
-  \item \textbf{Sprint 3:} AI features need two kinds of checks. E2E tests and mock runs (\#66, \#72, \#99, \#100) do not
+  \item \textbf{Sprint 3:} AI features need two kinds of checks. E2E tests and mock runs do not
         prove language accuracy; real-model scores still require reference data, logs and a reviewer.
-  \item \textbf{Sprint 4:} the move to one-second chunks made old E2E evidence insufficient; workbook v2 flags five cases
-        (GA-01/02/03, UP-01/02) for rerunning, and regression task \#109 does not replace their execution reports.
+  \item \textbf{Sprint 4:} the switch to one-second live streaming made old E2E evidence insufficient; workbook v2 flags five cases
+        (GA-01/02/03, UP-01/02) for rerunning, and the regression task does not replace their execution reports.
   \item \textbf{All sprints:} without Bug work items, escaped defects and repair time cannot be measured, so no defect
         reduction can be claimed. Recording Bugs with severity, story and fix times is proposed but not yet in place.
 \end{itemize}

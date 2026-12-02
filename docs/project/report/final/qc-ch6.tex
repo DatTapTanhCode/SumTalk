@@ -17,12 +17,12 @@ and the Quality \& Test Document (Table~\ref{tab:qc-iso}).
 \toprule
 \thead{Attribute} & \thead{Test criteria} & \thead{Evidence and limits} \\
 \midrule
-Functionality & Recording/upload, transcription, summary, translation and export meet AC; access checks match the deployment & pytest API tests, E2E, BA reference comparisons; no real-model WER or chrF++ logs \\
-Reliability & No lost chunks offline; jobs retry, time out and recover & Offline, recovery and retry tests; no uptime series \\
+Functionality & Recording/upload, transcription, summary, translation and export meet AC; access checks match the deployment & Automated API tests, E2E, BA reference comparisons; no real-model WER or chrF++ logs \\
+Reliability & No lost audio offline; jobs retry, time out and recover & Offline, recovery and retry tests; no uptime series \\
 Usability & Responsive down to 360 px; clear controls and recovery messages & Manual mobile checks and E2E; no satisfaction survey \\
 Efficiency & Live latency $\leq$3--5 s; one-hour file $\leq$10 min on GPU; first result $\leq$10 s & 12 November measurements on i7-13620H/RTX 4050; one 11.6-minute file only \\
-Maintain-\newline ability & Regression tests, lint and type checks; separate STT, LLM and storage modules & pytest, ruff, TypeScript, review; no coverage or MTTR figure \\
-Portability & Chrome/Edge desktop and mobile; local, remote and Docker configurations & Playwright and Docker smoke tests; iOS screen-lock limitation \\
+Maintain-\newline ability & Regression tests, lint and type checks; separate STT, LLM and storage modules & Automated tests, static checks, review; no coverage or MTTR figure \\
+Portability & Chrome/Edge desktop and mobile; local, remote and cloud configurations & Browser and deployment smoke tests; iOS screen-lock limitation \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -46,9 +46,9 @@ real models and reference samples. Table~\ref{tab:qc-strategy} describes each la
 \toprule
 \thead{Layer} & \thead{Scope and repository examples} & \thead{Owner / timing} \\
 \midrule
-Unit & LocalAgreement, STT parsing, transcript splitting, map-reduce; \path{backend/tests/test_ai_summary.py} & Dev; before merge \\
-Integration & FastAPI with temporary DB, fake STT, mock LLM, S3 moto; APIs, exports, auth, sharing & Dev and QC; each integrated build \\
-E2E & Chrome/Edge with a WAV microphone source; recording, offline, upload, library and sharing (\path{frontend/e2e/}) & QC; sprint end and after main-flow changes \\
+Unit & Live transcript logic, transcript splitting, summary and translation logic & Dev; before merge \\
+Integration & Backend with mock speech, LLM and storage services; exports, login, sharing & Dev and QC; each integrated build \\
+E2E & Chrome/Edge with a WAV microphone source; recording, offline, upload, library and sharing & QC; sprint end and after main-flow changes \\
 Manual / UAT & 52 workbook cases, 23 summary/translation cases, Sprint 5 cases & QC, BA, users; before acceptance \\
 Performance & Live latency, upload-to-Done and first-result times & Dev/QC; when the STT pipeline changes \\
 AI quality & EN/VI WER, mixed-language preservation, ROUGE-L, chrF++, fabricated facts & QC and BA; after prompt/model changes \\
@@ -58,9 +58,8 @@ AI quality & EN/VI WER, mixed-language preservation, ROUGE-L, chrF++, fabricated
 
 Each story needs main-flow, boundary and failure cases (invalid or oversized files, silent audio, network loss, job
 failure and retry, revoked share links, empty search results). WER is $(S+D+I)/N$; the SRS thresholds are EN $\leq$10\%,
-VI $\leq$15\% and mixed-language preservation $\geq$95\%, while chrF++ has no agreed threshold yet. The samples in
-\path{backend/scripts/eval_samples/} are synthetic, so running the evaluation scripts with \texttt{--mock} checks the tool,
-not language quality. Every run records commit, environment, dataset, command and pass/fail/not-run counts; a Done task
+VI $\leq$15\% and mixed-language preservation $\geq$95\%, while chrF++ has no agreed threshold yet. The current evaluation
+samples are synthetic, so running the evaluation scripts in mock mode checks the tool, not language quality. Every run records commit, environment, dataset, command and pass/fail/not-run counts; a Done task
 or existing test code does not make a case Passed.
 
 \section{Test Execution Summary and Defect Analytics Across Sprints}
@@ -77,7 +76,7 @@ completion measures, not a claim that every case passed (Table~\ref{tab:qc-relea
 \thead{Measure} & \thead{Result} & \thead{Source date} & \thead{Meaning / evidence level} \\
 \midrule
 Backend automation & 88/88 & 12 Nov & Passed (document 04); 97 tests on 1 Dec \\
-Local Docker checks & 8/8 & 12 Nov & Passed locally (document 04) \\
+Local deployment checks & 8/8 & 12 Nov & Passed locally (document 04) \\
 Summary/translation manual cases & 23/23 & 27 Nov & Executed (document 06); pass count not supplied \\
 Testing tasks & 16/16 & 30 Nov & Done on the board \\
 Product defect rate & N/A & 30 Nov & No Bug work items in the export \\
@@ -118,4 +117,4 @@ With zero Bug work items, defect counts, MTTR and defect removal efficiency cann
 plotted. Four limitations are documented: the iOS microphone stops on screen lock (Medium), coarse language detection
 with public remote services (Low), live text splitting in long sentences (Low), and the unsigned installer (closed with
 the desktop withdrawal). Before acceptance, the team still needs new E2E logs, per-case results for the 23 manual cases,
-real-model quality scores, confirmation of no open Critical/High defects, and the closing of stories \#114 and \#115.
+real-model quality scores, confirmation of no open Critical/High defects, and the closing of the two Sprint 5 stories.

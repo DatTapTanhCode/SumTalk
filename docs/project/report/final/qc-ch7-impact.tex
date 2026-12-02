@@ -4,7 +4,7 @@
 
 \textbf{Finding:} from Sprint 3 onward, the share of stories with an AC task rises from \textbf{0\% to 100\%}, and the
 share with a Testing task from \textbf{37.5\% to 100\%} (Table~\ref{tab:qc-before-after}). Both periods contain eight
-stories from the 30 November snapshot; story \#79 is counted once, and stories still In Progress stay in the denominator.
+stories from the 30 November snapshot; the carried-over action-items story is counted once, and stories still In Progress stay in the denominator.
 
 \begin{table}[htbp]
 \centering\caption{Requirements and testing traceability, 30 November snapshot}\label{tab:qc-before-after}\small
@@ -19,8 +19,8 @@ Stories with an E2E task against AC & 0/8 = 0\% & 5/8 = 62.5\% & +62.5 pp \\
 \end{tabularx}
 \end{table}
 
-The change follows the actions in Section~\ref{sec:improvement-actions}: BA tasks for AC and reference data from Sprint 3
-(\#95, \#96), a QC Testing task for every story, and a regression task before review (\#109, Sprint 4). These figures
+The change follows the actions in Section~\ref{sec:improvement-actions}: BA tasks for AC and reference data from Sprint 3,
+a QC Testing task for every story, and a regression task before review (Sprint 4). These figures
 measure traceability, not fewer defects: without Bug work items or repeated runs on the same dataset, defect reduction,
 MTTR and DRE cannot be scored. For the next cycle, QC proposes keeping the same regression suite, recording run IDs and
 pass/not-run counts, and logging Bugs with severity before and after each action.

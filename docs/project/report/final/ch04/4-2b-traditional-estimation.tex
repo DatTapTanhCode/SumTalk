@@ -18,7 +18,7 @@ Số liệu đầu vào lấy từ tài liệu 03~\cite{pmp}. Kích thước cod
 của app desktop đã bị loại) là \textbf{7,90 KLOC}. COCOMO~81 cơ bản~\cite{boehm} tính $E = a \cdot \mathrm{KLOC}^{\,b}$
 người-tháng, quy đổi 152 giờ/tháng: chế độ organic ($a=2{,}4$; $b=1{,}05$) cho 21,0 người-tháng, chế độ semi-detached
 ($a=3{,}0$; $b=1{,}12$), phù hợp hơn vì dự án có AI, cho 30,4 người-tháng. Function Point đếm theo IFPUG~\cite{ifpug} từ
-27 endpoint API và 6 bảng dữ liệu được 189 UFP, nhân hệ số điều chỉnh 1,03 thành 195 FP; với 8 giờ/FP là khoảng 1.560
+27 chức năng giao tiếp và 6 nhóm dữ liệu được 189 UFP, nhân hệ số điều chỉnh 1,03 thành 195 FP; với 8 giờ/FP là khoảng 1.560
 giờ. Bảng~\ref{tab:ch4-effort-compare} đặt các kết quả cạnh nhau.
 
 \begin{table}[htbp]
@@ -40,6 +40,5 @@ giờ. Bảng~\ref{tab:ch4-effort-compare} đặt các kết quả cạnh nhau.
 \end{table}
 
 Chênh lệch chủ yếu nằm ở năng suất: kích thước đo từ hệ thống thật, nhưng 8 giờ/FP và các hằng số COCOMO là số chuẩn
-của ngành, được hiệu chỉnh trên các dự án những năm 1970--80, trong khi nhóm dùng framework có sẵn (FastAPI, React,
-faster-whisper) và công cụ AI hỗ trợ viết code. Dữ liệu của dự án này (khoảng 1,3 giờ/FP trên board) là đầu vào cho lần
+của ngành, được hiệu chỉnh trên các dự án những năm 1970--80, trong khi nhóm dùng framework và thư viện có sẵn và công cụ AI hỗ trợ viết code. Dữ liệu của dự án này (khoảng 1,3 giờ/FP trên board) là đầu vào cho lần
 ước lượng sau.

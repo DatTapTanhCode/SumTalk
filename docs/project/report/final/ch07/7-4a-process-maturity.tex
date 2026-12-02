@@ -25,7 +25,7 @@ lượng ở Bảng~\ref{tab:cost-sprint}, nên không lặp lại ở đây.
     \thead{Chỉ số} & \thead{S1} & \thead{S2} & \thead{S3} & \thead{S4} & \thead{S5} & \thead{Đánh giá} \\
     \midrule
     Work item tạo đúng hạn (\%) & 0 & 0 & 66,7 & 100 & 100 & Cải thiện \\
-    Tài khoản git có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
+    Thành viên có commit & 0 & 1 & 1 & 1 & 8 & Cải thiện \\
     Ngày có commit trong sprint & 0 & 1 & 1 & 1 & 5 & Cải thiện \\
     \midrule
     Task đóng trong ngày đông nhất (\%) & 91,7 & 100 & 36,8 & 83,3 & 14,3 & Không bền \\
@@ -39,7 +39,7 @@ lượng ở Bảng~\ref{tab:cost-sprint}, nên không lặp lại ở đây.
   \end{tabularx}
 \end{table}
 
-Story \#79 được tính ở Sprint 5, sprint mà nó hoàn thành; số điểm của Sprint 4 phụ thuộc kết quả xác minh P7.
+Story việc cần làm được tính ở Sprint 5, sprint mà nó hoàn thành; số điểm của Sprint 4 phụ thuộc kết quả xác minh P7.
 Hình~\ref{fig:ch7-proc-kpi} đặt một chỉ số đầu vào cạnh một chỉ số đầu ra để thấy hai xu hướng ngược nhau.
 
 \begin{figure}[htbp]
@@ -67,7 +67,7 @@ Hai đường này không chứng minh rằng lập kế hoạch tốt hơn làm
 vì backlog được nhập sau khi đã biết kết quả; khi backlog được nhập trước, cam kết mới thực sự được kiểm tra. Nói cách
 khác, một phần mức giảm là do \textbf{số liệu đã trung thực hơn}. Phần còn lại là vấn đề thật ở P5, P6 và P10.
 
-Về chất lượng sản phẩm, bộ test backend tăng từ 88 test (12/11) lên \textbf{97} (commit \texttt{9504f4b}), tất cả đạt
+Về chất lượng sản phẩm, bộ test backend tăng từ 88 test (12/11) lên \textbf{97}, tất cả đạt
 khi chạy lại ngày 01/12/2026; vì không có work item Bug nên chưa khẳng định được ``lỗi giảm'' (Mục~\ref{sec:qc-execution}).
 
 \heading{Mức trưởng thành của nhóm}
@@ -88,7 +88,7 @@ hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây
     Lập kế hoạch & 0 & 3 & Work item đúng hạn 0\% lên 100\%, có số đo \\
     Yêu cầu & 0 & 2 & Mọi story có acceptance criteria, nhưng chưa xong trước khi code \\
     Kiểm thử & 1 & 2 & Mọi story có task kiểm thử, chưa ghi Bug \\
-    Tích hợp code & 0 & 1 & 8 tài khoản có commit; chưa có review ghi nhận và CI \\
+    Tích hợp code & 0 & 1 & 8 thành viên có commit; chưa có review ghi nhận và test tự động khi merge \\
     Minh bạch tiến độ & 0 & 1 & Đóng task rải hơn ở S5, nhưng thiếu Actual End và tắc ở Testing \\
     Vòng cải tiến & 0 & 1 & Có hành động nhưng thiếu biên bản; S5 không còn task điều phối \\
     \bottomrule
@@ -102,6 +102,6 @@ hoặc mọi sprint; 3 -- làm đều và có số đo để cải tiến. Đây
         5 không có task điều phối, thiếu Actual End và không đóng được hai story.
   \item \textbf{Done là sản phẩm chạy được, không phải trạng thái trên board.} P7 và P10 là hai mặt của một lỗi: có
         story Done mà chưa thấy code, và có code đã merge mà story chưa Done.
-  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà PR \#12 chặn được một thay đổi ngoài phạm vi và hai lỗi.
+  \item \textbf{Review ngắn vẫn có giá trị.} Lần rà pull request của Sprint 5 chặn được một thay đổi ngoài phạm vi và hai lỗi.
   \item \textbf{Việc ngoài board vẫn chiếm năng lực của nhóm.} 29 SP của Sprint 4 không nằm trong kế hoạch.
 \end{enumerate}

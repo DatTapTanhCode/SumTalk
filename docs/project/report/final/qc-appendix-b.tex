@@ -2,25 +2,20 @@
 \section{Test case inventory and evidence guide}
 \label{sec:qc-appendix}
 
-The full inventory of 52 workbook cases (steps, expected results and statuses of 13 November 2026) is kept in the
-repository rather than printed here; its summary by feature group is Table~\ref{tab:qc-cases}. The files are:
-\begin{itemize}
-  \item \path{docs/project/data/qc/test_cases.csv} (with English translation \path{test_cases.en.csv}) and the reading
-        version \path{docs/project/data/qc/appendix-b-cases.md};
-  \item \path{docs/testing/sprint3-test-cases.md}: summary cases S-01--S-11 and translation cases T-01--T-12;
-  \item \path{docs/project/data/qc/testing_tasks.csv}: the 16 Testing tasks from the board;
-  \item derived tables and \path{manifest.json} in \path{docs/project/data/qc/}, rebuilt by
-        \path{docs/project/tools/qc_evidence.py}.
-\end{itemize}
-AC numbering of S-04--S-09 differs between the workbook and the specification
-(\path{data/qc/traceability_warnings.csv}); BA and QC must reconcile it before acceptance.
+The full inventory of 52 workbook cases (steps, expected results and statuses of 13 November 2026), the 23 summary and
+translation cases of Sprint 3 and the 16 Testing tasks from the board are kept in the QC data folder of the project
+repository rather than printed here; the summary by feature group is Table~\ref{tab:qc-cases}. The AC numbering of
+summary cases S-04--S-09 differs between the workbook and the specification, and BA and QC must reconcile it before
+acceptance.
 
 \subsection{Additional test designs for Sprint 5}
-The workbook does not cover stories \#114 and \#115. Four cases extend the design (no execution results yet):
+The workbook does not cover the sharing and organizing stories of Sprint 5. Four cases extend the design (no execution
+results yet):
 \begin{enumerate}
-  \item \textbf{SH-01 (\#114):} create a share link, open it as a guest (read-only), disable it and confirm the old URL fails.
-  \item \textbf{SH-02 (\#114):} with ``include audio'' on and off, playback is available only when permitted.
-  \item \textbf{ORG-01 (\#115):} rename and tag a meeting, reload, then search and filter by tag.
-  \item \textbf{ORG-02 (\#115):} check inclusive date filters, combined filters, each sort order and the empty state.
+  \item \textbf{SH-01 (sharing):} create a share link, open it as a guest (read-only), disable it and confirm the old link fails.
+  \item \textbf{SH-02 (sharing):} with ``include audio'' on and off, playback is available only when permitted.
+  \item \textbf{ORG-01 (organizing):} rename and tag a meeting, reload, then search and filter by tag.
+  \item \textbf{ORG-02 (organizing):} check inclusive date filters, combined filters, each sort order and the empty state.
 \end{enumerate}
-Raw execution records use the template \path{docs/testing/qc-execution-template.csv}; rows are added only after actual runs.
+Raw execution records follow a fixed template (tester, build, environment, expected and actual result, status); rows are
+added only after actual runs.

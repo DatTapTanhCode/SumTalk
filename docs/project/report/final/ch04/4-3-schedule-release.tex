@@ -19,10 +19,48 @@ có khoảng nghỉ 10 ngày giữa Sprint 2 và 3.
 
 Sản phẩm bàn giao gồm ứng dụng web/PWA, bản triển khai AWS, bộ tài liệu 01--06, báo cáo và slide. WBS trong tài liệu
 03~\cite{pmp} chia nhánh quản lý dự án và kiểm thử theo công việc, các nhánh còn lại theo epic; sau khi bỏ nhánh E5 còn
-8 nhánh cấp 1 và 30 gói, mỗi gói tối đa 3 ngày và ánh xạ 1--1 với task trên board. Mô hình CPM dùng 22 công việc với
+8 nhánh cấp 1 và 30 gói (Hình~\ref{fig:ch4-wbs}), mỗi gói tối đa 3 ngày và ánh xạ 1--1 với task trên board. Mô hình CPM dùng 22 công việc với
 quan hệ kết thúc -- bắt đầu, ngày làm việc đánh số từ ngày 0 (11/09/2026). Bảng~\ref{tab:ch4-cpm} cho ES, EF (lượt đi
 xuôi), LS, LF (lượt đi ngược), dự trữ toàn phần $\mathrm{TF} = \mathrm{LF} - \mathrm{ES} - d$ và dự trữ tự do FF
 (số ngày trễ được mà không làm trễ công việc sau).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      root/.style={draw=primaryblue,fill=primaryblue,text=white,font=\small\bfseries,
+                   rounded corners=2pt,inner sep=4pt,anchor=west},
+      l1/.style={draw=primaryblue,fill=accentblue,font=\footnotesize,align=left,text width=3.4cm,
+                 minimum height=0.85cm,inner sep=3pt,rounded corners=1.5pt,anchor=west,
+                 execute at begin node={\setstretch{1}\hyphenpenalty=10000\relax}},
+      l2/.style={draw=primaryblue!60,fill=white,font=\scriptsize,align=left,text width=1.9cm,
+                 minimum height=0.85cm,inner sep=3pt,anchor=west,
+                 execute at begin node={\setstretch{1}\hyphenpenalty=10000\relax}},
+      ln/.style={primaryblue!70,thin}]
+    \node[root] (root) at (0,0) {SumTalk};
+    \draw[ln] (0.35,-0.3) -- (0.35,-8.8);
+    \foreach \lab/\kids [count=\i] in {
+        {\textbf{1} -- Quản lý dự án}/{1.1 Khởi động,{1.2 Lập kế hoạch},{1.3 Theo dõi, kiểm soát},1.4 Kết thúc},
+        {\textbf{2 -- E1} Ghi lại cuộc họp}/{{2.1 Ghi âm trên trình duyệt},{2.2 Offline, điện thoại},2.3 Upload},
+        {\textbf{3 -- E2} Transcript}/{{3.1 Phiên âm ngôn ngữ gốc},{3.2 Transcript live},{3.3 Trang cuộc họp},3.4 File dài},
+        {\textbf{4 -- E3} Tóm tắt}/{4.1 Model và prompt,4.2 Transcript dài,{4.3 Xử lý và lưu trữ},{4.4 Giao diện},{4.5 Đánh giá}},
+        {\textbf{5 -- E4} Dịch}/{5.1 Model dịch,{5.2 Lưu bản dịch},{5.3 Xử lý có tiến độ},{5.4 Giao diện, xuất file},5.5 Đánh giá},
+        {\textbf{6 -- E6} Engine STT dùng chung}/{{6.1 Phiên âm từ xa},{6.2 Dịch vụ STT dùng chung},{6.3 Cấu hình}},
+        {\textbf{7 -- E7} Triển khai web AWS}/{7.1 Lưu trữ đám mây,{7.2 Đóng gói, triển khai},{7.3 Hướng dẫn deploy}},
+        {\textbf{8} -- Kiểm thử và phát hành}/{8.1 Test tự động,{8.2 Test E2E},{8.3 UAT, phát hành}}} {
+      \pgfmathsetmacro{\y}{-1.1*\i}
+      \draw[ln] (0.35,\y) -- (0.6,\y);
+      \node[l1] (L\i) at (0.6,\y) {\lab};
+      \foreach \k [count=\n] in \kids {
+        \pgfmathsetmacro{\xk}{4.5+(\n-1)*2.25}
+        \ifnum\n=1 \pgfmathsetmacro{\xs}{4.21}\else\pgfmathsetmacro{\xs}{\xk-0.14}\fi
+        \draw[ln] (\xs,\y) -- (\xk,\y);
+        \node[l2] at (\xk,\y) {\k};
+      }
+    }
+  \end{tikzpicture}
+  \caption{Cấu trúc phân rã công việc (WBS) đến cấp 2, sau khi bỏ nhánh app desktop}
+  \label{fig:ch4-wbs}
+\end{figure}
 
 \begin{table}[htbp]
   \centering
@@ -37,25 +75,25 @@ xuôi), LS, LF (lượt đi ngược), dự trữ toàn phần $\mathrm{TF} = \m
     \midrule
     \textbf{A} & Khởi động: charter, backlog, yêu cầu, UI/UX & 5 & -- & 0 & 5 & 0 & 5 & \textbf{0} & 0 \\
     \textbf{B} & Kiến trúc và môi trường dev & 3 & A & 5 & 8 & 5 & 8 & \textbf{0} & 0 \\
-    \textbf{C} & Ghi âm trên trình duyệt, gửi chunk & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
-    D & Offline/mobile (IndexedDB, đồng bộ) & 6 & C & 16 & 22 & 24 & 30 & 8 & 8 \\
+    \textbf{C} & Ghi âm trên trình duyệt & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
+    D & Ghi khi mất mạng, trên điện thoại & 6 & C & 16 & 22 & 24 & 30 & 8 & 8 \\
     E & Upload file lớn, chuẩn hoá audio & 6 & B & 8 & 14 & 24 & 30 & 16 & 16 \\
     \textbf{F} & STT Whisper, transcript ngôn ngữ gốc & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
     \textbf{G} & Phiên âm live & 5 & C, F & 16 & 21 & 16 & 21 & \textbf{0} & 0 \\
     H & Benchmark model LLM & 4 & A & 5 & 9 & 10 & 14 & 5 & 0 \\
-    I & \#68 Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 & 0 \\
-    J & \#69 Transcript dài (map-reduce) & 3 & I & 12 & 15 & 24 & 27 & 12 & 3 \\
-    K & \#70 Bước tóm tắt, lưu trữ, API & 4 & I, F & 16 & 20 & 19 & 23 & 3 & 0 \\
-    L & \#71 Tab Summary và Regenerate & 3 & K & 20 & 23 & 23 & 26 & 3 & 0 \\
-    M & \#61 Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 & 0 \\
-    N & \#62 Lưu bản dịch và API & 3 & M & 12 & 15 & 17 & 20 & 5 & 0 \\
-    O & \#63 Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 & 0 \\
-    P & \#64 Chọn ngôn ngữ, song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 & 2 \\
-    Q & \#65 Xuất TXT/SRT & 2 & N & 15 & 17 & 24 & 26 & 9 & 6 \\
-    R & \#66/\#72 Đánh giá chất lượng & 3 & J, O & 18 & 21 & 27 & 30 & 9 & 9 \\
-    S & \#99/\#100 Test E2E Sprint 3 & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 & 3 \\
+    I & Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 & 0 \\
+    J & Xử lý transcript dài & 3 & I & 12 & 15 & 24 & 27 & 12 & 3 \\
+    K & Bước tóm tắt và lưu trữ & 4 & I, F & 16 & 20 & 19 & 23 & 3 & 0 \\
+    L & Giao diện tóm tắt & 3 & K & 20 & 23 & 23 & 26 & 3 & 0 \\
+    M & Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 & 0 \\
+    N & Lưu bản dịch & 3 & M & 12 & 15 & 17 & 20 & 5 & 0 \\
+    O & Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 & 0 \\
+    P & Giao diện song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 & 2 \\
+    Q & Xuất bản dịch & 2 & N & 15 & 17 & 24 & 26 & 9 & 6 \\
+    R & Đánh giá chất lượng AI & 3 & J, O & 18 & 21 & 27 & 30 & 9 & 9 \\
+    S & Test E2E tóm tắt và dịch & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 & 3 \\
     \textbf{U} & Streaming, STT remote, file dài (E6) & 5 & G & 21 & 26 & 21 & 26 & \textbf{0} & 0 \\
-    \textbf{V} & Deploy AWS: Docker, S3, hướng dẫn (E7) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} & 0 \\
+    \textbf{V} & Triển khai bản web AWS (E7) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} & 0 \\
     \textbf{W} & UAT, phát hành, đóng dự án & 3 & D, E, R, S, V & 30 & 33 & 30 & 33 & \textbf{0} & 0 \\
     \bottomrule
   \end{tabularx}
@@ -85,17 +123,17 @@ Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô �
     \node[cr] (U) at (8,1.4)   {\textbf{U} (5)\\ Streaming};
     \node[cr] (V) at (10,1.4)  {\textbf{V} (4)\\ Deploy AWS};
     \node[nd] (H) at (2,-1.4)  {\textbf{H} (4)\\ Benchmark};
-    \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ \#68};
-    \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ \#70};
-    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ \#71};
-    \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ \#99/\#100};
-    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ \#69};
-    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ \#66/\#72};
-    \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ \#61};
-    \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ \#63};
-    \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ \#64};
-    \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ \#62};
-    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ \#65};
+    \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ Prompt tóm tắt};
+    \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ Bước tóm tắt};
+    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ Giao diện tóm tắt};
+    \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ Test E2E};
+    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ Transcript dài};
+    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ Đánh giá AI};
+    \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ Model dịch};
+    \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ Bước dịch};
+    \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ Song ngữ};
+    \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ Lưu bản dịch};
+    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ Xuất bản dịch};
     \node[cr,minimum height=7.9cm] (W) at (14,0.7) {\textbf{W} (3)\\ UAT, phát hành};
     \draw[ca] (A) -- (B);
     \draw[ca] (B) -- (C);
@@ -163,17 +201,17 @@ việc từ 11/09/2026, bỏ qua cuối tuần.
     \gtask{D -- Offline/mobile}{17}{22} \gslack{23}{30} \\
     \gcrit{G -- Phiên âm live}{17}{21} \\
     \gtask{H -- Benchmark LLM}{6}{9} \gslack{10}{14} \\
-    \gtask{I -- \#68 Model, prompt}{10}{12} \gslack{13}{19} \\
-    \gtask{J -- \#69 Map-reduce}{13}{15} \gslack{16}{27} \\
-    \gtask{K -- \#70 Bước tóm tắt, API}{17}{20} \gslack{21}{23} \\
-    \gtask{L -- \#71 Tab Summary}{21}{23} \gslack{24}{26} \\
-    \gtask{M -- \#61 Model dịch}{10}{12} \gslack{13}{17} \\
-    \gtask{N -- \#62 Lưu bản dịch, API}{13}{15} \gslack{16}{20} \\
-    \gtask{O -- \#63 Bước dịch}{16}{18} \gslack{19}{23} \\
-    \gtask{P -- \#64 Song ngữ}{19}{21} \gslack{22}{26} \\
-    \gtask{Q -- \#65 Xuất TXT/SRT}{16}{17} \gslack{18}{26} \\
-    \gtask{R -- \#66/\#72 Đánh giá}{19}{21} \gslack{22}{30} \\
-    \gtask{S -- \#99/\#100 Test E2E}{24}{27} \gslack{28}{30} \\
+    \gtask{I -- Model, prompt tóm tắt}{10}{12} \gslack{13}{19} \\
+    \gtask{J -- Transcript dài}{13}{15} \gslack{16}{27} \\
+    \gtask{K -- Bước tóm tắt}{17}{20} \gslack{21}{23} \\
+    \gtask{L -- Giao diện tóm tắt}{21}{23} \gslack{24}{26} \\
+    \gtask{M -- Model dịch}{10}{12} \gslack{13}{17} \\
+    \gtask{N -- Lưu bản dịch}{13}{15} \gslack{16}{20} \\
+    \gtask{O -- Bước dịch}{16}{18} \gslack{19}{23} \\
+    \gtask{P -- Giao diện song ngữ}{19}{21} \gslack{22}{26} \\
+    \gtask{Q -- Xuất bản dịch}{16}{17} \gslack{18}{26} \\
+    \gtask{R -- Đánh giá chất lượng AI}{19}{21} \gslack{22}{30} \\
+    \gtask{S -- Test E2E}{24}{27} \gslack{28}{30} \\
     \gcrit{U -- Streaming, STT remote}{22}{26} \\
     \gcrit{V -- Deploy AWS}{27}{30} \\
     \gcrit{W -- UAT, phát hành}{31}{33}

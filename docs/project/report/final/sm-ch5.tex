@@ -36,7 +36,7 @@ Bảng~\ref{tab:sp-summary}.
   \end{tabularx}
 \end{table}
 
-Cột ``Nhận vào'' là điểm chuyển tiếp từ sprint trước; dòng ``Dự án'' tính story \#79 một lần. Velocity (SP hoàn
+Cột ``Nhận vào'' là điểm chuyển tiếp từ sprint trước; dòng ``Dự án'' tính story chuyển tiếp một lần. Velocity (SP hoàn
 thành) lần lượt là 19, 34, 16, 18 và 5. Trung bình Sprint 1-4 là \textbf{21,75 SP/sprint}, Sprint 2-4 là
 22,7 SP/sprint. Vì độ dài sprint khác nhau (10-14 ngày), cột SP/ngày so sánh công bằng hơn.
 
@@ -45,9 +45,9 @@ thành) lần lượt là 19, 34, 16, 18 và 5. Trung bình Sprint 1-4 là \text
         âm, upload và phiên âm, đã được chuẩn bị từ benchmark ở Sprint 1.
   \item \textbf{Sprint 3 thấp} (16 SP) vì chỉ có 11 ngày, story được đưa vào sprint muộn 4 ngày (23/10) và hai
         story AI cần nhiều giờ trên mỗi điểm (Bảng~\ref{tab:sp-per-story}).
-  \item \textbf{Sprint 4 chuyển tiếp story \#79} (action item, 5 SP): mới xong 1/5 task (\#80) khi hết 10 ngày.
+  \item \textbf{Sprint 4 chuyển tiếp story việc cần làm} (5 SP): mới xong 1/5 task khi hết 10 ngày.
         Story này xong ngày 25/11 ở Sprint 5.
-  \item \textbf{Sprint 5 chỉ đóng được \#79.} Hai story \#114 (chia sẻ) và \#115 (sắp xếp cuộc họp) còn
+  \item \textbf{Sprint 5 chỉ đóng được story việc cần làm.} Hai story chia sẻ và sắp xếp cuộc họp còn
         In Progress khi sprint kết thúc ngày 27/11, dù task test end-to-end của cả hai đã Done ngày 26/11 và
         Remaining Work của các task còn mở chỉ còn tổng cộng 2 giờ. Các task phát triển nằm ở cột Testing và
         Ready for Release mà chưa được chuyển sang Done, nên story không đóng được. Đây là dạng điển hình của hội
@@ -67,15 +67,13 @@ effort, và kỷ luật cập nhật board cải thiện rõ từ Sprint 3.
 
 \subsection{Cách thu thập dữ liệu}
 
-Dữ liệu được lấy trực tiếp qua REST API của Azure DevOps ngày 30/11/2026: truy vấn WIQL lấy toàn bộ 104 work item
-của project, API work item lấy các trường, và API lịch sử (\textit{updates}) để biết khi nào Story Point và
-iteration được thay đổi. Bản xuất lưu trong repo tại \path{docs/project/data/azure-devops-2026-11-30.tsv}. Mọi
-bảng và biểu đồ trong Mục~\ref{sec:sp-summary} và mục này được tính lại được bằng
-\path{docs/project/tools/devops_stats.py}; script ghi các bảng ra \path{docs/project/data/part2/} để dùng cho slide.
+Dữ liệu là bản xuất toàn bộ 104 work item từ Azure DevOps ngày 30/11/2026, kèm lịch sử thay đổi để biết khi nào
+Story Point và sprint được cập nhật. Mọi bảng và biểu đồ trong Mục~\ref{sec:sp-summary} và mục này được tính lại
+từ bản xuất đó bằng công cụ thống kê của nhóm~\cite{devopsstats}.
 
 Số giờ theo sprint khớp với \docref{06}{Báo cáo kết thúc dự án}~\cite{pcr} (28; 76; 64,5; 50,5; 43 giờ thực tế và
 67; 61; 49; 38 giờ kế hoạch). Tài liệu 06 ghi giờ kế hoạch Sprint 2 trên board là 73; phần chênh 6 giờ chính là
-task \#36 (đo WER) đã bị chuyển sang Removed, nên báo cáo này dùng 67 giờ.
+task đo WER đã bị chuyển sang Removed, nên báo cáo này dùng 67 giờ.
 
 \subsection{Velocity và burndown}
 
@@ -202,17 +200,16 @@ liệu 03 và 06. Bảng~\ref{tab:cost-sprint} tổng hợp theo sprint.
 \end{table}
 
 Tỉ lệ TT/ƯL của dòng tổng chỉ tính Sprint 2-5 (234 giờ thực tế trên 215 giờ ước lượng). Cột ``Giờ/SP xong'' chia
-giờ của cả sprint cho velocity, nên Sprint 4 bị đội lên vì có 5 giờ của task \#80 thuộc story \#79 xong ở sprint
+giờ của cả sprint cho velocity, nên Sprint 4 bị đội lên vì có 5 giờ của story việc cần làm xong ở sprint
 sau; Sprint 5 không tính vì mới xong 5 SP.
 
 \heading{Chi phí cho một task và một Story Point}
 
 Có 81 task có ghi giờ thực tế. Trung bình một task mất \textbf{3,23 giờ (khoảng 323.000 VND)}, trung vị 3 giờ,
-ít nhất 1 giờ, nhiều nhất 8 giờ (\#11 chuẩn bị dữ liệu benchmark, \#33 dựng dịch vụ speech-to-text, \#41 đo độ
+ít nhất 1 giờ, nhiều nhất 8 giờ (chuẩn bị dữ liệu benchmark, dựng dịch vụ speech-to-text, đo độ
 trễ live). Phân bố: 26 task từ 2 giờ trở xuống, 30 task 2-3 giờ, 19 task 3-5 giờ và 6 task trên 5 giờ. Tính theo
-14 story đã xong, mỗi Story Point tốn \textbf{2,33 giờ (233.000 VND)}; story đắt nhất là \#60 dịch transcript và
-\#67 tóm tắt (2.650.000 và 2.700.000 VND). Chi phí chi tiết từng story nằm trong
-\path{docs/project/data/part2/cost_by_story.csv}.
+14 story đã xong, mỗi Story Point tốn \textbf{2,33 giờ (233.000 VND)}; story đắt nhất là dịch transcript và
+tóm tắt (2.650.000 và 2.700.000 VND).
 
 \heading{Effort theo loại công việc}
 
@@ -247,7 +244,7 @@ hết loại công việc bị ước lượng thấp một chút (Documentation
 \subsection{Truy vết yêu cầu và kiểm thử}
 
 Từ Sprint 3, mọi story đều có ít nhất một task acceptance criteria của BA và một task kiểm thử của QC (Sprint 1--2:
-0/8 và 3/8); số liệu đầy đủ ở Bảng~\ref{tab:qc-before-after}. Ba story \#73, \#79, \#84 được kiểm thử bằng test
+0/8 và 3/8); số liệu đầy đủ ở Bảng~\ref{tab:qc-before-after}. Ba story đăng nhập, việc cần làm và dịch trực tiếp được kiểm thử bằng test
 phân quyền, test trên cuộc họp mẫu và đo độ trễ.
 
 \subsection{Kỷ luật cập nhật board}
@@ -262,7 +259,7 @@ hai ngày trước khi sprint kết thúc. Từ Sprint 4, mọi work item có m�
 
 \begin{itemize}
   \item Không có capacity theo người và theo sprint, nên chưa tính được mức tải so với năng lực.
-  \item Sprint 1 không có giờ ước lượng; ba task Sprint 1 (\#7, \#8, \#18) không có giờ thực tế.
+  \item Sprint 1 không có giờ ước lượng; ba task Sprint 1 không có giờ thực tế.
   \item Story Point Sprint 1-4 được nhập vào cuối sprint, nên board không xác nhận được thời điểm Planning Poker.
   \item 47/72 task có giờ thực tế bằng đúng giờ ước lượng; sai số ước lượng thực có thể lớn hơn 9\%.
   \item Không có work item Bug, và epic E5-E7 không có story, nên số lỗi và phần việc theo yêu cầu thay đổi không
