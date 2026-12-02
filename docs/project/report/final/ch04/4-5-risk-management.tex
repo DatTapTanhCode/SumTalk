@@ -2,10 +2,264 @@
 %  Chương 4 - Mục 4.5: Quản lý rủi ro
 %  Người viết: Nguyễn Anh Duy (Dev)
 %  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 5),
-%                   docs/project/report/05-monitoring-and-control-report.tex
+%                   docs/project/report/05-monitoring-and-control-report.tex,
+%                   docs/project/report/06-project-closure-report.tex,
+%                   final/ch05/5-5-change-control.tex, final/ch07/7-2-problems-pitfalls.tex,
+%                   docs/deploy/AWS-EC2-S3.md, mã nguồn nhánh main
+%  Phạm vi: Web/PWA + AWS (app desktop E5 đã rút khỏi phạm vi ngày 01/12/2026, PR #20).
 %  Quy ước label: sec:ch4-..., tab:ch4-..., fig:ch4-...
 % =============================================================================
 \section{Quản lý rủi ro}
 \label{sec:risk-management}
 
-\canDien[Mục 4.5 (Duy - Dev): Thang đánh giá, sổ rủi ro (Risk Register), ma trận xác suất -- tác động, kế hoạch giảm thiểu rủi ro và tổng hợp các rủi ro đã thực sự xảy ra trong dự án (ví dụ R11 GitHub push, độ trễ live, AWS)]
+\textbf{Kết luận:} Risk Register của SumTalk có \textbf{14 rủi ro}, trong đó 5 rủi ro ở mức Cao. Đến cuối dự án,
+\textbf{4 trong 5 rủi ro mức Cao đã thực sự xảy ra}: mất quyền push repo (R11), máy không có GPU làm live chậm
+(R2), phình phạm vi (R5) và trễ tiến độ (R3). Cả bốn đều đã có biện pháp ứng phó từ trước, nên không rủi ro nào
+làm hỏng mục tiêu sản phẩm. Tuy vậy, nhóm thường xử lý sau khi sự cố đã xảy ra, vì Risk Register chỉ được rà lại
+ở lúc lập kế hoạch thay vì ở mỗi sprint. R1 (độ chính xác STT tiếng Việt) là rủi ro duy nhất ở mức Cao còn mở,
+vì chưa đo WER trên model thật.
+
+\subsection{Thang đánh giá và quy trình}
+\label{subsec:ch4-risk-scale}
+
+Mỗi rủi ro được chấm \emph{xác suất} (P) và \emph{tác động} (I) theo thang 1--5 ở Bảng~\ref{tab:ch4-risk-scale}.
+Mức độ rủi ro bằng tích $P \times I$, chia thành ba vùng: \textbf{Thấp} (1--5) chỉ theo dõi, \textbf{Trung bình}
+(6--11) phải có kế hoạch ứng phó, \textbf{Cao} (12--25) phải xử lý ngay và báo Product Owner.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thang điểm xác suất và tác động}
+  \label{tab:ch4-risk-scale}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{1.2cm}P{4.4cm}L@{}}
+    \toprule
+    \thead{Điểm} & \thead{Xác suất (P)} & \thead{Tác động (I)} \\
+    \midrule
+    1 & Hiếm ($<$ 10\%) & Không đáng kể, xử lý trong ngày \\
+    2 & Thấp (10--30\%) & Trễ dưới 2 ngày, không ảnh hưởng mốc \\
+    3 & Trung bình (30--50\%) & Trễ một phần việc của sprint, hoặc tốn thêm dưới 10\% ngân sách \\
+    4 & Cao (50--80\%) & Lỡ mốc, phải cắt phạm vi, hoặc tốn thêm 10--20\% ngân sách \\
+    5 & Gần như chắc chắn ($>$ 80\%) & Mục tiêu dự án thất bại \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Rủi ro được quản lý theo năm bước gắn với các sự kiện Scrum:
+\begin{enumerate}
+  \item \textbf{Nhận diện:} ở Sprint Planning và Retrospective, nhóm trả lời câu hỏi ``Điều gì có thể làm sprint
+        sau thất bại?''.
+  \item \textbf{Đánh giá:} chấm P và I theo Bảng~\ref{tab:ch4-risk-scale}, ghi vào Risk Register.
+  \item \textbf{Ứng phó:} chọn một trong bốn chiến lược \emph{Tránh}, \emph{Giảm}, \emph{Chuyển giao},
+        \emph{Chấp nhận}, kèm biện pháp, dấu hiệu cảnh báo và người phụ trách.
+  \item \textbf{Theo dõi:} người phụ trách báo trong Daily Scrum khi dấu hiệu cảnh báo xuất hiện. Scrum Master rà
+        toàn bộ bảng ở Sprint Review.
+  \item \textbf{Đóng:} rủi ro đã qua hoặc đã xử lý xong được chuyển sang ``Đã đóng'', bài học được ghi lại.
+\end{enumerate}
+
+Ngoài ra, dự án giữ hai khoản dự phòng: \textbf{10\% chi phí} cho các rủi ro chi phí (R6, R8, R10), và dự trữ
+thời gian của nhánh tóm tắt và dịch cùng 3 ngày UAT cuối dự án cho trễ tiến độ (Mục~\ref{sec:schedule-release}).
+
+\subsection{Risk Register}
+\label{subsec:ch4-risk-register}
+
+Bảng~\ref{tab:ch4-risk-register} ghi 14 rủi ro với điểm đánh giá \emph{trước} ứng phó, chiến lược, biện pháp chính
+và \textbf{trạng thái cuối dự án} (02/12/2026). Điểm và biện pháp lấy từ Kế hoạch quản lý dự án~\cite{pmp}. Trạng
+thái được cập nhật theo mã nguồn nhánh \texttt{main}, Báo cáo theo dõi~\cite{mcr} và Báo cáo đóng dự án~\cite{pcr}.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}P{0.8cm}P{3.8cm}Q{1.0cm}P{1.6cm}P{4.75cm}P{2.6cm}@{}}
+  \caption{Risk Register và trạng thái cuối dự án}\label{tab:ch4-risk-register}\\
+  \toprule
+  \thead{ID} & \thead{Rủi ro} & \thead{P$\times$I} & \thead{Chiến lược} & \thead{Biện pháp chính}
+    & \thead{Trạng thái cuối} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{6}{@{}l}{\footnotesize\itshape Bảng~\thetable{} (tiếp theo)}\\
+  \toprule
+  \thead{ID} & \thead{Rủi ro} & \thead{P$\times$I} & \thead{Chiến lược} & \thead{Biện pháp chính}
+    & \thead{Trạng thái cuối} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  R1 & STT sai với tiếng Việt, họp trộn Anh -- Việt, hoặc tự sinh chữ khi im lặng & 3$\times$4 = \textbf{12}
+     & Giảm & Nhận diện ngôn ngữ theo từng câu; lọc chữ ``ảo'' bằng VAD; cho chọn ngôn ngữ và phiên âm lại;
+       \texttt{large-v3-turbo} & Đang theo dõi: chưa đo WER trên model thật \\
+  R2 & Máy không có GPU, CPU quá chậm cho live & 4$\times$3 = \textbf{12}
+     & Giảm & Engine STT remote (\texttt{STT\_PROVIDER=remote}): Groq/OpenAI hoặc máy chủ GPU dùng chung
+     & \textbf{Đã xảy ra} (Sprint 2--3), đã xử lý ở Sprint 4 \\
+  R3 & Trễ tiến độ do làm bán thời gian, trùng lịch & 4$\times$3 = \textbf{12}
+     & Giảm & Sprint ngắn; ưu tiên việc trên đường găng; dùng dự trữ của nhánh tóm tắt và dịch
+     & \textbf{Đã xảy ra} (Sprint 5) \\
+  R4 & Mất audio khi rớt mạng hoặc đóng tab & 2$\times$4 = 8
+     & Tránh & Lưu chunk vào IndexedDB trước khi gửi; tự đồng bộ; hỏi trước khi đóng tab đang ghi
+     & Đã đóng: không ghi nhận mất dữ liệu \\
+  R5 & Phình phạm vi (desktop, streaming, cloud) & 4$\times$3 = \textbf{12}
+     & Chấp nhận có kiểm soát & Mọi thay đổi qua PO và Change Log
+     & \textbf{Đã xảy ra} (Sprint 4), đã cắt desktop 01/12 \\
+  R6 & Chi phí API LLM/STT vượt ngân sách & 3$\times$3 = 9
+     & Giảm & Log token và chi phí mỗi lần chạy; \texttt{AI\_MOCK} khi demo; VAD không gửi đoạn im lặng
+     & Đang theo dõi \\
+  R7 & LLM local (Ollama) quá nặng cho máy nhóm & 3$\times$2 = 6
+     & Chuyển giao & Client chuẩn OpenAI, đổi sang \texttt{gpt-4o-mini} bằng cấu hình & Đã đóng \\
+  R8 & Rate limit của Whisper API (lỗi 429) khi ghi live & 3$\times$3 = 9
+     & Giảm & Thử lại có back-off; \texttt{LIVE\_INTERVAL\_SEC=1.5} trên AWS; giới hạn \texttt{STT\_CONCURRENCY}
+     & Đang theo dõi \\
+  R9 & Lộ dữ liệu họp khi deploy công khai & 2$\times$5 = 10
+     & Giảm & HTTPS (Caddy); đăng nhập bcrypt + cookie HMAC (\#73); S3 private, presigned URL; IAM role
+     & Đã đóng (Sprint 5) \\
+  R10 & Chi phí AWS do quên tắt máy GPU hoặc Elastic IP & 3$\times$3 = 9
+      & Giảm & Dùng cấu hình CPU \texttt{t3.large}; AWS Budget cảnh báo email; checklist gỡ bỏ
+      & Đang theo dõi: chưa đối chiếu hoá đơn \\
+  R11 & Mất quyền push repo (403), mất code chưa push & 3$\times$4 = \textbf{12}
+      & Giảm & Thêm collaborator đúng tài khoản; push sau mỗi task; làm việc qua pull request
+      & \textbf{Đã xảy ra} (12/11), đã xử lý \\
+  R12 & Bộ cài Windows chưa ký số bị SmartScreen chặn & 4$\times$2 = 8
+      & Chấp nhận & Demo bằng bản web & Đã đóng: app desktop ra khỏi phạm vi \\
+  R13 & iOS dừng micro khi khoá màn hình & 5$\times$2 = 10
+      & Chấp nhận & Giữ màn hình sáng (Wake Lock); ghi rõ hạn chế; app native ở phiên bản sau
+      & Chấp nhận (hạn chế đã biết) \\
+  R14 & Thành viên chủ chốt vắng hoặc rời nhóm & 2$\times$4 = 8
+      & Giảm & Review chéo; tài liệu README, ARCHITECTURE & Đã đóng: không xảy ra \\
+\end{longtable}
+\endgroup
+
+Trong 14 rủi ro, chín rủi ro được xử lý bằng chiến lược \emph{Giảm}, ba rủi ro được \emph{Chấp nhận}, một rủi ro
+được \emph{Tránh} (R4) và một được \emph{Chuyển giao} (R7). Đến cuối dự án, 5 rủi ro đã đóng, 4 rủi ro đã xảy ra và
+được xử lý, 4 rủi ro còn theo dõi và 1 rủi ro được chấp nhận như hạn chế đã biết (R13). Nhiều biện pháp \emph{Giảm} được hiện thực ngay trong kiến trúc
+(Mục~\ref{sec:architecture-techstack}): hàng đợi offline cho R4, engine STT thay thế được cho R2 và R8, log chi
+phí và chế độ mock cho R6.
+
+\subsection{Ma trận rủi ro}
+\label{subsec:ch4-risk-matrix}
+
+Hình~\ref{fig:ch4-risk-matrix} đặt 14 rủi ro lên ma trận xác suất $\times$ tác động theo điểm \emph{trước} ứng
+phó. Các rủi ro \textbf{đã xảy ra} được in đậm màu đỏ. Bốn trong năm rủi ro ở vùng Cao đã xảy ra, cho thấy việc
+chấm điểm ban đầu phản ánh đúng những điểm yếu thật của dự án.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      cell/.style={draw=white,line width=1.2pt,minimum width=2.3cm,minimum height=1.15cm,
+                   align=center,font=\footnotesize,inner sep=1pt}]
+    \foreach \p in {1,...,5} {
+      \foreach \i in {1,...,5} {
+        \pgfmathtruncatemacro{\lv}{\p*\i}
+        \ifnum\lv>11 \def\cellcol{todored!25}\else\ifnum\lv>5 \def\cellcol{accentblue}\else\def\cellcol{gray!10}\fi\fi
+        \node[cell,fill=\cellcol] (m\p\i) at ({(\i-1)*2.3},{(\p-1)*1.15}) {};
+        \node[font=\tiny,text=chartgray,anchor=north east,inner sep=2pt] at (m\p\i.north east) {\lv};
+      }
+    }
+    \begin{scope}[every node/.style={font=\footnotesize}]
+      \node at (m52) {R13};
+      \node[text=chartgray] at (m42) {R12 (đóng)};
+      \node at (m43) {\textcolor{todored}{\textbf{R2, R3, R5}}};
+      \node at (m32) {R7};
+      \node at (m33) {R6, R8, R10};
+      \node at (m34) {R1, \textcolor{todored}{\textbf{R11}}};
+      \node at (m24) {R4, R14};
+      \node at (m25) {R9};
+    \end{scope}
+    \foreach \p/\lab in {1/Hiếm,2/Thấp,3/Trung bình,4/Cao,5/Gần chắc chắn}
+      \node[anchor=east,font=\footnotesize,align=right] at ($(m\p1.west)+(-0.1,0)$) {\p\ -- \lab};
+    \foreach \i in {1,...,5}
+      \node[anchor=north,font=\footnotesize] at ($(m1\i.south)+(0,-0.05)$) {\i};
+    \node[font=\small\bfseries,anchor=north] at ($(m13.south)+(0,-0.5)$) {Tác động (I)};
+    \node[font=\small\bfseries,rotate=90,anchor=south] at ($(m31.west)+(-3.1,0)$) {Xác suất (P)};
+    \foreach \col/\lab [count=\k] in {gray!10/Thấp (1--5),accentblue/Trung bình (6--11),todored!25/Cao (12--25)}
+      \node[draw=gray!50,fill=\col,minimum width=0.45cm,minimum height=0.3cm,
+            label={[font=\footnotesize]right:\lab}] at ({0.6+(\k-1)*3.9},-1.95) {};
+  \end{tikzpicture}
+  \caption{Ma trận rủi ro trước ứng phó; rủi ro đã xảy ra in đậm màu đỏ}
+  \label{fig:ch4-risk-matrix}
+\end{figure}
+
+\subsection{Các rủi ro đã xảy ra trong dự án}
+\label{subsec:ch4-risk-actual}
+
+Bảng~\ref{tab:ch4-risk-actual} tóm tắt bốn rủi ro đã xảy ra theo trình tự: sự cố, tác động, cách nhóm ứng phó và
+kết quả. Phân tích chi tiết từng trường hợp nằm ngay sau bảng.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các rủi ro đã xảy ra và kết quả ứng phó}
+  \label{tab:ch4-risk-actual}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{1.6cm}P{3.6cm}P{3.2cm}L@{}}
+    \toprule
+    \thead{Rủi ro} & \thead{Sự cố} & \thead{Tác động} & \thead{Ứng phó và kết quả} \\
+    \midrule
+    R11 (Sprint 4) & Ngày 12/11, push lên GitHub bị từ chối (403) vì tài khoản trên máy không có quyền ghi repo
+      & Code tóm tắt và dịch chỉ nằm trên một máy, vào repo trễ 13 ngày; không review được
+      & Thêm đúng tài khoản làm collaborator, đẩy các nhánh lên; từ 12/11 mọi thay đổi đi qua pull request
+        (16 PR đến 30/11) \\
+    R2 (Sprint 2--3) & Live trên CPU chậm: chunk 3\,s, cửa sổ tới 25\,s được phiên âm lại mỗi lượt
+      & Bản v0.2 trễ khoảng 3\,s; trên máy không có GPU, chữ hiện muộn hơn nữa
+      & Sprint 4: thêm engine remote, chunk 1\,s, cửa sổ tối đa 15\,s, LocalAgreement-2; độ trễ còn 1--2\,s \\
+    R5 (Sprint 4) & CR-03 đến CR-06 thêm app desktop, streaming và cloud, tổng 29 SP, ghi cùng ngày 12/11
+      & Khoảng 68 giờ công quy đổi ngoài board; Sprint 4 cam kết quá sức
+      & 01/12: nhóm rút app desktop khỏi phạm vi (PR \#20), chỉ giữ 16 SP của E6 và E7 \\
+    R3 (Sprint 5) & 7/14 task chưa Done khi hết sprint; \#114 và \#115 (10 SP) kẹt ở bước Testing
+      & Sprint 5 tiêu 43 giờ mà chưa đóng; số liệu EVA cuối phải chờ
+      & Code đã merge; dùng 3 ngày UAT dự phòng để hoàn tất kiểm thử và đóng hai story \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{R11 -- Mất quyền push repo}
+
+Đây là rủi ro duy nhất được ghi là ``Đang xảy ra'' ngay trong Kế hoạch quản lý dự án~\cite{pmp}. Ở cuối Sprint 4,
+lệnh \texttt{git push} bị từ chối với mã 403 vì tài khoản Git lưu trên máy dev không có quyền ghi vào repo của nhóm.
+Ba nhánh \path{feature/sprint3-summary-translation}, \path{feature/streaming-stt} và \path{feature/aws-deploy}
+khi đó chỉ có trên một máy. Vì vậy, story tóm tắt và dịch được đóng trên board ngày 30/10, nhưng code chỉ vào
+repo ngày 12/11, trễ 13 ngày. Hệ quả kéo theo là nhóm phải tích hợp dồn một lần (vấn đề P4 ở
+Mục~\ref{sec:problems-pitfalls}). Nhóm xử lý bằng cách thêm đúng tài khoản làm collaborator, và Retrospective
+Sprint 4 đưa ra hành động ``kiểm tra quyền push ngay đầu sprint''. Ngay từ ngày 12/11, mọi thay đổi đi qua pull request (PR \#1 đến \#11 được mở trong ngày này).
+Tuy nhiên, các PR này vẫn chưa có review được ghi nhận (P9), nên phần ``review được'' của biện pháp chỉ mới đạt một
+nửa.
+
+\heading{R2 -- Độ trễ live trên máy không có GPU}
+
+Bản v0.2 (Sprint 2) gửi chunk 3\,s và phiên âm lại cả cửa sổ tới 25\,s ở mỗi lượt. Trên GPU, chữ hiện sau khoảng
+3\,s. Trên CPU, thời gian mỗi lượt tăng theo độ dài cửa sổ nên chữ hiện muộn hơn nhiều, và máy dùng để thuyết trình
+có thể không có GPU. Đây là lý do engine STT thay thế được trở thành một quyết định kiến trúc ở Sprint 4: chunk giảm
+xuống 1\,s, cửa sổ tối đa còn 15\,s, thuật toán LocalAgreement-2 chốt từng đoạn, và \texttt{STT\_PROVIDER=remote}
+chuyển việc phiên âm sang Groq hoặc một máy chủ GPU dùng chung. Kết quả đo: câu hoàn chỉnh được chốt sau trung bình
+1,9\,s, kể cả qua engine remote. Bản demo trên AWS dùng cấu hình CPU + Groq, nên không cần GPU trên máy thuyết trình.
+
+\heading{R5 -- Phình phạm vi}
+
+Bốn yêu cầu thay đổi CR-03 đến CR-06 (app desktop, streaming, cloud) cùng được ghi ngày 12/11, sau khi đã làm,
+không có story trên board và chưa có người duyệt (Mục~\ref{sec:change-control}). Chiến lược ``chấp nhận có kiểm
+soát'' vì vậy chỉ được thực hiện về hình thức. Phần kiểm soát thật diễn ra muộn: ngày 01/12, nhóm thống nhất rút app
+desktop (E5) khỏi phạm vi bàn giao để tập trung vào Web/PWA + AWS. Quyết định này đồng thời đóng rủi ro R12.
+
+\heading{R3 -- Trễ tiến độ ở Sprint 5}
+
+Sprint 5 kết thúc với 7/14 task chưa Done dù Remaining Work chỉ còn 2 giờ. Việc bị kẹt ở bước Testing và Ready for
+Release (P10), không phải ở bước phát triển. Nhóm dùng dự trữ thời gian (3 ngày UAT) để hoàn tất kiểm thử \#114 và \#115. Tại ngày lập báo cáo,
+hai story này vẫn chờ xác nhận đóng trên board (Mục~\ref{sec:qc-execution}).
+
+\heading{Rủi ro chưa xảy ra: chi phí AWS (R10)}
+
+Để kiểm soát R10, nhóm chọn cấu hình CPU \texttt{t3.large} kết hợp Whisper API của Groq, giá khoảng 0,04\,USD cho mỗi giờ audio, thay cho máy GPU
+\texttt{g4dn.xlarge} (khoảng 530\,USD/tháng nếu chạy liên tục), và hướng dẫn triển khai yêu cầu đặt AWS Budget cảnh
+báo qua email. Đến ngày lập báo cáo, nhóm chưa ghi nhận sự cố chi phí nào. Tuy vậy, chi phí AWS và API thực tế chưa
+được đối chiếu với hoá đơn (Mục~\ref{sec:resource-budget}), nên R10 vẫn ở trạng thái theo dõi.
+
+\subsection{Đánh giá công tác quản lý rủi ro}
+\label{subsec:ch4-risk-eval}
+
+\begin{itemize}
+  \item \textbf{Làm tốt:} việc nhận diện và chấm điểm sát thực tế, vì 4/5 rủi ro mức Cao đã xảy ra. Các biện pháp
+        kỹ thuật được đưa thẳng vào kiến trúc (R2, R4, R6, R8, R9), nên khi sự cố xảy ra, nhóm chỉ cần bật cấu hình
+        thay vì viết lại hệ thống.
+  \item \textbf{Chưa tốt:} Risk Register chỉ được cập nhật khi lập kế hoạch, không được rà ở mỗi Sprint Review như
+        quy trình đề ra. Các rủi ro về quy trình (R3, R5, R11) được xử lý \emph{sau} khi đã xảy ra, và dấu hiệu
+        cảnh báo (story chen giữa sprint, \texttt{git push} lỗi) không được theo dõi đều đặn.
+  \item \textbf{Bài học:} đưa phần rà Risk Register thành một mục cố định trong Sprint Review, và với mỗi rủi ro
+        mức Cao, gắn một chỉ số đo được trên Azure Boards (ví dụ số story thêm giữa sprint, số PR chưa review) để
+        dấu hiệu cảnh báo hiện ra tự động.
+\end{itemize}
