@@ -73,17 +73,6 @@ iteration được thay đổi. Bản xuất lưu trong repo tại \path{docs/pr
 bảng và biểu đồ trong Mục~\ref{sec:sp-summary} và mục này được tính lại được bằng
 \path{docs/project/tools/devops_stats.py}; script ghi các bảng ra \path{docs/project/data/part2/} để dùng cho slide.
 
-Các trường dùng để tính toán:
-
-\begin{itemize}
-  \item \textbf{Story:} Iteration, State, Story Point (điểm chốt), Effort (ước lượng ban đầu), tag
-        \texttt{carry-over}.
-  \item \textbf{Task:} Original Estimate, Completed Work, Remaining Work, Activity, Effort Type, Actual Start,
-        Actual End, Closed Date, Parent.
-  \item \textbf{Lịch sử:} ngày tạo work item và ngày nhập Story Point, để kiểm tra board được lập trước hay sau
-        khi sprint chạy.
-\end{itemize}
-
 Số giờ theo sprint khớp với \docref{06}{Báo cáo kết thúc dự án}~\cite{pcr} (28; 76; 64,5; 50,5; 43 giờ thực tế và
 67; 61; 49; 38 giờ kế hoạch). Tài liệu 06 ghi giờ kế hoạch Sprint 2 trên board là 73; phần chênh 6 giờ chính là
 task \#36 (đo WER) đã bị chuyển sang Removed, nên báo cáo này dùng 67 giờ.
@@ -257,50 +246,14 @@ hết loại công việc bị ước lượng thấp một chút (Documentation
 
 \subsection{Truy vết yêu cầu và kiểm thử}
 
-Bảng~\ref{tab:traceability} đếm task viết acceptance criteria và task kiểm thử dưới mỗi story, gom theo hai giai
-đoạn.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Story có task acceptance criteria và task kiểm thử}
-  \label{tab:traceability}
-  \small
-  \begin{tabularx}{\linewidth}{@{}LQ{1.8cm}Q{3cm}Q{2.6cm}Q{3.2cm}@{}}
-    \toprule
-    \thead{Giai đoạn} & \thead{Story} & \thead{Có task acceptance criteria} & \thead{Có task kiểm thử} & \thead{Test ghi rõ ``theo acceptance criteria''} \\
-    \midrule
-    Sprint 1-2 & 8 & 0/8 & 3/8 & 0/8 \\
-    Sprint 3-5 & 8 & 8/8 & 8/8 & 5/8 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Từ Sprint 3, mọi story đều có ít nhất một task acceptance criteria của BA và một task kiểm thử của QC; ba story
-còn lại (\#73, \#79, \#84) được kiểm thử bằng test phân quyền, test trên cuộc họp mẫu và đo độ trễ. Kết quả test
-và lỗi chi tiết nằm ở Chương~6.
+Từ Sprint 3, mọi story đều có ít nhất một task acceptance criteria của BA và một task kiểm thử của QC (Sprint 1--2:
+0/8 và 3/8); số liệu đầy đủ ở Bảng~\ref{tab:qc-before-after}. Ba story \#73, \#79, \#84 được kiểm thử bằng test
+phân quyền, test trên cuộc họp mẫu và đo độ trễ.
 
 \subsection{Kỷ luật cập nhật board}
 
-Bảng~\ref{tab:timeliness} so sánh ngày tạo work item với ngày bắt đầu sprint.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Work item được tạo chậm nhất một ngày sau khi sprint bắt đầu}
-  \label{tab:timeliness}
-  \small
-  \begin{tabularx}{\linewidth}{@{}Lrrr@{}}
-    \toprule
-    \thead{Sprint} & \thead{Work item} & \thead{Tạo đúng hạn} & \thead{Trễ nhiều nhất (ngày)} \\
-    \midrule
-    Sprint 1 & 15 &  0 (0\%)     &  7 \\
-    Sprint 2 & 27 &  0 (0\%)     & 12 \\
-    Sprint 3 & 21 & 14 (66,7\%)  &  4 \\
-    Sprint 4 & 21 & 21 (100\%)   &  1 \\
-    Sprint 5 & 17 & 17 (100\%)   &  0 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
+Tỉ lệ work item được tạo trước hoặc ngay ngày đầu sprint tăng từ 0\% (Sprint 1--2) lên 66,7\% (Sprint 3) và
+100\% (Sprint 4--5), xem Bảng~\ref{tab:ch7-proc-kpi}; lúc chậm nhất, work item được tạo trễ 12 ngày (Sprint 2).
 Ở Sprint 1 và 2, board được nhập lại sau khi việc đã làm: toàn bộ 27 work item của Sprint 2 được tạo ngày 07/10,
 hai ngày trước khi sprint kết thúc. Từ Sprint 4, mọi work item có mặt trên board trước hoặc ngay ngày đầu sprint.
 Đây là thay đổi quy trình đo được rõ nhất qua 5 sprint, và là dữ liệu đầu vào cho phần Retrospective ở Chương~7.
@@ -316,14 +269,3 @@ hai ngày trước khi sprint kết thúc. Từ Sprint 4, mọi work item có m�
         đo được từ board.
 \end{itemize}
 
-\subsection{Các điểm chính cho phần trình bày}
-
-\begin{enumerate}
-  \item Hoàn thành 92/102 SP (90,2\%); Sprint 1-3 đạt 100\% cam kết; velocity trung bình 21,75 SP/sprint.
-  \item 262 giờ, 26,2 triệu VND; một task trung bình 3,23 giờ (323.000 VND), một Story Point 2,33 giờ.
-  \item Giờ thực tế vượt ước lượng 9\%, sai số theo sprint giảm từ 13\% (Sprint 2) xuống 3\% (Sprint 4).
-  \item Từ Sprint 3, 100\% story có acceptance criteria và test theo yêu cầu (Sprint 1-2: 0\%).
-  \item Board được lập đúng hạn tăng từ 0\% (Sprint 1-2) lên 100\% (Sprint 4-5).
-  \item Điểm yếu còn lại: luồng Testing → Ready for Release → Done chậm làm Sprint 5 không đóng được 2 story;
-        công việc theo yêu cầu thay đổi (E5-E7) nằm ngoài board.
-\end{enumerate}

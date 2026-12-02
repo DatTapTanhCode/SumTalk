@@ -8,25 +8,10 @@
 \subsection{Phạm vi bàn giao và tiêu chí nghiệm thu (SOW)}
 \label{subsec:ch8-sow}
 
-Bản mô tả công việc (Statement of Work -- SOW) xác lập cam kết bàn giao giữa ba bên quản trị dự án
-(Bảng~\ref{tab:ch8-sow-parties}) và bộ tiêu chí nghiệm thu cho từng hạng mục sản phẩm web
+Bản mô tả công việc (Statement of Work -- SOW) xác lập cam kết bàn giao giữa ba bên: Sponsor phê duyệt và ký nghiệm thu
+cuối (dự kiến 03/12/2026), PO kiểm tra DoD từng story, nhóm thực hiện (đại diện PM/SM) bàn giao mã nguồn, bản web
+AWS và tài liệu; kèm theo bộ tiêu chí nghiệm thu cho từng hạng mục sản phẩm web
 (Bảng~\ref{tab:ch8-sow-scope}).
-
-\begin{table}[htbp]
-  \centering
-  \caption{Các bên tham gia nghiệm thu theo Statement of Work}
-  \label{tab:ch8-sow-parties}
-  \small
-  \begin{tabularx}{\linewidth}{@{}P{4.4cm}LP{4.4cm}@{}}
-    \toprule
-    \thead{Vai trò} & \thead{Đại diện} & \thead{Trách nhiệm nghiệm thu} \\
-    \midrule
-    Project Sponsor (bên phê duyệt) & MEng. Phan Trung Hieu & Phê duyệt phạm vi tổng thể và ký nghiệm thu cuối dự kiến ngày 03/12/2026 \\
-    Product Owner (bên giao việc) & Nguyễn Phúc Điền & Duyệt ưu tiên backlog, kiểm tra DoD và xác nhận đáp ứng nghiệp vụ từng story \\
-    Nhóm thực hiện (đại diện PM/SM) & Trần Phan Đăng Khôi & Bàn giao mã nguồn, bản web AWS, bộ tài liệu và báo cáo số liệu \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
 
 \begin{table}[htbp]
   \centering
@@ -62,36 +47,7 @@ chốt bảng đóng góp cuối cùng.
 \label{subsec:ch8-release-notes}
 
 Dự án phát hành luỹ tiến qua \textbf{5 phiên bản (v0.1--v0.5)} tương ứng với 5 sprint, hướng tới bản v1.0 sau
-khi ký nghiệm thu ngày 03/12/2026 (Hình~\ref{fig:ch8-releases} và Bảng~\ref{tab:ch8-releases}).
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      ms/.style={circle,draw=white,line width=1pt,fill=primaryblue,inner sep=3pt},
-      plan/.style={circle,draw=primaryblue,line width=1pt,fill=white,inner sep=3pt},
-      lbl/.style={text width=2.45cm,align=center,font=\footnotesize,inner sep=1pt,
-                  execute at begin node=\setstretch{1.05}}]
-    \draw[line width=1.2pt,primaryblue] (0,0) -- (12.2,0);
-    \draw[-{Stealth[length=3mm]},line width=1.2pt,primaryblue,dashed] (12.2,0) -- (15.1,0);
-    \foreach \x/\v/\when/\what in {
-        1.25/v0.1/{S1 (25/09)}/{Ghi âm, offline, upload, transcript gốc},
-        5.65/v0.3/{S3 (30/10)}/{Tóm tắt (\#67), dịch (\#60), giao diện mới},
-        10.05/v0.5/{S5 (27/11)}/{Chia sẻ (\#114), gắn thẻ (\#115), /login}} {
-      \node[ms] at (\x,0) {};
-      \node[lbl,above=7pt] at (\x,0) {\textbf{\v} -- \when\\ \what};
-    }
-    \foreach \x/\v/\when/\what in {
-        3.45/v0.2/{S2 (09/10)}/{Transcript live $\approx$ 3\,s, chọn LLM},
-        7.85/v0.4/{12/11}/{Streaming 1\,s, STT remote, Docker/AWS}} {
-      \node[ms] at (\x,0) {};
-      \node[lbl,below=7pt] at (\x,0) {\textbf{\v} -- \when\\ \what};
-    }
-    \node[plan] at (13.65,0) {};
-    \node[lbl,above=7pt] at (13.65,0) {\textbf{v1.0} (dự kiến)\\ Sau nghiệm thu 03/12/2026};
-  \end{tikzpicture}
-  \caption{Dòng thời gian các phiên bản phát hành từ v0.1 đến v0.5 và mốc v1.0 dự kiến}
-  \label{fig:ch8-releases}
-\end{figure}
+khi ký nghiệm thu ngày 03/12/2026 (Bảng~\ref{tab:ch8-releases}).
 
 \begin{table}[htbp]
   \centering

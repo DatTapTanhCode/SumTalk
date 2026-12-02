@@ -1,32 +1,12 @@
 % QC input to Đạt's Section 7.2; this fragment does not replace the section owner.
 \subsection{QC input: issues observed across sprints}
 \label{sec:qc-retro-input}
-\textbf{Finding:} the clearest evidence concerns gaps in traceability and detailed test logs.
-The observations below are QC analysis of the snapshots, rather than signed retrospective minutes.
-Đạt, the owner of Section 7.2, should reconcile root causes with the minutes before incorporating
-these observations into the team's conclusions.
-
+QC analysis of the board snapshots adds three observations to Table~\ref{tab:ch7-problems}:
 \begin{itemize}
-  \item \textbf{Sprints 1--2: incomplete separation of AC and testing tasks.} None of the eight stories
-        has a dedicated AC task; three of eight have a Testing task. Related Scrum pitfalls include
-        requirements that are difficult to verify and QA concentrated at the end of a sprint.
-        Missing board evidence does not prove that the team never discussed AC or performed testing.
-  \item \textbf{Sprint 3: AI quality requires two kinds of checks.} BA tasks \#95/\#96 and QC tasks
-        \#66/\#72/\#99/\#100 exist; the scripts support mocks and synthetic samples. The related pitfall
-        is treating technical test results as proof of language accuracy. A verifiable action is the
-        separation of quality evaluation from E2E testing. Real-model scores still require reference
-        data, logs and a reviewer.
-  \item \textbf{Sprint 4: pipeline changes make old E2E evidence insufficient.} Workbook v2 flags
-        five cases, GA-01/02/03 and UP-01/02, for rerunning after the move to one-second chunks.
-        Done regression task \#109 shows that regression work was organized; it does not replace
-        individual execution reports.
-  \item \textbf{Sprint 5: QC tasks are Done while stories remain open.} Tasks \#120/\#125 are Done,
-        whereas stories \#114/\#115 are In Progress in the 30 November snapshot. The related pitfall
-        is inconsistent board updates and handoffs. Code or a testing task alone is insufficient
-        to close a story; PO confirmation of DoD is required.
-  \item \textbf{Across sprints: no separate Bug records.} Escaped defects, repair time and reopenings
-        cannot be measured, so a defect reduction claim is unsupported. The proposed action is to
-        record Bugs with severity, story, build, detection/fix/retest times, owner, status and evidence.
-        This recommendation has no evidence of implementation yet and must not be presented as a
-        completed improvement.
+  \item \textbf{Sprint 3:} AI features need two kinds of checks. E2E tests and mock runs (\#66, \#72, \#99, \#100) do not
+        prove language accuracy; real-model scores still require reference data, logs and a reviewer.
+  \item \textbf{Sprint 4:} the move to one-second chunks made old E2E evidence insufficient; workbook v2 flags five cases
+        (GA-01/02/03, UP-01/02) for rerunning, and regression task \#109 does not replace their execution reports.
+  \item \textbf{All sprints:} without Bug work items, escaped defects and repair time cannot be measured, so no defect
+        reduction can be claimed. Recording Bugs with severity, story and fix times is proposed but not yet in place.
 \end{itemize}

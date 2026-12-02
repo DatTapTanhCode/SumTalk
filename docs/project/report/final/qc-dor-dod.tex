@@ -2,48 +2,28 @@
 \section{Definition of Ready and Definition of Done}
 \label{sec:qc-dor-dod}
 
-\textbf{Decision:} check readiness before Sprint Planning and completion before counting Story Points.
-The checklist below consolidates documents 03--04 and the task structure on the board. It is submitted
-for BA/PO reconciliation and does not constitute a new approval record.
+\textbf{Decision:} readiness is checked before Sprint Planning and completion before Story Points are counted, as set
+out in documents 03--04.
 
-\subsection{Definition of Ready (DoR)}
-A story is ready for inclusion in a sprint when the following inputs are available:
+\heading{Definition of Ready (DoR)}
+A story enters a sprint when:
 \begin{enumerate}
-  \item \textbf{Clear requirements:} the BA describes the user, need, value, scope and observable
-        acceptance criteria (AC); the PO establishes priority.
-  \item \textbf{Testability:} QC maps each AC to test cases covering the main flow, invalid input,
-        network loss and service failures where relevant. For AI features, the BA supplies English,
-        Vietnamese and mixed-language samples with reference answers. Evaluation must assess meaning,
-        rather than relying solely on string matching.
-  \item \textbf{Implementation prerequisites:} model, API, data and environment dependencies are
-        identified; mocks can support flow testing when the real service is unavailable.
-  \item \textbf{Estimation:} the team agrees Story Points and assigns Dev/BA/QC tasks, owners, estimated
-        hours and a sprint. Oversized stories are split using the team's Planning Poker process.
-  \item \textbf{Measurable thresholds:} relevant non-functional requirements (NFRs) specify units,
-        environments and thresholds. If NFR-A5 has no chrF++ threshold, the BA/PO must agree one before
-        using that metric as an acceptance criterion.
+  \item the BA has written the user, value, scope and observable acceptance criteria (AC), and the PO has set priority;
+  \item QC has mapped each AC to test cases, with English, Vietnamese and mixed-language reference samples for AI features;
+  \item model, API and data dependencies are known, with mocks where the real service is unavailable;
+  \item Story Points, tasks, owners and hours are agreed, and oversized stories are split;
+  \item relevant NFRs have units and thresholds (the chrF++ threshold for NFR-A5 is still to be agreed).
 \end{enumerate}
-The BA owns AC content, Dev confirms feasibility, QC confirms testability and the PO decides whether
- to admit the story to the sprint. DoR does not require completed code or completed testing.
 
-\subsection{Definition of Done (DoD)}
-A story may be proposed as Done only when all the following conditions hold:
+\heading{Definition of Done (DoD)}
+A story is Done only when:
 \begin{enumerate}
-  \item Code has been merged into the sprint integration branch through a Pull Request reviewed by
-        at least one other person.
-  \item AC are met, with actual/expected results, build, environment, tester and evidence links.
-        Tests for new logic and relevant regression tests pass.
-  \item Backend lint passes. Frontend \texttt{npm run typecheck} and \texttt{npm run build} pass
-        separately. The current build script runs Vite only, so a successful build does not establish
-        that type checking passed.
-  \item No related Critical/High defects remain open. Medium/Low defects have a PO decision to fix
-        or accept them, including their impact and any workaround.
-  \item Documentation and configuration changes are recorded; commits and test evidence contain no secrets.
-  \item QC verifies the results and the PO reviews the demo and accepts the story. Tasks record
-        Completed Work, Remaining Work and their actual status in Azure Boards.
+  \item code is merged through a pull request reviewed by at least one other person;
+  \item AC pass with recorded evidence, and new and regression tests pass;
+  \item backend lint, frontend \texttt{npm run typecheck} and \texttt{npm run build} pass;
+  \item no related Critical/High defect is open, and the PO has decided on any Medium/Low defect;
+  \item documentation and configuration are updated, and no secrets are committed;
+  \item QC has verified the results, the PO has accepted the demo, and Completed/Remaining Work is updated on the board.
 \end{enumerate}
-\textbf{Separate control points:} a testable Dev build is the input to QA; a story need not meet the
-entire DoD before QA begins. Release additionally requires smoke tests on the actual release artifact,
-release notes and PO/Sponsor approval. A Done QC task or merged code does not automatically make a
-story Done: in the 30 November snapshot, stories \#114 and \#115 remain In Progress although QC tasks
-\#120 and \#125 are Done.
+A Done QC task or merged code does not make a story Done: in the 30 November snapshot, stories \#114 and \#115 remain
+In Progress although QC tasks \#120 and \#125 are Done.

@@ -2,67 +2,25 @@
 \section{Test case inventory and evidence guide}
 \label{sec:qc-appendix}
 
-\textbf{This appendix retains three levels of information:} the inventory of 52 workbook v2 cases;
-detailed cases with steps and expected results; and task data with provenance for checking the
-aggregations. No new application execution logs were produced while preparing this report.
-
+The full inventory of 52 workbook cases (steps, expected results and statuses of 13 November 2026) is kept in the
+repository rather than printed here; its summary by feature group is Table~\ref{tab:qc-cases}. The files are:
 \begin{itemize}
-  \item \path{docs/project/data/qc/test_cases.csv}: original case data, including AC, steps, expected
-        results, automated/manual/overall outcomes, notes and workbook row references.
-        \path{test_cases.en.csv} provides the English translation with the same IDs and source references.
-  \item \path{docs/project/data/qc/appendix-b-cases.md}: an English reading version of all 52 detailed cases.
-  \item \path{docs/testing/sprint3-test-cases.md}: the original 11 summary cases S-01--S-11 and 12
-        translation cases T-01--T-12, with mock, real-model and simulated-failure setup instructions.
-  \item \path{docs/project/data/qc/testing_tasks.csv}: 16 Testing tasks from the board, retaining ID,
-        parent, owner, state, dates, hours and title. These are work-execution records, not raw pytest logs.
-  \item Derived tables are in \path{docs/project/data/qc/}. They include
-        \path{sprint_quality.csv}, \path{story_traceability.csv},
-        \path{execution_by_feature.csv} and \path{before_after.csv}.
-  \item \path{docs/project/data/qc/manifest.json}: snapshot dates, source SHA-256 hashes and data
-        limitations. The script \path{docs/project/tools/qc_evidence.py} rebuilds these files with
-        Python 3 and needs only the standard library. The original workbook and board export remain unchanged.
+  \item \path{docs/project/data/qc/test_cases.csv} (with English translation \path{test_cases.en.csv}) and the reading
+        version \path{docs/project/data/qc/appendix-b-cases.md};
+  \item \path{docs/testing/sprint3-test-cases.md}: summary cases S-01--S-11 and translation cases T-01--T-12;
+  \item \path{docs/project/data/qc/testing_tasks.csv}: the 16 Testing tasks from the board;
+  \item derived tables and \path{manifest.json} in \path{docs/project/data/qc/}, rebuilt by
+        \path{docs/project/tools/qc_evidence.py}.
 \end{itemize}
-
-\subsection{Index of 52 test cases}
-Statuses below retain the 13 November 2026 snapshot. Workbook requirement labels do not consistently
-match Azure Boards story IDs; execution sprints must not be inferred from legacy US codes. The tables
-are grouped for reference. Full steps and expected results are in the accompanying CSV/Markdown files.
-The 27 November closure report subsequently confirms execution of all 23 summary/translation manual
-cases, without supplying individual outcomes. Use the dated final-presentation summary in Section 6.3
-for that later position; do not reinterpret this archived inventory as the final execution status.
-
-AC numbering for six cases, S-04--S-09, differs between the workbook and the original specification at
-\path{docs/testing/sprint3-test-cases.md}. The CSV retains both the source requirement and
-\texttt{canonical\_ac}; differences are listed in \path{data/qc/traceability_warnings.csv}.
-BA/QC must reconcile the AC version before acceptance, without rewriting historical evidence.
-\input{../data/qc/case_index.tex}
+AC numbering of S-04--S-09 differs between the workbook and the specification
+(\path{data/qc/traceability_warnings.csv}); BA and QC must reconcile it before acceptance.
 
 \subsection{Additional test designs for Sprint 5}
-The 13 November workbook does not fully cover stories \#114 and \#115. The four cases below extend
-the design for Appendix B; no new execution results are available. Related automation is in
-\path{frontend/e2e/library-sharing.spec.ts} and \path{backend/tests/test_meeting_sharing.py}.
+The workbook does not cover stories \#114 and \#115. Four cases extend the design (no execution results yet):
 \begin{enumerate}
-  \item \textbf{SH-01, story \#114:} prepare a meeting with transcript, summary and translation; create
-        a share link and open it as a guest. Verify allowed content and a read-only page without editing
-        controls. Disable the link and reload: it must be unavailable. Create a new link: the URL changes
-        and the old URL remains unusable.
-  \item \textbf{SH-02, story \#114:} toggle include audio for a meeting containing audio and open the
-        link as a guest. Playback/download must be available only when permitted; private content must
-        be absent from the shared payload.
-  \item \textbf{ORG-01, story \#115:} rename a meeting, add/remove tags and reload; changes persist.
-        Search titles without case sensitivity and filter by tag. Results must match the conditions,
-        excluding other meetings.
-  \item \textbf{ORG-02, story \#115:} create meetings before, within and after a date interval in the
-        recorded timezone. Verify inclusive start/end dates, combined search/tag filters, each sort
-        order (newest, oldest, longest, title), and the empty-result state. Existing automation covers
-        only some combinations.
+  \item \textbf{SH-01 (\#114):} create a share link, open it as a guest (read-only), disable it and confirm the old URL fails.
+  \item \textbf{SH-02 (\#114):} with ``include audio'' on and off, playback is available only when permitted.
+  \item \textbf{ORG-01 (\#115):} rename and tag a meeting, reload, then search and filter by tag.
+  \item \textbf{ORG-02 (\#115):} check inclusive date filters, combined filters, each sort order and the empty state.
 \end{enumerate}
-
-\subsection{Required raw QA execution record}
-Each run must record its ID, timestamp and timezone, tester, commit or build, environment, provider
-and model, dataset and reference, case ID, expected and actual results, status (Passed, Failed, Blocked
-or Not Run), Bug ID and artifact. The source data do not provide a tester, build or actual result for
-every case, so these fields must not be invented. A header-only CSV template is available at
-\par\noindent\path{docs/testing/qc-execution-template.csv}.
-Add rows only after actual execution. Raw Playwright/pytest reports and real-model evaluations are
-not available in the repository.
+Raw execution records use the template \path{docs/testing/qc-execution-template.csv}; rows are added only after actual runs.

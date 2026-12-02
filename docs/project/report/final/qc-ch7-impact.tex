@@ -2,20 +2,10 @@
 \section{Before-and-after impact: quality metrics}
 \label{sec:qc-impact}
 
-\textbf{Finding:} from Sprint 3 onward, the share of stories with an AC task increases from
-\textbf{0\% to 100\%}, and the share with a Testing task increases from \textbf{37.5\% to 100\%}.
-These figures measure improved traceability of testing work. They do not establish a reduction in
-product defects or a causal effect of a particular retrospective.
+\textbf{Finding:} from Sprint 3 onward, the share of stories with an AC task rises from \textbf{0\% to 100\%}, and the
+share with a Testing task from \textbf{37.5\% to 100\%} (Table~\ref{tab:qc-before-after}). Both periods contain eight
+stories from the 30 November snapshot; story \#79 is counted once, and stories still In Progress stay in the denominator.
 
-\subsection{Selection of the two periods}
-The earlier period comprises Sprints 1--2 (eight stories); the later period comprises Sprints 3--5
-(eight stories). Data come from the 30 November Azure Boards snapshot, using each story's final sprint
-assignment. Story \#79, moved from Sprint 4 to Sprint 5, is counted once. Stories still In Progress
-remain in the denominator when measuring the presence of tasks. This is neither a story completion
-rate nor code coverage, and it does not prove that tasks were created before coding began.
-
-Each metric divides the number of stories with at least one matching task by the total number of
-stories in the period, as shown in Table~\ref{tab:qc-before-after} and Figure~\ref{fig:qc-before-after}.
 \begin{table}[htbp]
 \centering\caption{Requirements and testing traceability, 30 November snapshot}\label{tab:qc-before-after}\small
 \begin{tabularx}{\linewidth}{@{}LP{2.6cm}P{2.6cm}P{2.5cm}@{}}
@@ -28,47 +18,9 @@ Stories with an E2E task against AC & 0/8 = 0\% & 5/8 = 62.5\% & +62.5 pp \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Here, pp means percentage points.
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[ybar,bar width=18pt,width=0.95\linewidth,height=6.8cm,ymin=0,ymax=119,
-  ylabel={Share of stories (\%)},symbolic x coords={AC,Testing,E2E against AC},xtick=data,
-  nodes near coords,point meta=explicit symbolic,
-  legend style={at={(0.5,-0.19)},anchor=north,legend columns=2,column sep=8pt},
-  ymajorgrids=true,grid style={gray!20},enlarge x limits=0.25]
-\addplot[fill=chartgray!50,draw=chartgray] coordinates {(AC,0)[0/8] (Testing,37.5)[3/8] (E2E against AC,0)[0/8]};
-\addplot[fill=primaryblue!75,draw=primaryblue] coordinates {(AC,100)[8/8] (Testing,100)[8/8] (E2E against AC,62.5)[5/8]};
-\legend{S1--S2,S3--S5}
-\end{axis}
-\end{tikzpicture}
-\caption[Requirements and testing traceability before and after]{Traceability before and after;
-there are eight stories in each period. Source: \path{data/qc/before_after.csv}.}
-\label{fig:qc-before-after}
-\end{figure}
 
-\subsection{Linking actions to evidence}
-\begin{itemize}
-  \item \textbf{Separate AC and reference data:} BA tasks \#95/\#96 appear from Sprint 3, followed by
-        similar tasks for Sprint 4--5 stories. All eight stories in the later period have an AC task.
-  \item \textbf{Include testing in story work:} QC has Testing tasks for all eight stories in the
-        later period. Five stories have a task explicitly named ``against the acceptance criteria''.
-        Access-control, latency and action-item checks count as Testing, without automatically
-        being classified as E2E.
-  \item \textbf{Organize regression testing:} task \#109 records three hours and is Done in Sprint 4.
-        This demonstrates allocated effort, but does not quantify a reduction in defects after regression.
-\end{itemize}
-
-\subsection{What has and has not been measured}
-The board shows a clear improvement in linking requirements to testing work. However, case-level
-logs, Bug work items and before/after histories for the same dataset are missing. Defect reduction,
-defect leakage, MTTR, DRE, uptime and overall team maturity therefore cannot be scored numerically.
-The 17.8 s remote and 56.7 s local measurements compare configurations; they are not retrospective
-impact measurements. Correcting workbook v1 in v2 improves reporting accuracy, rather than showing
-a change in the pass rate of the same execution.
-
-For the next cycle, QC and Đạt should retain the same regression suite and environment, recording run
-IDs, executed/passed/not-run counts and Bugs with severity before and after the action. The PO should
-agree acceptance thresholds. Proposed controls are 100\% of stories with AC and test tasks, execution
-of all high-priority tests and no open Critical/High defects at release. These are proposed controls,
-not additional achieved improvement results.
+The change follows the actions in Section~\ref{sec:improvement-actions}: BA tasks for AC and reference data from Sprint 3
+(\#95, \#96), a QC Testing task for every story, and a regression task before review (\#109, Sprint 4). These figures
+measure traceability, not fewer defects: without Bug work items or repeated runs on the same dataset, defect reduction,
+MTTR and DRE cannot be scored. For the next cycle, QC proposes keeping the same regression suite, recording run IDs and
+pass/not-run counts, and logging Bugs with severity before and after each action.
