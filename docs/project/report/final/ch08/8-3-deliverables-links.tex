@@ -1,10 +1,48 @@
 % =============================================================================
 %  Chương 8 - Mục 8.3: Sản phẩm bàn giao và các đường dẫn dự án
 %  Người viết: Bùi Đoàn Minh Nhật (Dev)
-%  Nguồn tham khảo: docs/project/report/06-project-closure-report.tex, README.md
-%  Quy ước label: sec:deliverables-links, tab:ch8-...
 % =============================================================================
 \section{Sản phẩm bàn giao và các đường dẫn dự án}
 \label{sec:deliverables-links}
 
-\canDien[Mục 8.3 (Nhật - Dev): Danh mục sản phẩm bàn giao và các đường dẫn chính thức (mã nguồn GitHub, Azure DevOps, bản triển khai web AWS, video demo và bộ tài liệu dự án)]
+Bộ bàn giao SumTalk gồm ứng dụng Web/PWA, mã nguồn và hướng dẫn để nhóm tiếp
+nhận có thể chạy thử hoặc triển khai lại. Hồ sơ quản lý dự án và kịch bản
+demo hỗ trợ việc đối chiếu phạm vi, tiến độ và các luồng nghiệm thu.
+
+Bảng~\ref{tab:ch8-deliverables} tập hợp các điểm truy cập theo mục đích sử dụng:
+chạy thử sản phẩm, tiếp nhận mã nguồn, tra cứu công việc và xem tài liệu.
+
+\begin{table}[H]
+  \centering
+  \caption{Danh mục sản phẩm bàn giao và đường dẫn}
+  \label{tab:ch8-deliverables}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.1cm}P{3.7cm}L@{}}
+    \toprule
+    \thead{Hạng mục} & \thead{Truy cập} & \thead{Nội dung và trạng thái} \\
+    \midrule
+    Ứng dụng Web/PWA & \href{https://18-141-254-161.sslip.io/}{Mở SumTalk trên AWS}
+      & Bản chạy thử qua HTTPS. Địa chỉ phản hồi khi kiểm tra ngày 02/12/2026. \\
+    Mã nguồn & \href{https://github.com/DatTapTanhCode/SumTalk}{Kho SumTalk}
+      & Mã nguồn frontend, backend, thành phần STT và cấu hình triển khai.
+        Các mốc phát hành được ghi ở Bảng~\ref{tab:ch8-releases}. \\
+    Hồ sơ công việc & \href{https://dev.azure.com/CC3011-261-1/Project-SumTalk}{Project-SumTalk}
+      & Tra cứu user story, task và tiến độ sprint bằng tài khoản có quyền truy cập dự án. \\
+    Hướng dẫn chạy và triển khai
+      & \href{https://github.com/DatTapTanhCode/SumTalk/blob/main/README.md}{Hướng dẫn chạy};
+        \href{https://github.com/DatTapTanhCode/SumTalk/blob/main/docs/deploy/AWS-EC2-S3.md}{Triển khai AWS}
+      & Cấu hình môi trường, khởi chạy ứng dụng và triển khai bản web với EC2 và S3. \\
+    Bộ tài liệu dự án
+      & \href{https://github.com/DatTapTanhCode/SumTalk/tree/main/docs/project}{Tài liệu SumTalk}
+      & Hồ sơ khởi động, yêu cầu, kế hoạch, kiểm thử, theo dõi và kết thúc dự án. \\
+    Video demo & \href{https://github.com/DatTapTanhCode/SumTalk/blob/main/demo/sumtalk-demo.mp4}{Xem video demo (MP4)}
+      & Video dài 4 phút 08 giây, trình diễn năm kịch bản K1--K5
+        ở Bảng~\ref{tab:ch2-demo-scenarios}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Video được bàn giao kèm mã nguồn tại \path{demo/sumtalk-demo.mp4}. Người dùng
+có thể xem video trước khi mở bản web để chạy thử các kịch bản tương ứng. Nhóm triển khai có thể dùng mã nguồn và hướng dẫn AWS để thiết lập
+lại môi trường. Tiêu chí nghiệm thu từng hạng mục được nêu ở
+Mục~\ref{sec:acceptance-release-notes}.
