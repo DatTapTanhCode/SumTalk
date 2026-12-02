@@ -49,7 +49,7 @@ Các phần có nhiều thành viên phối hợp (**3.4**, **4.2**, **5.1**, **
 3. **Đặt tên `\label{...}` có tiền tố theo chương/mục** khi chuyển bảng, hình, phương trình từ các tài liệu `01`–`06` sang (ví dụ `tab:ch2-backlog`, `fig:ch4-gantt`, `eq:ch5-cpi`) để không bị trùng nhãn (`multiply defined labels`) giữa các chương.
 4. **Đặt ảnh mới vào `final/figures/`** và đặt tên theo chương (ví dụ `ch02-architecture.png`, `ch05-s1-board.png`). Ảnh UI spec có sẵn trong `docs/screenshots/ui-spec/` đã nằm trong `\graphicspath`, chỉ cần gọi tên file.
 5. **Tuân thủ [`../STYLE-GUIDE.md`](../STYLE-GUIDE.md):** bảng kiểu `booktabs` (`\toprule`, `\midrule`, `\bottomrule`, không kẻ dọc), chú thích bảng đặt **trên** bảng, chú thích hình đặt **dưới** hình, giữ `Overfull \hbox` / `Overfull \vbox` bằng 0 trong `build/final-report.log`.
-6. **Các khoá `\cite{...}` đã khai báo sẵn** trong `final/references.tex`: `pid`, `srs`, `pmp`, `qtd`, `mcr`, `pcr`, `pmcalc`, `devopsstats`, `pmbok`, `scrumguide`, `iso9126`.
+6. **Các khoá `\cite{...}` đã khai báo sẵn** trong `final/references.tex`: `pid`, `srs`, `pmp`, `qtd`, `mcr`, `pcr`, `pmcalc`, `devopsstats`, `azureboards-snapshot`, `qc-evidence`, `iso9126`, `hughes`, `boehm`, `ifpug`.
 
 ---
 

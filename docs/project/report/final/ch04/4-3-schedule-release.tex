@@ -1,111 +1,104 @@
 % =============================================================================
 %  Chương 4 - Mục 4.3: Lịch trình và kế hoạch phát hành
 %  Người viết: Bùi Đoàn Minh Nhật (Dev)
-%  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 2 & 4),
-%                   docs/project/tools/pm_calc.py
 %  Ghi chú: Gói pgfgantt đã được nạp sẵn trong final-report.tex.
-%           CPM tính lại sau khi bỏ công việc T (app desktop, dự trữ 4 ngày): đường găng không đổi.
 %  Quy ước label: sec:ch4-..., tab:ch4-..., fig:ch4-...
 % =============================================================================
 \section{Lịch trình và kế hoạch phát hành}
 \label{sec:schedule-release}
 
-\textbf{Kết luận:} đường găng là A $\rightarrow$ B $\rightarrow$ C/F $\rightarrow$ G $\rightarrow$ U $\rightarrow$ V
-$\rightarrow$ W, dài \textbf{33 ngày làm việc}. Bỏ công việc app desktop (T, dự trữ 4 ngày) không làm đổi đường găng.
-Lịch thực tế kéo dài đến 27/11/2026, muộn khoảng một tháng so với mô hình (27/10/2026), vì nhóm làm bán thời gian và
-có khoảng nghỉ 10 ngày giữa Sprint 2 và 3.
+Để lập lịch trình cho SumTalk, nhóm phân rã phạm vi dự án thành các gói công
+việc, xác định quan hệ phụ thuộc và dùng phương pháp đường găng để tính thời
+gian hoàn thành theo kế hoạch cơ sở. Mục này trình bày kết quả qua biểu đồ
+Gantt và đối chiếu với lộ trình phát hành Web/PWA qua năm sprint.
 
-\heading{Sản phẩm, WBS và đường găng}
+\subsection{Cấu trúc phân rã công việc (WBS)}
 
-Sản phẩm bàn giao gồm ứng dụng web/PWA, bản triển khai AWS, bộ tài liệu 01--06, báo cáo và slide. WBS trong tài liệu
-03~\cite{pmp} chia nhánh quản lý dự án và kiểm thử theo công việc, các nhánh còn lại theo epic; sau khi bỏ nhánh E5 còn
-8 nhánh cấp 1 và 30 gói (Hình~\ref{fig:ch4-wbs}), mỗi gói tối đa 3 ngày và ánh xạ 1--1 với task trên board. Mô hình CPM dùng 22 công việc với
-quan hệ kết thúc -- bắt đầu, ngày làm việc đánh số từ ngày 0 (11/09/2026). Bảng~\ref{tab:ch4-cpm} cho ES, EF (lượt đi
-xuôi), LS, LF (lượt đi ngược), dự trữ toàn phần $\mathrm{TF} = \mathrm{LF} - \mathrm{ES} - d$ và dự trữ tự do FF
-(số ngày trễ được mà không làm trễ công việc sau).
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      root/.style={draw=primaryblue,fill=primaryblue,text=white,font=\small\bfseries,
-                   rounded corners=2pt,inner sep=4pt,anchor=west},
-      l1/.style={draw=primaryblue,fill=accentblue,font=\footnotesize,align=left,text width=3.4cm,
-                 minimum height=0.85cm,inner sep=3pt,rounded corners=1.5pt,anchor=west,
-                 execute at begin node={\setstretch{1}\hyphenpenalty=10000\relax}},
-      l2/.style={draw=primaryblue!60,fill=white,font=\scriptsize,align=left,text width=1.9cm,
-                 minimum height=0.85cm,inner sep=3pt,anchor=west,
-                 execute at begin node={\setstretch{1}\hyphenpenalty=10000\relax}},
-      ln/.style={primaryblue!70,thin}]
-    \node[root] (root) at (0,0) {SumTalk};
-    \draw[ln] (0.35,-0.3) -- (0.35,-8.8);
-    \foreach \lab/\kids [count=\i] in {
-        {\textbf{1} -- Quản lý dự án}/{1.1 Khởi động,{1.2 Lập kế hoạch},{1.3 Theo dõi, kiểm soát},1.4 Kết thúc},
-        {\textbf{2 -- E1} Ghi lại cuộc họp}/{{2.1 Ghi âm trên trình duyệt},{2.2 Offline, điện thoại},2.3 Upload},
-        {\textbf{3 -- E2} Transcript}/{{3.1 Phiên âm ngôn ngữ gốc},{3.2 Transcript live},{3.3 Trang cuộc họp},3.4 File dài},
-        {\textbf{4 -- E3} Tóm tắt}/{4.1 Model và prompt,4.2 Transcript dài,{4.3 Xử lý và lưu trữ},{4.4 Giao diện},{4.5 Đánh giá}},
-        {\textbf{5 -- E4} Dịch}/{5.1 Model dịch,{5.2 Lưu bản dịch},{5.3 Xử lý có tiến độ},{5.4 Giao diện, xuất file},5.5 Đánh giá},
-        {\textbf{6 -- E6} Engine STT dùng chung}/{{6.1 Phiên âm từ xa},{6.2 Dịch vụ STT dùng chung},{6.3 Cấu hình}},
-        {\textbf{7 -- E7} Triển khai web AWS}/{7.1 Lưu trữ đám mây,{7.2 Đóng gói, triển khai},{7.3 Hướng dẫn deploy}},
-        {\textbf{8} -- Kiểm thử và phát hành}/{8.1 Test tự động,{8.2 Test E2E},{8.3 UAT, phát hành}}} {
-      \pgfmathsetmacro{\y}{-1.1*\i}
-      \draw[ln] (0.35,\y) -- (0.6,\y);
-      \node[l1] (L\i) at (0.6,\y) {\lab};
-      \foreach \k [count=\n] in \kids {
-        \pgfmathsetmacro{\xk}{4.5+(\n-1)*2.25}
-        \ifnum\n=1 \pgfmathsetmacro{\xs}{4.21}\else\pgfmathsetmacro{\xs}{\xk-0.14}\fi
-        \draw[ln] (\xs,\y) -- (\xk,\y);
-        \node[l2] at (\xk,\y) {\k};
-      }
-    }
-  \end{tikzpicture}
-  \caption{Cấu trúc phân rã công việc (WBS) đến cấp 2, sau khi bỏ nhánh app desktop}
-  \label{fig:ch4-wbs}
-\end{figure}
+Phạm vi Web/PWA được chia thành \textbf{8 nhánh cấp 1 và 30 gói công việc}.
+Nhánh đầu dành cho quản lý dự án, nhánh cuối dành cho kiểm thử và phát hành.
+Sáu nhánh còn lại tương ứng với các epic sản phẩm trong phạm vi.
+Bảng~\ref{tab:ch4-wbs} nêu các gói tiêu biểu của từng nhánh.
 
 \begin{table}[htbp]
   \centering
-  \caption{Danh sách công việc và kết quả CPM (ngày làm việc)}
-  \label{tab:ch4-cpm}
+  \caption{WBS rút gọn theo kế hoạch cơ sở của SumTalk}
+  \label{tab:ch4-wbs}
   \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\linewidth}{@{}Q{0.5cm}LQ{1.0cm}P{1.9cm}rrrrrr@{}}
+  \begin{tabularx}{\linewidth}{@{}Q{1cm}P{3.7cm}L@{}}
     \toprule
-    \thead{ID} & \thead{Công việc} & \thead{Ngày} & \thead{Phụ thuộc} & \thead{ES} & \thead{EF} & \thead{LS}
-      & \thead{LF} & \thead{TF} & \thead{FF} \\
+    \thead{WBS} & \thead{Nhánh} & \thead{Gói công việc tiêu biểu} \\
     \midrule
-    \textbf{A} & Khởi động: charter, backlog, yêu cầu, UI/UX & 5 & -- & 0 & 5 & 0 & 5 & \textbf{0} & 0 \\
-    \textbf{B} & Kiến trúc và môi trường dev & 3 & A & 5 & 8 & 5 & 8 & \textbf{0} & 0 \\
-    \textbf{C} & Ghi âm trên trình duyệt & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
-    D & Ghi khi mất mạng, trên điện thoại & 6 & C & 16 & 22 & 24 & 30 & 8 & 8 \\
-    E & Upload file lớn, chuẩn hoá audio & 6 & B & 8 & 14 & 24 & 30 & 16 & 16 \\
-    \textbf{F} & STT Whisper, transcript ngôn ngữ gốc & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} & 0 \\
-    \textbf{G} & Phiên âm live & 5 & C, F & 16 & 21 & 16 & 21 & \textbf{0} & 0 \\
-    H & Benchmark model LLM & 4 & A & 5 & 9 & 10 & 14 & 5 & 0 \\
-    I & Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 & 0 \\
-    J & Xử lý transcript dài & 3 & I & 12 & 15 & 24 & 27 & 12 & 3 \\
-    K & Bước tóm tắt và lưu trữ & 4 & I, F & 16 & 20 & 19 & 23 & 3 & 0 \\
-    L & Giao diện tóm tắt & 3 & K & 20 & 23 & 23 & 26 & 3 & 0 \\
-    M & Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 & 0 \\
-    N & Lưu bản dịch & 3 & M & 12 & 15 & 17 & 20 & 5 & 0 \\
-    O & Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 & 0 \\
-    P & Giao diện song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 & 2 \\
-    Q & Xuất bản dịch & 2 & N & 15 & 17 & 24 & 26 & 9 & 6 \\
-    R & Đánh giá chất lượng AI & 3 & J, O & 18 & 21 & 27 & 30 & 9 & 9 \\
-    S & Test E2E tóm tắt và dịch & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 & 3 \\
-    \textbf{U} & Streaming, STT remote, file dài (E6) & 5 & G & 21 & 26 & 21 & 26 & \textbf{0} & 0 \\
-    \textbf{V} & Triển khai bản web AWS (E7) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} & 0 \\
-    \textbf{W} & UAT, phát hành, đóng dự án & 3 & D, E, R, S, V & 30 & 33 & 30 & 33 & \textbf{0} & 0 \\
+    1 & Quản lý dự án & Khởi động, lập kế hoạch, theo dõi, đóng dự án \\
+    2 & E1 -- Ghi lại cuộc họp & Ghi âm trình duyệt, lưu offline, tải tệp lên \\
+    3 & E2 -- Transcript & Phiên âm gốc, phiên âm trực tiếp, trang cuộc họp và xử lý tệp dài \\
+    4 & E3 -- Tóm tắt & Model và prompt, map-reduce, job/API, giao diện, đánh giá \\
+    5 & E4 -- Dịch & Model, lưu bản dịch, job có tiến độ, giao diện, đánh giá \\
+    6 & E6 -- Engine STT dùng chung & STT từ xa, API tương thích OpenAI, cấu hình triển khai \\
+    7 & E7 -- Triển khai web AWS & Lưu trữ S3, container, proxy, hướng dẫn triển khai \\
+    8 & Kiểm thử và phát hành & Kiểm thử tự động, E2E, UAT và phát hành \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Tám công việc găng được in đậm; C (ghi âm) và F (STT) là hai nhánh găng song song. Luồng LLM (H--S) có dự trữ 3--12
-ngày nhưng phần lớn là dự trữ giao thoa, còn E (16 ngày) và R (9 ngày) có toàn bộ là dự trữ tự do nên là nơi lấy người
-hỗ trợ việc găng an toàn nhất. Các mốc M0--M5 (Hình~\ref{fig:ch1-milestones}) là hoạt động có thời lượng 0.
-Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô đỏ.
+\subsection{Phụ thuộc, đường găng và biểu đồ Gantt}
 
-\begin{figure}[htbp]
+Sau khi phân rã phạm vi, nhóm xác định công việc nào có thể triển khai song song
+và công việc nào phải chờ bước trước hoàn tất. Cách sắp xếp này giúp nhóm nhận
+diện những công việc quyết định mốc hoàn thành và những công việc có thể dời trong
+phạm vi dự trữ.
+
+Bảng~\ref{tab:ch4-cpm} liệt kê 22 công việc, thời lượng ước lượng, công việc tiền nhiệm và
+kết quả tính lịch cho từng công việc. Phương pháp đường găng (CPM) tính thời
+điểm bắt đầu và kết thúc sớm (ES, EF) từ các công việc tiền nhiệm, rồi tính
+thời điểm muộn (LS, LF) từ mốc kết thúc dự án. Dự trữ bằng LS trừ ES. Công việc
+có dự trữ bằng 0 nằm trên đường găng. Hình~\ref{fig:ch4-network} biểu diễn mỗi
+công việc bằng một nút (AON) và mỗi quan hệ kết thúc -- bắt đầu bằng một mũi tên.
+
+Hai đường găng cùng dài \textbf{33 ngày làm việc}. Sau A và B, hai nhánh song song
+C (ghi âm) và F (STT) đều kéo dài 8 ngày. G (phiên âm live) phải chờ cả hai,
+sau đó lần lượt đến U (streaming), V (triển khai AWS) và W (UAT và phát hành).
+E (upload) và J (map-reduce) có lần lượt 16 và 12 ngày dự trữ theo mô hình.
+
+\begin{table}[htbp]
   \centering
+  \caption{Danh sách công việc, phụ thuộc và kết quả CPM (ngày làm việc)}
+  \label{tab:ch4-cpm}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}Q{0.6cm}LQ{1.0cm}P{2.1cm}rrrrQ{1.2cm}@{}}
+    \toprule
+    \thead{ID} & \thead{Công việc} & \thead{Ngày} & \thead{Phụ thuộc} & \thead{ES} & \thead{EF} & \thead{LS}
+      & \thead{LF} & \thead{Dự trữ} \\
+    \midrule
+    \textbf{A} & Khởi động: charter, backlog, yêu cầu và UI/UX & 5 & -- & 0 & 5 & 0 & 5 & \textbf{0} \\
+    \textbf{B} & Kiến trúc và môi trường dev & 3 & A & 5 & 8 & 5 & 8 & \textbf{0} \\
+    \textbf{C} & T1.1 Ghi âm trên trình duyệt & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} \\
+    D & T1.2 Ghi khi mất mạng, trên điện thoại & 6 & C & 16 & 22 & 24 & 30 & 8 \\
+    E & T1.3 Upload file lớn, chuẩn hoá audio & 6 & B & 8 & 14 & 24 & 30 & 16 \\
+    \textbf{F} & STT Whisper, transcript ngôn ngữ gốc & 8 & B & 8 & 16 & 8 & 16 & \textbf{0} \\
+    \textbf{G} & Phiên âm live & 5 & C, F & 16 & 21 & 16 & 21 & \textbf{0} \\
+    H & Benchmark model LLM & 4 & A & 5 & 9 & 10 & 14 & 5 \\
+    I & Model và prompt tóm tắt & 3 & H & 9 & 12 & 16 & 19 & 7 \\
+    J & Transcript dài (map-reduce) & 3 & I & 12 & 15 & 24 & 27 & 12 \\
+    K & Bước tóm tắt, lưu trữ, API & 4 & I, F & 16 & 20 & 19 & 23 & 3 \\
+    L & Tab Summary và Regenerate & 3 & K & 20 & 23 & 23 & 26 & 3 \\
+    M & Model dịch & 3 & H & 9 & 12 & 14 & 17 & 5 \\
+    N & Lưu bản dịch và API & 3 & M & 12 & 15 & 17 & 20 & 5 \\
+    O & Bước dịch có tiến độ & 3 & M, N & 15 & 18 & 20 & 23 & 5 \\
+    P & Chọn ngôn ngữ và song ngữ & 3 & O & 18 & 21 & 23 & 26 & 5 \\
+    Q & Xuất TXT/SRT & 2 & N & 15 & 17 & 24 & 26 & 9 \\
+    R & Đánh giá chất lượng & 3 & J, O & 18 & 21 & 27 & 30 & 9 \\
+    S & Test E2E Sprint 3 & 4 & L, P, Q & 23 & 27 & 26 & 30 & 3 \\
+    \textbf{U} & Streaming, STT remote, file dài & 5 & G & 21 & 26 & 21 & 26 & \textbf{0} \\
+    \textbf{V} & Deploy AWS (container, S3, hướng dẫn) & 4 & U & 26 & 30 & 26 & 30 & \textbf{0} \\
+    \textbf{W} & UAT, phát hành, đóng dự án & 3 & S, V, R, D, E & 30 & 33 & 30 & 33 & \textbf{0} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
       nd/.style={draw=primaryblue,fill=accentblue,rounded corners=1.5pt,align=center,font=\scriptsize,
                  text width=1.45cm,minimum height=0.9cm,inner sep=2pt,
@@ -113,6 +106,7 @@ Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô �
       cr/.style={nd,draw=todored,fill=todored!10,line width=0.9pt},
       ar/.style={-{Stealth[length=1.8mm]},primaryblue},
       ca/.style={-{Stealth[length=2mm]},todored,line width=1pt}]
+    % Nodes: upper half = recording/STT/deploy stream, lower half = LLM stream.
     \node[cr] (A) at (0,0)     {\textbf{A} (5)\\ Khởi động};
     \node[cr] (B) at (2,1.4)   {\textbf{B} (3)\\ Kiến trúc};
     \node[nd] (E) at (4,4.2)   {\textbf{E} (6)\\ Upload};
@@ -125,16 +119,17 @@ Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô �
     \node[nd] (H) at (2,-1.4)  {\textbf{H} (4)\\ Benchmark};
     \node[nd] (I) at (4,-1.4)  {\textbf{I} (3)\\ Prompt tóm tắt};
     \node[nd] (K) at (6,-1.4)  {\textbf{K} (4)\\ Bước tóm tắt};
-    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ Giao diện tóm tắt};
+    \node[nd] (L) at (8,-1.4)  {\textbf{L} (3)\\ Tab Summary};
     \node[nd] (S) at (12,-1.4) {\textbf{S} (4)\\ Test E2E};
-    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ Transcript dài};
-    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ Đánh giá AI};
+    \node[nd] (J) at (6,-2.8)  {\textbf{J} (3)\\ Map-reduce};
+    \node[nd] (R) at (10,-2.8) {\textbf{R} (3)\\ Đánh giá};
     \node[nd] (M) at (4,-4.2)  {\textbf{M} (3)\\ Model dịch};
     \node[nd] (O) at (8,-4.2)  {\textbf{O} (3)\\ Bước dịch};
     \node[nd] (P) at (10,-4.2) {\textbf{P} (3)\\ Song ngữ};
     \node[nd] (N) at (6,-5.6)  {\textbf{N} (3)\\ Lưu bản dịch};
-    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ Xuất bản dịch};
+    \node[nd] (Q) at (8,-5.6)  {\textbf{Q} (2)\\ Xuất TXT/SRT};
     \node[cr,minimum height=7.9cm] (W) at (14,0.7) {\textbf{W} (3)\\ UAT, phát hành};
+    % Critical path
     \draw[ca] (A) -- (B);
     \draw[ca] (B) -- (C);
     \draw[ca] (B) -- (F);
@@ -143,6 +138,7 @@ Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô �
     \draw[ca] (G) -- (U);
     \draw[ca] (U) -- (V);
     \draw[ca] (V) -- (V -| W.west);
+    % Other dependencies
     \draw[ar] (A) -- (H);
     \draw[ar] (B) |- (E);
     \draw[ar] (C) -- (D);
@@ -164,26 +160,30 @@ Hình~\ref{fig:ch4-network} là sơ đồ mạng AON với đường găng tô �
     \draw[ar] (O) -- (P);
     \draw[ar] (O) -- (R);
     \draw[ar] (R) -- (R -| W.west);
+    % P and Q join S from below; the line bridges over R's arrow.
     \draw[white,line width=3pt] (12,-2.62) -- (12,-2.98);
     \draw[ar] (Q.east) -| (S.south);
     \draw[primaryblue] (P.east) -- (P.east -| S.south);
     \fill[primaryblue] (P.east -| S.south) circle (1.3pt);
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \caption{Sơ đồ mạng AON; số trong ngoặc là thời lượng (ngày làm việc), đường găng tô đỏ}
   \label{fig:ch4-network}
 \end{figure}
 
-Biểu đồ Gantt (Hình~\ref{fig:ch4-gantt}) đặt các công việc lên trục thời gian theo ES và EF, mỗi cột là một ngày làm
-việc từ 11/09/2026, bỏ qua cuối tuần.
+Biểu đồ Gantt ở Hình~\ref{fig:ch4-gantt} đặt các thanh từ ngày
+$\mathrm{ES}+1$ đến ngày $\mathrm{EF}$, tính từ 11/09/2026 và bỏ qua cuối tuần.
+Theo giả định đó, ngày làm việc thứ 33 rơi vào 27/10/2026. Đây là mốc mô hình
+kế hoạch cơ sở. Lịch sprint cấu hình trên Azure Boards kéo dài đến 27/11/2026.
 
-\begin{figure}[htbp]
+\clearpage
+\begin{figure}[H]
   \centering
   \newcommand{\gcrit}[3]{\ganttbar[bar/.append style={fill=todored!80,draw=todored}]{#1}{#2}{#3}}
   \newcommand{\gtask}[3]{\ganttbar[bar/.append style={fill=primaryblue!70,draw=primaryblue}]{#1}{#2}{#3}}
   \newcommand{\gslack}[2]{\ganttbar[bar/.append style={fill=gray!12,draw=chartgray,dashed},bar height=0.3]{}{#1}{#2}}
   \begin{ganttchart}[
       x unit=0.3cm, y unit chart=0.47cm, y unit title=0.5cm,
-      hgrid={draw=gray!15}, vgrid={*4{draw=none},*1{gray!35}},
+      hgrid={draw=gray!15}, vgrid={draw=gray!20},
       title/.append style={fill=accentblue,draw=primaryblue!50},
       title label font=\scriptsize, bar label font=\scriptsize,
       bar height=0.55, bar top shift=0.225,
@@ -202,24 +202,52 @@ việc từ 11/09/2026, bỏ qua cuối tuần.
     \gcrit{G -- Phiên âm live}{17}{21} \\
     \gtask{H -- Benchmark LLM}{6}{9} \gslack{10}{14} \\
     \gtask{I -- Model, prompt tóm tắt}{10}{12} \gslack{13}{19} \\
-    \gtask{J -- Transcript dài}{13}{15} \gslack{16}{27} \\
-    \gtask{K -- Bước tóm tắt}{17}{20} \gslack{21}{23} \\
-    \gtask{L -- Giao diện tóm tắt}{21}{23} \gslack{24}{26} \\
+    \gtask{J -- Map-reduce}{13}{15} \gslack{16}{27} \\
+    \gtask{K -- Bước tóm tắt, API}{17}{20} \gslack{21}{23} \\
+    \gtask{L -- Tab Summary}{21}{23} \gslack{24}{26} \\
     \gtask{M -- Model dịch}{10}{12} \gslack{13}{17} \\
-    \gtask{N -- Lưu bản dịch}{13}{15} \gslack{16}{20} \\
+    \gtask{N -- Lưu bản dịch, API}{13}{15} \gslack{16}{20} \\
     \gtask{O -- Bước dịch}{16}{18} \gslack{19}{23} \\
-    \gtask{P -- Giao diện song ngữ}{19}{21} \gslack{22}{26} \\
-    \gtask{Q -- Xuất bản dịch}{16}{17} \gslack{18}{26} \\
-    \gtask{R -- Đánh giá chất lượng AI}{19}{21} \gslack{22}{30} \\
+    \gtask{P -- Song ngữ}{19}{21} \gslack{22}{26} \\
+    \gtask{Q -- Xuất TXT/SRT}{16}{17} \gslack{18}{26} \\
+    \gtask{R -- Đánh giá chất lượng}{19}{21} \gslack{22}{30} \\
     \gtask{S -- Test E2E}{24}{27} \gslack{28}{30} \\
     \gcrit{U -- Streaming, STT remote}{22}{26} \\
     \gcrit{V -- Deploy AWS}{27}{30} \\
     \gcrit{W -- UAT, phát hành}{31}{33}
   \end{ganttchart}
-  \caption{Biểu đồ Gantt theo mô hình CPM từ 11/09/2026; công việc găng màu đỏ, dự trữ vẽ bằng nét đứt}
+  \caption{Biểu đồ Gantt theo mô hình CPM từ 11/09/2026. Công việc găng màu đỏ, dự trữ vẽ bằng nét đứt.}
   \label{fig:ch4-gantt}
 \end{figure}
 
-Theo lịch sprint thực tế (Bảng~\ref{tab:iterations}), U và V (E6, E7) được làm ở Sprint 4. Mỗi sprint phát hành một
-phiên bản, từ v0.1 (25/09) đến v0.5 (27/11), v1.0 dự kiến sau nghiệm thu ngày 03/12/2026
-(Mục~\ref{subsec:ch8-release-notes}).
+\subsection{Lộ trình sprint và mốc phát hành}
+
+Nhóm chia kế hoạch phát hành Web/PWA thành năm sprint, mỗi sprint có mục tiêu
+riêng. Lộ trình đi từ thiết lập nền tảng và phiên âm đến tóm tắt, dịch và chia sẻ
+cuộc họp, trước khi chuyển sang nghiệm thu.
+
+Bảng~\ref{tab:ch4-release} ghép lịch sprint ở Bảng~\ref{tab:iterations} với
+các mốc phát hành ở Bảng~\ref{tab:ch8-releases}. Cột phạm vi tóm tắt mục tiêu
+của từng sprint. Cột số story đếm các user story được xếp vào sprint trên Azure
+Boards tính đến 30/11/2026.
+
+Sau v0.5, mốc v1.0 dự kiến sau buổi nghiệm thu ngày 03/12/2026. Kế hoạch
+bàn giao gồm Web/PWA, các thành phần STT phục vụ bản web và triển khai AWS.
+
+\begin{table}[H]
+  \centering
+  \caption{Lộ trình sprint và mốc phiên bản năm 2026}
+  \label{tab:ch4-release}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{2.2cm}Q{1.7cm}Q{1.7cm}LQ{1.6cm}@{}}
+    \toprule
+    \thead{Sprint / Bản} & \thead{Bắt đầu} & \thead{Kết thúc} & \thead{Phạm vi} & \thead{Số story} \\
+    \midrule
+    S1 / v0.1 & 11/09 & 25/09 & Thiết lập nền tảng, thử nghiệm mô hình AI và phân tích yêu cầu, luồng giao diện. & 3 \\
+    S2 / v0.2 & 25/09 & 09/10 & Ghi âm, upload, phiên âm ngôn ngữ gốc, transcript trực tiếp, xem và xuất transcript. & 5 \\
+    S3 / v0.3 & 19/10 & 30/10 & Dịch transcript và tóm tắt cuộc họp. & 2 \\
+    S4 / v0.4 & 02/11 & 12/11 & Đăng nhập và bảo vệ cuộc họp, dịch trực tiếp, sửa transcript. & 3 \\
+    S5 / v0.5 & 13/11 & 27/11 & Trích xuất việc cần làm, chia sẻ cuộc họp và sắp xếp theo tên, thẻ. & 3 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

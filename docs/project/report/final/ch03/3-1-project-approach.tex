@@ -4,39 +4,38 @@
 %  Nguồn tham khảo: docs/project/report/01-project-initiation.tex (Chương 4)
 %  Quy ước label: sec:ch3-..., tab:ch3-..., fig:ch3-...
 % =============================================================================
-\section{Lựa chọn phương pháp quản lý dự án}
+\section{Project Approach Selection}
 \label{sec:project-approach}
 
-\textbf{Quyết định: dùng Scrum}, tức kết hợp phát triển tiến hoá và bàn giao tăng dần, với sprint 10--14 ngày và backlog
-trên Azure Boards. Lý do chính là chất lượng AI (độ chính xác STT, chất lượng tóm tắt) chỉ biết được sau khi thử, và
-phạm vi đã thay đổi 13 lần (Mục~\ref{sec:change-control}).
+\textbf{SumTalk used Agile Scrum because its AI components needed early evaluation and its release scope changed
+during development.} The workflow was clear from the start, but the team needed sample recordings to evaluate
+transcription accuracy, latency, and the quality of meeting summaries. Working in sprints of about two weeks
+gave the team a chance to test each increment and use the results to plan the next one. A sequential Waterfall
+plan would have required the team to revisit later milestones whenever a new finding changed requirements or design.
 
-Dự án có độ bất định cao (yêu cầu rõ ở mức tính năng nhưng mơ hồ ở mức chất lượng AI), rủi ro công nghệ cao (Whisper,
-LLM, GPU đều mới với nhóm), phạm vi hay thay đổi và nhóm 8 sinh viên làm bán thời gian với hạn nộp cố định~\cite{pid}.
-Theo quy tắc kinh nghiệm của Hughes và Cotterell~\cite{hughes}, độ bất định cao và lịch chặt thì nên chọn cách tiếp cận
-tiến hoá hoặc tăng dần; Waterfall chỉ hợp khi cả độ bất định và độ phức tạp đều thấp. Bảng~\ref{tab:ch3-methods} so
-sánh hai phương pháp.
+Table~\ref{tab:ch3-approach} compares the two approaches against the needs of SumTalk.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \caption{So sánh Waterfall và Scrum cho dự án SumTalk}
-  \label{tab:ch3-methods}
+  \caption{Why SumTalk chose Scrum}
+  \label{tab:ch3-approach}
   \small
-  \begin{tabularx}{\linewidth}{@{}P{3.6cm}LL@{}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{2.45cm}LLL@{}}
     \toprule
-    \thead{Tiêu chí} & \thead{Waterfall} & \thead{Scrum} \\
+    \thead{Criterion} & \thead{Waterfall} & \thead{Agile Scrum} & \thead{Reason for SumTalk} \\
     \midrule
-    Yêu cầu thay đổi & Đắt, phải làm lại tài liệu & Rẻ, đưa vào sprint sau \\
-    Thấy sản phẩm chạy được & Cuối dự án & Mỗi sprint \\
-    Kiểm soát rủi ro kỹ thuật & Muộn & Sớm (POC, benchmark ở Sprint 1) \\
-    Kế hoạch, ngân sách cố định & Tốt & Theo velocity, bổ sung EVA \\
-    Báo cáo cho PO & Tốt & Tốt khi có bộ tài liệu quản lý 01--06 \\
+    Scope changes & Plan each phase against an agreed set of requirements. & Reorder the backlog during sprint planning.
+      & The team moved the translation story from Sprint~4 to Sprint~3 (CR-02). \\
+    Delivery & Review an integrated build in the testing phase. & Review a working increment each sprint.
+      & The team could review capture and transcription before adding summaries and translation. \\
+    Technical risk & Identify risks during design and verify integration during testing. & Try uncertain components early and refine the approach.
+      & Model experiments informed how the team approached summarization and translation (CR-01). \\
+    Progress tracking & Track progress against phase milestones. & Review work and results at sprint boundaries.
+      & Short milestones helped the part-time team track stories and blockers in Azure Boards. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Cách tiếp cận này thể hiện ở Sprint 1 làm prototype thử nghiệm (POC, benchmark model AI, mock-up giao diện), mỗi sprint phát
-hành một phiên bản từ v0.1 đến v0.5, sprint cố định thời gian với backlog xếp ưu tiên MoSCoW
-(Mục~\ref{sec:product-backlog}), và test được thiết kế từ acceptance criteria trước khi code theo DoR. Kế hoạch dự án đi
-theo các bước Step Wise: mục tiêu và bên liên quan ở Chương~\ref{chap:overview}, sản phẩm và hoạt động ở
-Mục~\ref{sec:schedule-release}, ước lượng, rủi ro và nguồn lực ở Mục~\ref{sec:estimation}--\ref{sec:risk-management}.
+For changes with scope or cost implications, the team used the Change Log. It records the addition of remote
+speech recognition (CR-05) and the AWS test deployment (CR-06).

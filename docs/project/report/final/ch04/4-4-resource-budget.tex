@@ -1,60 +1,138 @@
 % =============================================================================
 %  Chương 4 - Mục 4.4: Phân bổ nguồn lực và kế hoạch ngân sách
 %  Người viết: Bùi Đoàn Minh Nhật (Dev)
-%  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 6 & 7)
-%  Quy ước label: sec:ch4-..., tab:ch4-..., fig:ch4-...
 % =============================================================================
 \section{Phân bổ nguồn lực và kế hoạch ngân sách}
 \label{sec:resource-budget}
 
-\textbf{Kết luận:} ràng buộc chính là giờ rảnh của từng người chứ không phải số người. Giờ công dao động từ 28 đến 76
-giờ mỗi sprint, cao nhất ở Sprint 2. Chi phí nhân công thực tế là 26,2 triệu VND, vượt kế hoạch 0,9 triệu VND và nằm
-trong khoản dự phòng 3,13 triệu VND.
+Lịch trình ở Mục~\ref{sec:schedule-release} xác định thứ tự công việc. Khi phân
+bổ nguồn lực, nhóm cần kiểm tra ai có thể đảm nhận từng việc, còn bao nhiêu giờ
+trong sprint và việc điều chuyển có ảnh hưởng đến mốc phát hành hay không. Dự
+toán quy đổi giờ công và cộng chi phí vận hành thử nghiệm bản Web/PWA trên AWS.
 
-Nguồn lực gồm con người (4 Developer, BA, QC, PO, SM), máy móc (laptop có GPU để đo tốc độ phiên âm) và
-dịch vụ (AWS EC2, S3, Whisper và LLM API, Azure Boards, GitHub)~\cite{pmp}. Khi giao việc cho từng người, nhóm xét mức
-sẵn sàng (giờ rảnh mỗi tuần), tính găng (việc găng giao cho Developer) và rủi ro (review chéo, R14).
-Hình~\ref{fig:ch4-histogram} cộng giờ thực tế trên board (Bảng~\ref{tab:contribution}) theo nhóm vai trò.
+\subsection{Năng lực và phân công theo sprint}
 
-\begin{figure}[htbp]
+Trước khi chốt sprint, nhóm ước tính năng lực từ số giờ thành viên có thể dành
+cho dự án trong các ngày làm việc. Mức dành cho công việc là \(0{,}8\) lần số giờ
+đó, với \(20\%\) để dự phòng cho họp và gián đoạn. Năng lực cả nhóm là tổng năng
+lực từng thành viên.
+
+Bảng~\ref{tab:ch4-resource-assignment} tóm tắt người được giao user story.
+Giờ công được ghi theo người làm task, nên phần đóng góp của từng thành viên
+được đối chiếu riêng ở Bảng~\ref{tab:contribution}.
+
+\begin{table}[H]
+  \centering
+  \caption{Phân công user story theo sprint}
+  \label{tab:ch4-resource-assignment}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Q{1.7cm}L@{}}
+    \toprule
+    \thead{Sprint} & \thead{Người được giao và user story} \\
+    \midrule
+    1 & Điền (nền tảng kỹ thuật), Đăng (so sánh model AI), Khôi (yêu cầu và luồng giao diện) \\
+    2 & Điền (ghi âm, transcript trực tiếp), Hào (upload, tìm kiếm và xuất transcript), Khôi (transcript ngôn ngữ gốc) \\
+    3 & Đạt (dịch), Nhật (tóm tắt) \\
+    4 & Nhật (đăng nhập), Đạt (dịch trực tiếp), Hào (sửa transcript) \\
+    5 & Hào (việc cần làm). Hai story chia sẻ và sắp xếp cuộc họp phân công ở cấp task. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Khối lượng công việc và san tải}
+
+Mỗi sprint có khối lượng công việc khác nhau. Hình~\ref{fig:ch4-resource-hours}
+đặt giờ kế hoạch cạnh giờ đã ghi của từng sprint để làm rõ chênh lệch.
+Nhóm dùng kết quả so sánh để rà lại ước lượng và cân nhắc điều chuyển công
+việc khi cần giữ mốc phát hành.
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-        width=0.82\linewidth, height=6.2cm,
-        ybar stacked, bar width=0.75cm,
-        ymin=0, ymax=85,
-        symbolic x coords={S1,S2,S3,S4,S5}, xtick=data,
-        xticklabels={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
-        ylabel={Giờ thực tế},
-        legend style={at={(0.5,-0.18)},anchor=north,legend columns=3,font=\footnotesize,draw=none},
-        grid=major, xmajorgrids=false, grid style={gray!25},
-        tick label style={font=\small},
-        /pgf/number format/.cd, use comma, 1000 sep={.}]
-      \addplot[fill=primaryblue, draw=primaryblue] coordinates {(S1,21) (S2,42) (S3,34) (S4,29.5) (S5,29)};
-      \addlegendentry{Developer}
-      \addplot[fill=primaryblue!45, draw=primaryblue] coordinates {(S1,7) (S2,25) (S3,19.5) (S4,16) (S5,14)};
-      \addlegendentry{BA và QC}
-      \addplot[fill=gray!35, draw=chartgray] coordinates {(S1,0) (S2,9) (S3,11) (S4,5) (S5,0)};
-      \addlegendentry{PO và SM}
-      \node[font=\footnotesize,anchor=south] at (axis cs:S1,28) {28};
-      \node[font=\footnotesize,anchor=south] at (axis cs:S2,76) {76};
-      \node[font=\footnotesize,anchor=south] at (axis cs:S3,64.5) {64,5};
-      \node[font=\footnotesize,anchor=south] at (axis cs:S4,50.5) {50,5};
-      \node[font=\footnotesize,anchor=south] at (axis cs:S5,43) {43};
+      ybar, bar width=13pt, width=0.9\linewidth, height=5.8cm,
+      ymin=0, ymax=90, ylabel={Giờ công}, ytick={0,20,40,60,80},
+      symbolic x coords={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
+      xtick=data, enlarge x limits=0.12, ymajorgrids,
+      grid style={gray!25}, tick label style={font=\small},
+      legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\small},
+      nodes near coords, every node near coord/.append style={font=\scriptsize},
+      /pgf/number format/.cd, use comma, precision=1]
+      \addplot[fill=accentblue,draw=primaryblue]
+        coordinates {(Sprint 1,38) (Sprint 2,67) (Sprint 3,61) (Sprint 4,49) (Sprint 5,38)};
+      \addplot[fill=primaryblue,draw=primaryblue]
+        coordinates {(Sprint 1,28) (Sprint 2,76) (Sprint 3,64.5) (Sprint 4,50.5) (Sprint 5,43)};
+      \legend{Giờ kế hoạch,Giờ đã ghi}
     \end{axis}
   \end{tikzpicture}
-  \caption{Resource histogram: giờ thực tế theo nhóm vai trò và sprint}
-  \label{fig:ch4-histogram}
+  \caption{Biểu đồ phân bổ giờ công theo sprint}
+  \label{fig:ch4-resource-hours}
 \end{figure}
 
-Developer chiếm 155,5 giờ (59,4\%); tính theo ngày, Sprint 3 có tải cao nhất (khoảng 5,9 giờ/ngày cho cả nhóm). Trường
-Capacity trên board bằng 0 nên chưa so được tải với năng lực. Hai xung đột nguồn lực đã xảy ra: ở Sprint 1--2, BA và QC
-làm task phát triển nên không có task acceptance criteria và kiểm thử theo story (P2); ở Sprint 4, cùng các Developer
-vừa làm 23 SP trên board vừa làm 29 SP ngoài board, và cách gỡ duy nhất còn lại là dời story việc cần làm sang Sprint 5 (P6). Khi san
-tải, nhóm ưu tiên công việc găng (ghi âm, STT làm trước ở Sprint 2) và dời các công việc có dự trữ lớn như E (16 ngày)
-hoặc J (12 ngày) theo Bảng~\ref{tab:ch4-cpm}.
+Sprint 2 có khối lượng ghi nhận cao nhất, 76 giờ so với 67 giờ kế hoạch.
+Chênh lệch cho biết nên rà lại ước lượng và phân công. Để xác định một người
+có quá tải hay không, cần đối chiếu số giờ được giao với thời gian người đó
+thực sự có thể dành cho sprint.
 
-Ngân sách đề xuất là \textbf{34,43 triệu VND}: nhân công 25,3 triệu (253 giờ), hạ tầng và API 6,0 triệu cho 2 tháng thử
-nghiệm, dự phòng 10\% là 3,13 triệu. Chi phí nhân công thực tế 262 giờ, vượt 9 giờ và dùng
-khoảng 29\% khoản dự phòng; chi phí theo sprint ở Bảng~\ref{tab:cost-sprint}. Chi phí hạ tầng và API thực tế:
-\canDien[hoá đơn AWS và API đến 03/12/2026].
+Khi cần san tải, nhóm ưu tiên giữ chuỗi phiên âm live, streaming và triển
+khai AWS trên đường găng. Có thể dời công việc E (upload) hoặc J (xử lý
+transcript dài) trong giới hạn dự trữ lần lượt là 16 và 12 ngày làm việc, sau
+khi kiểm tra ảnh hưởng đến các việc phụ thuộc ở Bảng~\ref{tab:ch4-cpm}. Với
+phần tóm tắt và dịch, QC có thể chuẩn bị ca kiểm thử song song trong khi Dev
+hoàn tất API. Đây là các phương án điều phối khi phát sinh xung đột lịch.
+
+\subsection{Dự toán nhân công và chi phí vận hành}
+
+Nhân công được quy đổi theo đơn giá kế hoạch \(100.000\) VND/giờ.
+Bảng~\ref{tab:ch4-resource-cost} so sánh dự toán với chi phí nhân công quy đổi
+từ giờ đã ghi. Tổng của năm sprint là 262 giờ, cao hơn 9 giờ so với dự toán
+253 giờ. Phần chênh lệch tương đương \(0{,}90\) triệu VND.
+
+\begin{table}[H]
+  \centering
+  \caption{Đối chiếu dự toán và giờ công ghi nhận theo sprint}
+  \label{tab:ch4-resource-cost}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+    \toprule
+    \thead{Sprint} & \thead{Giờ kế hoạch} & \thead{Giờ đã ghi}
+      & \shortstack[r]{\thead{Dự toán}\\(triệu VND)} & \shortstack[r]{\thead{Quy đổi giờ đã ghi}\\(triệu VND)} \\
+    \midrule
+    1 & 38 & 28   & 3,80 & 2,80 \\
+    2 & 67 & 76   & 6,70 & 7,60 \\
+    3 & 61 & 64,5 & 6,10 & 6,45 \\
+    4 & 49 & 50,5 & 4,90 & 5,05 \\
+    5 & 38 & 43   & 3,80 & 4,30 \\
+    \midrule
+    \textbf{Tổng} & \textbf{253} & \textbf{262} & \textbf{25,30} & \textbf{26,20} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Dự toán vận hành thử gồm EC2, EBS, địa chỉ IPv4, S3 và API cho phiên âm, tóm
+tắt, dịch. Kịch bản tham chiếu dùng EC2 CPU 730 giờ/tháng và 100 giờ audio
+tính phí. Theo tỷ giá dự toán \(26.000\) VND/USD, phần AWS ước tính
+\(2.120.900\) VND/tháng, còn API ước tính \(234.000\) VND/tháng. Nhóm dự trù
+\(3.000.000\) VND/tháng để có dư địa khi giờ chạy hoặc lưu lượng thay đổi.
+
+\begin{table}[H]
+  \centering
+  \caption{Ngân sách đề xuất cho dự án Web/PWA}
+  \label{tab:ch4-web-budget}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Lr@{}}
+    \toprule
+    \thead{Khoản mục} & \thead{Dự toán (VND)} \\
+    \midrule
+    Nhân công (253 giờ) & 25.300.000 \\
+    AWS và API (2 tháng thử nghiệm) & 6.000.000 \\
+    Dự phòng (10\% của 31.300.000 VND) & 3.130.000 \\
+    \midrule
+    \textbf{Tổng ngân sách đề xuất} & \textbf{34.430.000} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Khoản AWS và API ở Bảng~\ref{tab:ch4-web-budget} là dự trù. Tổng chi phí thực
+tế chỉ có thể chốt sau khi đối chiếu hóa đơn AWS và nhà cung cấp API với số
+giờ công đã ghi nhận.

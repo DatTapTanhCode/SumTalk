@@ -3,45 +3,81 @@
 %  Người viết: Võ Hoàng Sơn (BA)
 %  Nguồn tham khảo: docs/project/report/02-software-requirements-specification.tex (Chương 3)
 %  Ghi chú: Bảng backlog chi tiết đầy đủ đặt ở Phụ lục A (app-a-product-backlog.tex).
+%  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
-\section{Tổng quan Product Backlog}
+\section{Product Backlog Overview}
 \label{sec:product-backlog}
 
-\textbf{Kết luận:} Product Backlog có 7 nhóm tính năng (epic) với tổng \textbf{134 SP đề xuất}~\cite{srs}. Sau khi
-loại ứng dụng desktop (8 SP), phạm vi bàn giao còn 6 nhóm, \textbf{126 SP}. Trên Azure Boards có 16 user story với
-102 SP đã vote.
+\textbf{The first priority was to capture a meeting, create a transcript, and let users review and export it.}
+Sprint~2 established this workflow. Sprint~3 added meeting summaries and transcript translation, both of which
+use the completed transcript. The final delivery scope covers the web application, its installable Progressive
+Web App (PWA), and the AWS deployment.
 
-Bảng~\ref{tab:ch2-epics} tổng hợp các nhóm tính năng theo story point đề xuất và độ ưu tiên MoSCoW: M (Must, bắt
-buộc), S (Should, nên có), C (Could), W (Won't, chưa làm ở phiên bản này).
+\needspace{.55\textheight}
+\subsection{Epics and representative stories}
 
-\begin{table}[htbp]
+Table~\ref{tab:ch2-epics} summarizes the six epics retained in the delivery scope. Epic and story codes follow the
+Software Requirements Specification (SRS).
+
+\begin{table}[H]
   \centering
-  \caption{Tổng hợp Product Backlog theo nhóm tính năng}
+  \caption{Epics and priorities in the final delivery scope}
   \label{tab:ch2-epics}
   \small
-  \begin{tabularx}{\linewidth}{@{}LQ{1.3cm}Q{1.8cm}Q{1.9cm}P{4.4cm}@{}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}P{.8cm}P{2.6cm}LP{2.25cm}Q{1.6cm}@{}}
     \toprule
-    \thead{Nhóm tính năng} & \thead{Story} & \thead{SP} & \thead{MoSCoW} & \thead{Trạng thái bàn giao} \\
+    \thead{ID} & \thead{Epic} & \thead{User capability} & \thead{Stories} & \thead{Priority} \\
     \midrule
-    Ghi lại cuộc họp & 3 & 34 & M & Done \\
-    Biên bản lời nói (transcript) & 4 & 34 & M & Done \\
-    Tóm tắt & 1 & 18 & M & Done \\
-    Dịch & 1 & 19 & M & Done \\
-    Ứng dụng desktop & 1 & 8 & S & Loại khỏi bàn giao ngày 01/12 \\
-    Phiên âm dùng chung cho máy cấu hình thấp & 2 & 13 & M, S & Done \\
-    Bản web trên đám mây & 1 & 8 & S & Done \\
-    \midrule
-    \textbf{Tổng (đề xuất / bàn giao)} & \textbf{13} & \textbf{134 / 126} & & \\
+    E1 & Meeting capture & Record in the browser, buffer audio during a network interruption, or upload an existing file.
+      & US1.1--US1.3 & M \\
+    E2 & Transcription & See live text, review the final transcript in the source language, search, and export it.
+      & US2.1--US2.3 & M \\
+    E3 & Summarization & Review key points, decisions, and action items from a meeting in the Summary tab. & 1 story & M \\
+    E4 & Translation & Read a completed transcript in Vietnamese or English alongside the original. & 1 story & M \\
+    E6 & Shared speech recognition & Route speech-to-text (STT) processing to a remote engine or a shared GPU server.
+      & US6.1, US6.2 & M, S \\
+    E7 & Web deployment & Access the test deployment over HTTPS, with audio and backups stored on AWS.
+      & US7.1 & S \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Bốn nhóm Must đầu tiên (105 SP) là phạm vi gốc; ba nhóm sau đến từ các yêu cầu thay đổi ở Sprint 4
-(Mục~\ref{sec:change-control}). Khi thu hẹp phạm vi để tập trung vào bản web, nhóm bỏ ứng dụng desktop, một hạng mục
-Should mà nhu cầu chính (ghi âm cuộc họp trực tuyến) đã có trên bản web. Cách làm này đúng với nguyên tắc MoSCoW:
-hạng mục Should hoặc Could bị cắt trước để bảo vệ hạng mục Must. Backlog tương lai gồm nhận diện người nói (S), tài
-khoản và phân quyền đầy đủ (S, bắt buộc trước khi thương mại hoá), dịch trực tiếp (C) và ứng dụng điện thoại riêng (C).
+The later web increments addressed access to the test deployment, read-only sharing, and
+meeting organization by name and tags. Appendix~\ref{app:backlog} gives the full story list, including
+the Azure Boards status and the delivery scope of items affected by changes.
 
-Story được viết theo tiêu chí INVEST: theo mẫu ``Là\ldots{} tôi muốn\ldots{} để\ldots'', dời được độc lập (story dịch
-được dời sang Sprint 3), story trên 13 điểm phải tách nhỏ, và tiêu chí chấp nhận được đánh số để QC viết test case.
-Danh sách đầy đủ ở Phụ lục~\ref{app:backlog}.
+\needspace{10\baselineskip}
+\subsection{MoSCoW prioritization}
+
+The SRS classifies recording, uploading, transcription, summarization, and translation as \textbf{Must Have (M)}.
+Within that group, the team delivered the input-to-transcript workflow first because the final transcript is
+the input to summarization and translation. \textbf{Should Have (S)} covers important extensions such as the
+shared GPU service in US6.2 and the hosted web test environment. \textbf{Could Have (C)} covers optional additions
+such as native mobile apps, which remain a future item. \textbf{Won't Have this time (W)} is used for items the team
+places outside a release, such as a commercial service-level commitment in the project charter.
+
+\needspace{.46\textheight}
+\subsection{Applying INVEST to a user story}
+
+The file upload story (\textbf{US1.3}) describes a user who already has a recording and wants to upload it to obtain a transcript.
+Table~\ref{tab:ch2-invest} applies the INVEST criteria to this story.
+
+\begin{table}[H]
+  \centering
+  \caption{INVEST review of the file upload story}
+  \label{tab:ch2-invest}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.25cm}L@{}}
+    \toprule
+    \thead{Criterion} & \thead{How US1.3 addresses it} \\
+    \midrule
+    Independent & The upload flow can be exercised with a sample file. Producing the transcript also requires the STT service. \\
+    Negotiable & The team can adjust the file picker and progress indicators while preserving the user's goal. \\
+    Valuable & Users can recover searchable text from a recording made outside SumTalk. \\
+    Estimable & The board assigns 5 story points. The work covers file checks, upload, and audio processing. \\
+    Small & The story covers one upload workflow. Summarization and translation are separate stories. \\
+    Testable & A valid file creates a meeting record. An unsupported or oversized file produces a clear error. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
