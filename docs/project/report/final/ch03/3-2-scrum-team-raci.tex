@@ -4,7 +4,59 @@
 %  Nguồn tham khảo: docs/project/report/03-project-management-plan.tex (Chương 7)
 %  Quy ước label: sec:ch3-..., tab:ch3-..., fig:ch3-...
 % =============================================================================
-\section{Cấu trúc nhóm Scrum, vai trò và ma trận RACI}
+\needspace{.54\textheight}
+\section{Scrum Team Structure, Roles, and RACI}
 \label{sec:scrum-team-raci}
 
-\canDien[Mục 3.2 (Sơn - BA): Mô tả cấu trúc nhóm Scrum 8 thành viên (PO, BA, SM, Class SM, QC, 3 Dev), trách nhiệm từng vai trò và bảng ma trận RACI cho các đầu việc chính]
+The Product Owner (PO) sets product priorities and accepts stories. The project Scrum Master (SM), who also
+serves as Project Manager (PM), coordinates sprint work. The eight team members and their main responsibilities
+are listed in Table~\ref{tab:ch3-roles}.
+
+\begin{table}[H]
+  \centering
+  \caption{SumTalk team roles and responsibilities}
+  \label{tab:ch3-roles}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{4cm}P{3.35cm}L@{}}
+    \toprule
+    \thead{Member} & \thead{Role} & \thead{Main responsibility} \\
+    \midrule
+    Nguyễn Phúc Điền & Product Owner & Prioritize the backlog and accept stories. \\
+    Trần Phan Đăng Khôi & Scrum Master / PM & Coordinate sprints, track progress, and help resolve blockers. \\
+    Võ Hoàng Sơn & Business Analyst (BA) & Clarify requirements, write acceptance criteria, and maintain traceability. \\
+    Trần Hải Đăng & Quality Control (QC) & Plan tests, track defects, and report results. \\
+    Nguyễn Anh Duy & Frontend Developer & Develop the web interface and user workflows. \\
+    Bùi Đoàn Minh Nhật & Backend / STT Developer & Develop APIs and the speech recognition workflow. \\
+    Châu Hùng Hào & AI Developer & Evaluate models and build summarization and translation. \\
+    Đỗ Thành Đạt & Class Scrum Master & Coordinate at class level and support development and deployment. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:ch3-raci} summarizes responsibilities for the main activities in the Project Management Plan
+(PMP). \textbf{R} performs the work, \textbf{A} is accountable for the outcome, \textbf{C} is consulted, and
+\textbf{I} is informed. Each row assigns one accountable role. Dev denotes the developer responsible for
+the relevant technical work.
+
+\begin{table}[H]
+  \centering
+  \caption{RACI matrix for the main project activities}
+  \label{tab:ch3-raci}
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabularx}{\linewidth}{@{}L*{6}{Q{1.1cm}}Q{1.55cm}@{}}
+    \toprule
+    \thead{Activity} & \thead{PO} & \thead{SM} & \thead{BA} & \thead{Dev} & \thead{QC}
+      & \thead{\shortstack{Class\\SM}} & \thead{Sponsor} \\
+    \midrule
+    Backlog and acceptance criteria & \textbf{A} & C & R & C & C & I & I \\
+    Sprint planning and estimation & C & \textbf{A/R} & R & R & R & I & I \\
+    Design, development, and integration & C & I & C & \textbf{A/R} & C & I & I \\
+    Testing and defect reporting & C & I & C & C & \textbf{A/R} & I & I \\
+    Demo and story acceptance & \textbf{A} & C & C & R & R & I & I \\
+    Progress, cost, and risk tracking & C & \textbf{A/R} & I & I & I & C & I \\
+    Change and improvement records & C & \textbf{A} & C & C & C & R & I \\
+    Final project acceptance & R & R & I & I & C & I & \textbf{A} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

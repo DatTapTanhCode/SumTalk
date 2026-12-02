@@ -6,7 +6,60 @@
 %           đã được khai báo sẵn trong final-report.tex.
 %  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
-\section{Yêu cầu phi chức năng và điểm nhấn UI/UX}
+\needspace{.58\textheight}
+\section{Non-Functional Requirements and UI/UX}
 \label{sec:nfr-uiux}
 
-\canDien[Mục 2.3 (Sơn - BA): Tóm tắt các yêu cầu phi chức năng chính (hiệu năng, độ chính xác STT/dịch, bảo mật, tin cậy, tương thích) và điểm nhấn thiết kế UI/UX giao diện v0.4 kèm ảnh chụp màn hình tiêu biểu]
+\subsection{Non-functional requirements}
+
+Table~\ref{tab:ch2-nfr} summarizes the requirements that shape the Web/PWA experience and its AWS deployment.
+Quantitative values are targets from the SRS.
+
+\begin{table}[H]
+  \centering
+  \caption{Selected non-functional requirements for the web release}
+  \label{tab:ch2-nfr}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.35cm}L@{}}
+    \toprule
+    \thead{Category} & \thead{Requirement} \\
+    \midrule
+    Performance & Target a live transcript delay of 3--5 seconds. On a GPU, process one hour of audio within 10 minutes. \\
+    Accuracy & Target a word error rate (WER) of at most 10\% for clear English audio and 15\% for Vietnamese.
+      Preserve the spoken language in at least 95\% of sentences in mixed English--Vietnamese meetings. Ground summaries in the transcript. \\
+    Capacity & Accept uploads up to 1\,GB and support meetings of at least 60 minutes in the recording, upload, and summarization workflows. \\
+    Security and privacy & Use HTTPS for the hosted web app. Store audio privately on S3 and use time-limited links for playback. \\
+    Reliability & Retain audio saved on the device during a connection loss and synchronize it after reconnection.
+      Show a clear completion or failure state for background summary and translation jobs. \\
+    Usability and compatibility & Support Chrome and Edge on computers and a responsive layout down to 360\,px.
+      Give users a clear next step when an error occurs. \\
+    Maintainability and deployment & Automate backend and web tests. Configure models, engines, and storage
+      through environment variables. Support repeatable web deployment with Docker Compose. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\needspace{.52\textheight}
+\subsection{UI/UX highlights}
+
+Users open \textbf{Record} for live capture or \textbf{Upload} for an existing file. The recording view places
+the timer, audio level, and pause and stop controls beside the live transcript. Upload progress appears under
+the controls (Figure~\ref{fig:ch2-record}).
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=.78\linewidth]{record-live.png}}
+  \caption{Recording controls and live transcript in the browser}
+  \label{fig:ch2-record}
+\end{figure}
+
+The meeting page supports keyword search, playback from a transcript line, and export. Summary and Translation
+are tabs on the same page (Figure~\ref{fig:ch2-transcript}). On phones, the layout becomes a single column and
+the navigation moves to the bottom of the screen.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=.78\linewidth]{meeting-transcript.png}}
+  \caption{Meeting review with timestamped transcript and audio playback}
+  \label{fig:ch2-transcript}
+\end{figure}
