@@ -1,11 +1,239 @@
 % =============================================================================
 %  Chương 2 - Mục 2.4: Kiến trúc hệ thống và công nghệ sử dụng
 %  Người viết: Nguyễn Anh Duy (Dev)
-%  Nguồn tham khảo: docs/ARCHITECTURE.md, docs/deploy/AWS-EC2-S3.md, README.md
-%  Ghi chú: Ảnh sơ đồ mới đặt tại final/figures/ (ví dụ ch02-architecture.png).
+%  Nguồn tham khảo: docs/ARCHITECTURE.md, docs/deploy/AWS-EC2-S3.md, README.md,
+%                   mã nguồn nhánh main (backend/app, frontend/src, deploy/)
+%  Phạm vi: chỉ Web/PWA + AWS (app desktop E5 đã rút khỏi phạm vi ngày 01/12/2026, PR #20).
 %  Quy ước label: sec:ch2-..., tab:ch2-..., fig:ch2-...
 % =============================================================================
 \section{Kiến trúc hệ thống và công nghệ sử dụng}
 \label{sec:architecture-techstack}
 
-\canDien[Mục 2.4 (Duy - Dev): Sơ đồ kiến trúc tổng thể (Frontend React/Vite PWA, Backend FastAPI, Shared STT Engine Whisper, LLM tóm tắt/dịch, SQLite/AWS EC2+S3), luồng xử lý live streaming và bảng công nghệ sử dụng]
+\textbf{Kết luận:} SumTalk là một ứng dụng web ba tầng gồm \textbf{trình duyệt (React PWA)}, \textbf{máy chủ
+FastAPI} có các worker chạy nền, và \textbf{các dịch vụ AI/lưu trữ thay thế được bằng cấu hình}. Ba quyết định
+kiến trúc chính là: (1) ghi âm theo kiểu \emph{offline-first}, lưu audio trên thiết bị trước khi gửi;
+(2) tách engine nhận dạng giọng nói (STT) và LLM thành giao diện chuẩn OpenAI, để đổi giữa chạy local và
+cloud mà không phải sửa code; (3) đóng gói toàn bộ thành một container chạy trên AWS EC2, lưu audio trên S3.
+Các quyết định này trả lời trực tiếp những rủi ro lớn nhất của dự án: mất dữ liệu ghi âm (R4), máy không có GPU
+(R2) và chi phí API (R6), xem Mục~\ref{sec:risk-management}.
+
+\subsection{Tổng quan kiến trúc}
+\label{subsec:ch2-arch-overview}
+
+Hình~\ref{fig:ch2-architecture} trình bày các thành phần chính và hướng dữ liệu đi giữa chúng. Toàn bộ giao
+tiếp từ trình duyệt đi qua HTTPS, vì trình duyệt chỉ cho phép dùng micro trên kết nối bảo mật.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      >={Stealth[length=2mm]},
+      box/.style={draw=primaryblue, fill=white, rounded corners=2pt, align=center,
+                  inner sep=3pt, minimum height=0.8cm},
+      ext/.style={box, fill=accentblue},
+      grp/.style={draw=chartgray, dashed, rounded corners=4pt, fill=accentblue!25},
+      grptitle/.style={font=\scriptsize\bfseries, text=titleblue, anchor=north west},
+      lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+    ]
+    % ---------- Nhóm nền ----------
+    \fill[grp] (0,0.45) rectangle (4.4,6.15);
+    \node[grptitle] at (0.05,6.15) {Trình duyệt -- React PWA};
+    \fill[grp] (5.0,0.45) rectangle (11.2,6.15);
+    \node[grptitle] at (5.05,6.15) {AWS EC2 -- Docker Compose};
+    \node[grptitle] at (11.95,6.15) {Dịch vụ bên ngoài};
+
+    % ---------- Trình duyệt ----------
+    \node[box, text width=3.8cm] (ui)   at (2.2,5.0) {Giao diện: Meetings, Record, Upload,\\Meeting, Login, Share};
+    \node[box, text width=3.8cm] (rec)  at (2.2,3.75) {Recorder: micro (+ âm thanh tab họp)\\AudioWorklet, PCM 16\,kHz, chunk 1\,s};
+    \node[box, text width=3.8cm] (idb)  at (2.2,2.55) {IndexedDB\\hàng đợi chunk offline};
+    \node[box, text width=3.8cm] (sync) at (2.2,1.35) {Sync engine + Uploader\\gửi theo thứ tự, phần 8\,MB, thử lại};
+    \draw[->] (rec) -- (idb);
+    \draw[->] (idb) -- (sync);
+
+    % ---------- Máy chủ ----------
+    \node[box, minimum height=4.6cm, text width=0.45cm] (caddy) at (5.55,3.2)
+      {\rotatebox{90}{Caddy -- HTTPS tự động}};
+    \node[box, text width=4.5cm] (api) at (8.65,5.0)
+      {FastAPI: REST \texttt{/api/*}, STT \texttt{/v1/*}\\đăng nhập (cookie HMAC), link chia sẻ};
+    \node[box, text width=1.25cm] (lw) at (7.05,3.55) {Live\\worker};
+    \node[box, text width=1.25cm] (bw) at (8.65,3.55) {Batch\\worker};
+    \node[box, text width=1.25cm] (aw) at (10.25,3.55) {AI\\worker};
+    \node[box, text width=2.85cm] (stt) at (7.85,1.95) {Engine STT (\texttt{STT\_PROVIDER})\\faster-whisper hoặc remote};
+    \node[box, text width=1.25cm] (db) at (10.25,1.95) {SQLite\\\texttt{/data}};
+
+    \draw[->] (ui.east) -- (caddy.west |- ui.east) node[lbl, midway, above=1pt] {HTTPS};
+    \draw[->] (sync.east) -- (caddy.west |- sync.east) node[lbl, midway, above=1pt] {PUT chunk};
+    \draw[->] (caddy.east |- api.west) -- (api.west);
+    \foreach \w in {lw,bw,aw} \draw[->] (\w.north |- api.south) -- (\w.north);
+    \draw[->] (lw.south) -- (lw.south |- stt.north);
+    \draw[->] (bw.south) -- (bw.south |- stt.north);
+    \draw[->] (aw.south) -- (db.north) node[lbl, midway, right=1pt] {kết quả};
+
+    % ---------- Dịch vụ ngoài ----------
+    \node[ext, text width=3.2cm] (s3)  at (13.8,5.0) {Amazon S3\\audio, sao lưu database};
+    \node[ext, text width=3.2cm] (llm) at (13.8,3.55) {LLM API chuẩn OpenAI\\\texttt{gpt-4o-mini} / Ollama};
+    \node[ext, text width=3.2cm] (wapi) at (13.8,1.95) {Whisper API\\Groq / OpenAI};
+
+    \draw[->] (api.east) -- (s3.west) node[lbl, midway, above=1pt] {boto3};
+    \draw[->] (aw.east) -- (llm.west) node[lbl, midway, above=1pt] {LLM};
+    \draw[->, dashed] (stt.south) -- ++(0,-0.75) -| (wapi.south)
+      node[lbl, pos=0.25, above=1pt] {\texttt{STT\_PROVIDER=remote}};
+  \end{tikzpicture}
+  \caption{Kiến trúc tổng thể của SumTalk bản Web/PWA triển khai trên AWS}
+  \label{fig:ch2-architecture}
+\end{figure}
+
+Vai trò của từng khối như sau:
+
+\begin{itemize}
+  \item \textbf{Trình duyệt (React PWA):} một code base dùng chung cho máy tính và điện thoại, cài được như
+        ứng dụng. Recorder trộn micro với âm thanh tab cuộc họp (Meet, Teams, Zoom) bằng Web Audio API, rồi dùng
+        AudioWorklet xuất đúng định dạng Whisper cần (PCM 16\,kHz, mono). Mỗi chunk 1 giây được ghi vào
+        IndexedDB \emph{trước} khi gửi. Mã cuộc họp (UUID) do trình duyệt tạo, nên có thể bắt đầu ghi khi chưa
+        có mạng và mọi request đều gửi lại an toàn (idempotent).
+  \item \textbf{Máy chủ FastAPI:} nhận chunk và file tải lên, lưu metadata vào SQLite, đưa việc vào hàng đợi cho
+        ba worker chạy nền. \emph{Live worker} phiên âm trong lúc ghi, \emph{batch worker} phiên âm lại toàn bộ
+        file với cấu hình chính xác hơn sau khi dừng ghi, \emph{AI worker} chạy tóm tắt và dịch. Tóm tắt và dịch
+        chạy ở luồng riêng, nên lỗi LLM không làm chạy lại phiên âm.
+  \item \textbf{Engine STT thay thế được:} \texttt{STT\_PROVIDER=local} chạy \texttt{faster-whisper} trên máy
+        chủ (GPU \texttt{large-v3-turbo}, CPU \texttt{small}). \texttt{STT\_PROVIDER=remote} gửi audio tới API chuẩn
+        OpenAI (Groq, OpenAI hoặc một máy chủ SumTalk có GPU qua \path{/v1/audio/transcriptions}). Silero VAD cắt
+        audio theo khoảng lặng thành các khối tối đa 30\,s, nên không gửi đoạn im lặng và mỗi khối được nhận
+        diện ngôn ngữ riêng.
+  \item \textbf{Lưu trữ:} SQLite cho dữ liệu cuộc họp. Audio đã xử lý xong được đẩy lên S3, và trình duyệt phát
+        lại qua \emph{presigned URL} có hạn dùng 3 giờ. Database được sao lưu lên S3 mỗi 6 giờ.
+\end{itemize}
+
+\subsection{Luồng ghi âm và phiên âm trực tiếp}
+\label{subsec:ch2-live-flow}
+
+Luồng ghi âm (US1.1, US1.2) và phiên âm trực tiếp là phần khó nhất về kỹ thuật, vì phải đồng thời giữ
+\textbf{độ trễ thấp} và \textbf{không mất audio} khi mạng chập chờn. Luồng xử lý gồm các bước sau:
+
+\begin{enumerate}
+  \item \textbf{Ghi và đệm:} Recorder tạo chunk PCM 1 giây và ghi vào IndexedDB. Sync engine gửi từng chunk
+        theo thứ tự (\texttt{PUT} \path{/api/meetings/{id}/chunks/{n}}) và chỉ xoá chunk khỏi IndexedDB khi máy chủ đã
+        xác nhận. Khi mất mạng, chunk nằm lại trên thiết bị. Sync engine thử lại khi có mạng, khi tab hiện lại
+        và mỗi 15 giây.
+  \item \textbf{Phiên âm cửa sổ trượt:} mỗi chunk mới đưa một job vào hàng đợi của live worker. Job phiên âm phần
+        audio từ điểm đã chốt gần nhất (cửa sổ 1--15\,s) với cấu hình nhanh (beam size 1, có mốc thời gian
+        từng từ).
+  \item \textbf{Chốt câu:} câu đã kết thúc được chốt ngay. Phần đang nói được trả về dưới dạng \emph{partial}
+        và hiển thị chữ nghiêng màu xám. Khi cửa sổ dài quá 8\,s mà người nói không dừng, chỉ những từ mà hai
+        lượt phiên âm liên tiếp cho kết quả giống nhau mới được chốt (thuật toán LocalAgreement-2). Ở mốc 15\,s,
+        mọi từ đã kết thúc đều được chốt, và không bao giờ cắt giữa một từ.
+  \item \textbf{Hiển thị:} trang ghi âm hỏi máy chủ mỗi 0,7\,s để lấy đoạn transcript mới (incremental, tham số
+        \texttt{after=}).
+  \item \textbf{Hoàn tất:} khi người dùng bấm \emph{Stop}, trình duyệt gửi
+        \texttt{POST} \path{/finalize} kèm số chunk. Nếu thiếu chunk, máy chủ trả mã 409 kèm danh sách chunk thiếu để
+        gửi bù. Batch worker ghép thành \texttt{audio.wav}, phiên âm lại toàn bộ với beam size 5 và thay bản
+        live bằng bản cuối, sau đó tự đưa vào hàng đợi tóm tắt.
+\end{enumerate}
+
+Đo trên máy phát triển (RTX 4050, \texttt{large-v3-turbo}): chữ mới hiện khoảng \textbf{1\,s} sau khi được nói,
+một câu hoàn chỉnh được chốt trung bình \textbf{1,9\,s} sau khi kết thúc (tối đa 2,3\,s), kể cả khi đi qua
+engine remote. Kết quả này tốt hơn mục tiêu NFR 3--5\,s ở Mục~\ref{sec:nfr-uiux}. Với file dài, máy chủ cắt
+audio thành các đoạn 300\,s tại khoảng lặng gần ranh giới và lưu transcript dần theo từng đoạn. Một file 11,6
+phút xong trong 57\,s trên GPU local và 18\,s qua engine remote (các khối gửi song song), tức một giờ họp mất
+khoảng 1,5--5 phút.
+
+\heading{Cuộc họp trộn tiếng Anh và tiếng Việt}
+
+Whisper giải mã mỗi cửa sổ 30\,s bằng một ngôn ngữ. Vì vậy, khi người dùng chọn ``Tự nhận diện'', SumTalk dùng
+Silero VAD tách audio thành từng câu nói. Ngôn ngữ được nhận diện theo nhóm khoảng 30\,s. Nếu độ tin cậy dưới
+90\%, hệ thống nhận diện lại từng câu dài từ 1\,s trở lên. Các câu liền nhau cùng ngôn ngữ được ghép thành một khối
+để phiên âm, nhờ đó mỗi câu giữ đúng \emph{ngôn ngữ gốc} thay vì bị dịch sang ngôn ngữ còn lại.
+
+\subsection{Tóm tắt và dịch bằng LLM}
+\label{subsec:ch2-ai-pipeline}
+
+Module \path{app/ai/} không phụ thuộc vào database hay hàng đợi. Module gọi mọi model qua một
+\texttt{LLMClient} chuẩn OpenAI, nên đổi giữa Ollama local (\texttt{gemma4:26b-a4b}) và cloud
+(\texttt{gpt-4o-mini}) chỉ bằng biến môi trường. Khi \texttt{AI\_MOCK=true}, client giả trả kết quả cố định để
+chạy test và CI mà không tốn token.
+
+\begin{itemize}
+  \item \textbf{Tóm tắt (E3):} tự chạy khi transcript cuối sẵn sàng. Transcript ngắn hơn 12.000 ký tự được tóm tắt
+        bằng một lần gọi. Transcript dài hơn được cắt tại ranh giới câu thành các phần chồng lên nhau 2 câu, tóm
+        tắt từng phần (\emph{map}) rồi gộp lại (\emph{reduce}). Kết quả là biên bản dạng JSON gồm tổng quan, ý
+        chính, quyết định, việc cần làm và câu hỏi mở.
+  \item \textbf{Dịch (E4):} dịch theo lô 20 câu, kèm 2 câu trước làm ngữ cảnh. Câu đã ở đúng ngôn ngữ đích được bỏ
+        qua, không gọi LLM. Mỗi lô được lưu cùng tiến độ, nên khi thử lại chỉ dịch phần còn thiếu.
+  \item \textbf{Độ tin cậy và chi phí:} mỗi lần gọi có timeout 120\,s và thử lại khi gặp lỗi 429/5xx. Mỗi job có
+        giới hạn 30 phút, nên không job nào treo ở trạng thái \emph{running}. Mỗi lần chạy lưu số token và chi phí
+        ước tính để theo dõi ngân sách (R6).
+\end{itemize}
+
+\subsection{Mô hình dữ liệu và triển khai trên AWS}
+\label{subsec:ch2-data-deploy}
+
+Dữ liệu được lưu trong 8 bảng SQLite, tạo bằng SQLAlchemy 2 khi khởi động. Bảng \path{meetings} giữ trạng
+thái, ngôn ngữ, tiến độ và số chunk của mỗi cuộc họp; bảng \path{segments} giữ từng câu, phân biệt bản live và
+bản final; bảng \path{uploads} theo dõi các phần của file đang tải lên. Ba bảng của Sprint 3 lưu kết quả AI:
+\path{summaries}, \path{translations} và \path{segment_translations}. Sprint 5 thêm bảng \path{meeting_tags}
+(\#115) và \path{meeting_shares} (\#114). Trạng thái cuộc họp đi theo chuỗi
+\emph{recording/uploading $\rightarrow$ queued $\rightarrow$ processing $\rightarrow$ transcribing $\rightarrow$
+done}, có nhánh \emph{failed} và cho phép phiên âm lại.
+
+Bản web được triển khai trên AWS theo hướng dẫn \path{docs/deploy/AWS-EC2-S3.md}:
+
+\begin{itemize}
+  \item \textbf{Đóng gói:} một \texttt{Dockerfile} hai giai đoạn (Node 22 build giao diện, Python 3.13 chạy
+        FastAPI và phục vụ luôn bản build web). Docker Compose chạy hai container: \texttt{app} và \texttt{caddy}.
+  \item \textbf{Mạng và bảo mật:} Caddy tự lấy và gia hạn chứng chỉ HTTPS (Let's Encrypt). Ứng dụng có trang đăng
+        nhập riêng với mật khẩu bcrypt và cookie phiên ký HMAC (\#73), giới hạn 5 lần sai trong 5 phút. Link chia
+        sẻ \path{/share/:token} mở cho khách chỉ đọc. Security group chỉ mở cổng 80/443 công khai, còn SSH chỉ mở cho
+        IP của nhóm.
+  \item \textbf{Lưu trữ:} bucket S3 chặn toàn bộ truy cập công khai. EC2 lấy quyền qua IAM role, nên không lưu
+        access key trong máy.
+  \item \textbf{Hai cấu hình:} (A) \texttt{t3.large} CPU kết hợp Whisper API của Groq, khoảng 75--80\,USD/tháng nếu
+        chạy liên tục, là cấu hình nhóm dùng để test và demo; (B) \texttt{g4dn.xlarge} GPU T4 tự chạy Whisper,
+        khoảng 530\,USD/tháng, chỉ bật khi cần.
+\end{itemize}
+
+\subsection{Công nghệ sử dụng}
+\label{subsec:ch2-techstack}
+
+Bảng~\ref{tab:ch2-techstack} tổng hợp công nghệ theo từng tầng và lý do chọn. Phiên bản lấy từ
+\path{frontend/package.json}, \path{backend/requirements*.txt} và \path{Dockerfile} trên nhánh
+\texttt{main}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Công nghệ sử dụng theo từng tầng của SumTalk}
+  \label{tab:ch2-techstack}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{2.4cm}P{4.6cm}L@{}}
+    \toprule
+    \thead{Tầng} & \thead{Công nghệ} & \thead{Lý do chọn} \\
+    \midrule
+    Giao diện web & React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7
+      & Phổ biến, nhóm quen, build nhanh; một code base cho máy tính và điện thoại \\
+    Ghi âm & \texttt{getUserMedia}, \texttt{getDisplayMedia}, Web Audio API, AudioWorklet
+      & Có sẵn trên mọi trình duyệt hiện đại; xuất đúng định dạng Whisper, mỗi chunk dùng độc lập được \\
+    Offline & IndexedDB (\texttt{idb}), Service Worker, Wake Lock
+      & Audio nằm trên thiết bị trước khi gửi; giao diện mở được khi mất mạng (R4) \\
+    \midrule
+    API & Python 3.13, FastAPI, Uvicorn, Pydantic Settings
+      & Hệ sinh thái AI/giọng nói mạnh nhất; endpoint có kiểu và tài liệu OpenAPI tự sinh tại \path{/docs} \\
+    Dữ liệu & SQLAlchemy 2, SQLite
+      & Không cần máy chủ database riêng, đủ cho một máy; đổi sang PostgreSQL dễ \\
+    Xử lý audio & PyAV (thư viện FFmpeg)
+      & Chuyển mọi định dạng audio/video về WAV 16\,kHz mà không cài FFmpeg riêng \\
+    \midrule
+    Nhận dạng giọng nói & \texttt{faster-whisper} (Whisper trên CTranslate2), Silero VAD; Groq/OpenAI Whisper API
+      & Miễn phí, 99 ngôn ngữ gồm tiếng Việt, nhanh gấp khoảng 4 lần bản gốc; bản API dùng khi không có GPU (R2) \\
+    Tóm tắt, dịch & LLM chuẩn OpenAI: \texttt{gpt-4o-mini}, Ollama \texttt{gemma4:26b-a4b}
+      & Chọn sau benchmark Sprint 1--2; đổi model bằng cấu hình, có chế độ mock cho test \\
+    \midrule
+    Triển khai & Docker, Docker Compose, Caddy 2.10, AWS EC2, S3, IAM
+      & Một lệnh để chạy; HTTPS tự động (bắt buộc cho micro); audio lưu bền trên S3 \\
+    Kiểm thử & pytest, Playwright, ruff, moto (S3 giả)
+      & Test API, E2E trình duyệt và lưu trữ S3 mà không cần tài khoản AWS thật \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Điểm chung của các lựa chọn trên là \textbf{mỗi thành phần tốn kém hoặc rủi ro đều có phương án thay thế bằng
+cấu hình}: STT chạy local hoặc remote, LLM chạy local hoặc cloud hoặc mock, lưu trữ trên ổ đĩa hoặc S3. Nhờ vậy,
+nhóm phát triển và kiểm thử được trên laptop không có GPU, rồi triển khai lên AWS mà không phải viết lại phần nào.

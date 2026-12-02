@@ -2,68 +2,112 @@
 %  Chương 5 - Mục 5.4: Phân tích giá trị thu được (Earned Value Analysis)
 %  Người viết: Nguyễn Anh Duy (Dev)
 %  Nguồn tham khảo: docs/project/report/05-monitoring-and-control-report.tex (Chương 3),
-%                   docs/project/report/06-project-closure-report.tex
-%  Ghi chú: Tính lại theo quy tắc EV của tài liệu 05 với số liệu board 30/11/2026
-%           (giờ: sm-ch5.tex; SP: tab:sp-summary). Bảng EVA "số tham chiếu" trong tài liệu 05
-%           dùng số liệu cũ nên không chép sang.
+%                   docs/project/report/06-project-closure-report.tex,
+%                   final/ch04/4-4-resource-budget.tex (BAC, giờ kế hoạch theo sprint),
+%                   final/sm-ch5.tex (SP, giờ thực tế), Azure Boards (đối chiếu 02/12/2026)
 %  Quy ước label: sec:eva, tab:ch5-eva-..., fig:ch5-eva-..., eq:ch5-...
 % =============================================================================
 \section{Phân tích giá trị thu được (Earned Value Analysis)}
 \label{sec:eva}
 
-\textbf{Kết luận:} tại mốc M4 (hết Sprint 4), dự án đúng tiến độ và gần đúng ngân sách (\textbf{SPI 1,00; CPI 0,99}).
-Hết Sprint 5, CPI giảm còn \textbf{0,87} và SPI còn \textbf{0,90} vì hai story chia sẻ và sắp xếp cuộc họp (10 SP) chưa được nghiệm thu
-dù chỉ còn 2 giờ việc. Khi hai story này được nghiệm thu, CPI lên 0,97 và SPI về 1,00.
+\textbf{Kết luận:} hết Sprint 4 (mốc M4), dự án đi đúng kế hoạch với \textbf{CPI 0,99} và \textbf{SPI 1,00}. Hết
+Sprint 5, hai chỉ số giảm còn \textbf{CPI 0,87} và \textbf{SPI 0,90}, thấp hơn ngưỡng hành động 0,9. Nguyên nhân
+chính \emph{không phải} vượt chi phí khi phát triển, mà là 10 SP của hai story chia sẻ và sắp xếp cuộc họp đã hoàn
+thành phần mã nhưng còn kẹt ở bước Testing nên chưa được tính giá trị. Chi phí thực tế 26,20 triệu VND vượt BAC
+25,30 triệu khoảng \textbf{3,6\%} (dùng khoảng 29\% khoản dự phòng 3,13 triệu VND). Khi hai story này được nghiệm
+thu, SPI trở về \textbf{1,00} và CPI đạt khoảng \textbf{0,97} (hoặc \textbf{0,96} nếu tính thêm 2 giờ kiểm thử còn
+lại).
 
-Theo tài liệu 05~\cite{mcr}, BAC = 253 giờ kế hoạch $\times$ 100.000 VND = 25,30 triệu VND; PV và AC là giờ kế hoạch và
-giờ thực tế luỹ kế (Bảng~\ref{tab:cost-sprint}; giờ kế hoạch Sprint 1 là 38 giờ theo tài liệu 03); EV = BAC $\times$ SP
-Done luỹ kế / 102 SP. Đây là quy ước 0/100: story chỉ được tính khi đạt DoD, nên tránh được hội chứng ``xong 99\%''.
-\begin{equation}
-  \label{eq:ch5-eva}
-  \mathrm{CV} = \mathrm{EV} - \mathrm{AC}, \quad \mathrm{SV} = \mathrm{EV} - \mathrm{PV}, \quad
-  \mathrm{CPI} = \frac{\mathrm{EV}}{\mathrm{AC}}, \quad \mathrm{SPI} = \frac{\mathrm{EV}}{\mathrm{PV}}, \quad
-  \mathrm{EAC} = \frac{\mathrm{BAC}}{\mathrm{CPI}}
-\end{equation}
-Bảng~\ref{tab:ch5-eva} và Hình~\ref{fig:ch5-eva-scurve} trình bày các giá trị luỹ kế đến hết mỗi sprint.
+\subsection{Phương pháp và dữ liệu đầu vào}
+\label{subsec:ch5-eva-method}
+
+Các đại lượng và công thức theo hướng dẫn PMBOK~\cite{mcr}. Để số liệu khớp với các mục khác của báo cáo, mọi đầu vào
+được lấy từ cùng một nguồn với Mục~\ref{sec:resource-budget} và Mục~\ref{sec:devops-analysis}, như trong
+Bảng~\ref{tab:ch5-eva-inputs}. Đơn giá nhân công là 100.000 VND/giờ. Dự án áp dụng quy ước 0/100 cho EV: story chỉ
+được ghi nhận giá trị khi đạt Definition of Done, tránh hội chứng ``xong 99\%''.
 
 \begin{table}[htbp]
   \centering
-  \caption{EVA luỹ kế theo sprint (triệu VND)}
-  \label{tab:ch5-eva}
+  \caption{Đầu vào của phân tích EVA}
+  \label{tab:ch5-eva-inputs}
   \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{@{}LQ{1.1cm}Q{1.1cm}Q{1.3cm}rrQ{0.9cm}Q{0.9cm}Q{1.1cm}Q{1.3cm}@{}}
+  \begin{tabularx}{\linewidth}{@{}Q{1.2cm}P{3.6cm}L@{}}
     \toprule
-    \thead{Hết sprint} & \thead{PV} & \thead{AC} & \thead{SP Done} & \thead{EV} & \thead{CV} & \thead{CPI}
-      & \thead{SPI} & \thead{EAC} & \thead{RAG} \\
+    \thead{Ký hiệu} & \thead{Ý nghĩa} & \thead{Cách lấy trong dự án} \\
     \midrule
-    Sprint 1 & 3,80 & 2,80 & 19 & 4,71 & $+1{,}91$ & 1,68 & 1,24 & 15,03 & Xanh \\
-    Sprint 2 & 10,50 & 10,40 & 53 & 13,15 & $+2{,}75$ & 1,26 & 1,25 & 20,02 & Xanh \\
-    Sprint 3 & 16,60 & 16,85 & 69 & 17,11 & $+0{,}26$ & 1,02 & 1,03 & 24,91 & Xanh \\
-    Sprint 4 & 21,50 & 21,90 & 87 & 21,58 & $-0{,}32$ & 0,99 & 1,00 & 25,68 & Vàng \\
-    Sprint 5 & 25,30 & 26,20 & 92 & 22,82 & $-3{,}38$ & \textbf{0,87} & \textbf{0,90} & 29,05 & Vàng \\
+    BAC & Ngân sách khi hoàn thành & 253 giờ kế hoạch của năm sprint $\times$ 100.000 = \textbf{25,30 triệu VND}
+      (Bảng~\ref{tab:ch4-resource-cost}) \\
+    PV & Giá trị kế hoạch & Giờ kế hoạch luỹ kế đến hết sprint (38, 67, 61, 49, 38 giờ) $\times$ 100.000 \\
+    EV & Giá trị thu được & BAC $\times$ SP Done luỹ kế / 102 SP trên board; quy ước 0/100 (chỉ tính story Done) \\
+    AC & Chi phí thực tế & Completed Work luỹ kế trên Azure Boards (28; 76; 64,5; 50,5; 43 giờ) $\times$ 100.000 \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+Từ bốn đại lượng trên, các chênh lệch, chỉ số hiệu quả và dự báo được tính như sau:
+\begin{gather}
+  \label{eq:ch5-eva-index}
+  \mathrm{CV} = \mathrm{EV} - \mathrm{AC}, \qquad \mathrm{SV} = \mathrm{EV} - \mathrm{PV}, \qquad
+  \mathrm{CPI} = \frac{\mathrm{EV}}{\mathrm{AC}}, \qquad \mathrm{SPI} = \frac{\mathrm{EV}}{\mathrm{PV}} \\
+  \label{eq:ch5-eva-forecast}
+  \mathrm{EAC} = \frac{\mathrm{BAC}}{\mathrm{CPI}}, \qquad \mathrm{VAC} = \mathrm{BAC} - \mathrm{EAC}
+\end{gather}
+
+CPI và SPI lớn hơn 1 nghĩa là tốn ít hơn hoặc nhanh hơn kế hoạch. Theo kế hoạch chi phí~\cite{pmp}, khi một trong
+hai chỉ số xuống dưới \textbf{0,9}, Project Manager và Scrum Master phải trao đổi với Product Owner để chọn hành
+động khắc phục. Số SP Done luỹ kế sau mỗi sprint là 19, 53, 69, 87 và 92 (Mục~\ref{sec:sp-summary}). Giờ thực tế
+được đối chiếu lại trực tiếp trên Azure Boards ngày 02/12/2026 và khớp với bản xuất ngày
+30/11~\cite{azureboards-snapshot}.
+
+\subsection{Kết quả EVA theo sprint}
+\label{subsec:ch5-eva-results}
+
+Bảng~\ref{tab:ch5-eva-track} ghi các giá trị luỹ kế và trạng thái RAG đến hết mỗi sprint. Các ô có chỉ số dưới
+ngưỡng hành động 0,9 được in đậm.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Theo dõi EVA luỹ kế theo sprint (triệu VND)}
+  \label{tab:ch5-eva-track}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}LQ{1.05cm}Q{1.05cm}Q{1.05cm}rrQ{0.9cm}Q{0.9cm}Q{1.05cm}Q{1.15cm}@{}}
+    \toprule
+    \thead{Hết sprint} & \thead{PV} & \thead{EV} & \thead{AC} & \thead{CV} & \thead{SV} & \thead{CPI} & \thead{SPI}
+      & \thead{EAC} & \thead{RAG} \\
+    \midrule
+    Sprint 1 & 3,80 & 4,71 & 2,80 & $+1{,}91$ & $+0{,}91$ & 1,68 & 1,24 & 15,03 & Xanh \\
+    Sprint 2 & 10,50 & 13,15 & 10,40 & $+2{,}75$ & $+2{,}65$ & 1,26 & 1,25 & 20,02 & Xanh \\
+    Sprint 3 & 16,60 & 17,11 & 16,85 & $+0{,}26$ & $+0{,}51$ & 1,02 & 1,03 & 24,91 & Xanh \\
+    Sprint 4 & 21,50 & 21,58 & 21,90 & $-0{,}32$ & $+0{,}08$ & 0,99 & 1,00 & 25,68 & Vàng \\
+    Sprint 5 & 25,30 & 22,82 & 26,20 & $-3{,}38$ & $-2{,}48$ & \textbf{0,87} & \textbf{0,90} & 29,05 & Vàng \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Hình~\ref{fig:ch5-eva-scurve} vẽ ba đường luỹ kế cùng mốc ngân sách BAC. Khoảng cách giữa EV và AC là chênh lệch
+chi phí (CV), còn khoảng cách giữa EV và PV là chênh lệch tiến độ (SV).
 
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-        width=0.85\linewidth, height=6.2cm,
-        xmin=0.7, xmax=5.3, ymin=0, ymax=28,
-        xtick={1,...,5}, xticklabels={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
+        width=0.88\linewidth, height=6.8cm,
+        xmin=0.7, xmax=5.3, ymin=0, ymax=30,
+        xtick={1,2,3,4,5}, xticklabels={Sprint 1,Sprint 2,Sprint 3,Sprint 4,Sprint 5},
         ylabel={Triệu VND (luỹ kế)},
         grid=major, grid style={gray!25},
         legend pos=north west, legend cell align=left,
         legend style={font=\small,draw=gray!40},
         tick label style={font=\small},
         /pgf/number format/.cd, use comma, 1000 sep={.}]
-      \addplot[thick, primaryblue, dashed, mark=square*] coordinates {(1,3.80) (2,10.50) (3,16.60) (4,21.50) (5,25.30)};
-      \addlegendentry{PV -- chi phí kế hoạch}
-      \addplot[thick, chartgray, mark=*] coordinates {(1,4.71) (2,13.15) (3,17.11) (4,21.58) (5,22.82)};
+      \addplot[thin, chartgray, densely dotted, forget plot] coordinates {(0.7,25.3) (5.3,25.3)};
+      \node[font=\scriptsize, text=chartgray, anchor=south east] at (axis cs:5.25,25.3) {BAC = 25,30};
+      \addplot[thick, primaryblue, dashed, mark=square*] coordinates {(1,3.8) (2,10.5) (3,16.6) (4,21.5) (5,25.3)};
+      \addlegendentry{PV -- giá trị kế hoạch}
+      \addplot[thick, black!70, mark=*] coordinates {(1,4.71) (2,13.15) (3,17.11) (4,21.58) (5,22.82)};
       \addlegendentry{EV -- giá trị thu được}
-      \addplot[thick, todored, mark=triangle*] coordinates {(1,2.80) (2,10.40) (3,16.85) (4,21.90) (5,26.20)};
+      \addplot[thick, todored, mark=triangle*] coordinates {(1,2.8) (2,10.4) (3,16.85) (4,21.9) (5,26.2)};
       \addlegendentry{AC -- chi phí thực tế}
     \end{axis}
   \end{tikzpicture}
@@ -71,11 +115,86 @@ Bảng~\ref{tab:ch5-eva} và Hình~\ref{fig:ch5-eva-scurve} trình bày các gi�
   \label{fig:ch5-eva-scurve}
 \end{figure}
 
-Chỉ số lớn hơn 1 ở Sprint 1--2 chủ yếu do EV chia theo điểm còn PV chia theo giờ (Sprint 1 có 19 SP cho 38 giờ kế
-hoạch), không có nghĩa là nhóm làm nhanh hơn kế hoạch. Tài liệu 06~\cite{pcr} tính riêng Sprint 2--4 với giả định sprint
-đã đóng thì EV bằng BAC, ra CPI 0,93 (Mục~\ref{sec:planned-vs-actual}). Hết Sprint 5, CPI dưới ngưỡng hành động 0,9 nên
-PM phải báo PO~\cite{pmp}; RAG chuyển Vàng (lệch nhưng khắc phục được) từ Sprint 4, khi story việc cần làm phải chuyển tiếp.
-Công thức BAC/CPI dự báo 29,05 triệu VND, nhưng vì các task còn mở chỉ còn 2 giờ, dự báo từ dưới lên
-($\mathrm{AC} + \mathrm{ETC} = 26{,}20 + 0{,}20 = 26{,}40$ triệu) sát hơn và vẫn nằm trong dự phòng. Để về đúng kế hoạch
-trước nghiệm thu 03/12, chỉ cần chuyển các task của hai story này sang Done và để PO nghiệm thu; nếu ba story của
-Sprint 4 chưa có bằng chứng (P7), CPI chỉ còn 0,70.
+\subsection{Diễn giải}
+\label{subsec:ch5-eva-interpret}
+
+Đường EVA chia thành ba giai đoạn rõ rệt:
+
+\begin{itemize}
+  \item \textbf{Sprint 1--2: chỉ số cao bất thường} (CPI 1,68 rồi 1,26). Các con số này không có nghĩa là nhóm làm
+        nhanh hay rẻ hơn kế hoạch. Sprint 1 không có giờ ước lượng, và ba task không ghi giờ thực tế (thiếu khoảng
+        5,5 giờ so với bảng kế hoạch chi tiết), nên AC bị thấp. Đồng thời, EV chia theo điểm còn PV chia theo giờ,
+        trong khi các story đầu dự án có chi phí mỗi SP thấp (1,47 giờ/SP ở Sprint 1 so với 4,03 giờ/SP ở Sprint 3),
+        nên EV tăng nhanh hơn chi phí thật.
+  \item \textbf{Sprint 3--4: hội tụ về kế hoạch.} Hai story tóm tắt và dịch là những story tốn nhiều giờ nhất dự án,
+        nên phần ``dư'' của Sprint 1--2 được dùng hết. Hết Sprint 4 (mốc M4, 12/11), CPI 0,99 và SPI 1,00: dự án đúng
+        ngân sách và đúng tiến độ; trạng thái RAG chuyển Vàng (lệch nhưng khắc phục được) vì story việc cần làm phải
+        chuyển tiếp sang Sprint 5.
+  \item \textbf{Sprint 5: hai chỉ số xuống dưới 0,9.} Sprint 5 tiêu 43 giờ (dự kiến 38) nhưng chỉ đóng 5/15 SP. Hai
+        story chia sẻ và sắp xếp cuộc họp (10 SP) đã được ghép vào nhánh chính nhưng còn ở bước Testing và Ready for
+        Release, với tổng Remaining Work chỉ 2 giờ. EV không tăng vì quy ước 0/100 chỉ tính story đạt DoD.
+\end{itemize}
+
+\heading{Dự báo chi phí khi hoàn thành}
+
+Theo công thức~\eqref{eq:ch5-eva-forecast}, EAC $= 25{,}30 / 0{,}87 \approx 29{,}05$ triệu VND. Công thức này giả
+định phần việc còn lại tốn chi phí theo hiệu suất hiện tại. Giả định đó không đúng ở đây, vì phần còn lại chỉ là
+kiểm thử và nghiệm thu với Remaining Work trên board là 2 giờ. Dự báo từ dưới lên sát thực tế hơn:
+\begin{gather}
+  \label{eq:ch5-eac-bottomup}
+  \mathrm{EAC}_{\text{thực tế}} = \mathrm{AC} + \text{ETC} = 26{,}20 + 0{,}20 = 26{,}40~\text{triệu VND}, \\
+  \mathrm{VAC} = \mathrm{BAC} - \mathrm{EAC}_{\text{thực tế}} = 25{,}30 - 26{,}40 = -1{,}10~\text{triệu VND}. \notag
+\end{gather}
+Khoản vượt 1,10 triệu VND chiếm khoảng 35\% dự phòng 3,13 triệu VND (Bảng~\ref{tab:ch4-web-budget}), vẫn nằm trong
+dự phòng. Khi hai story Sprint 5 đóng trước ngày nghiệm thu 03/12, EV bằng BAC, SPI về 1,00 và CPI đạt
+$25{,}30 / 26{,}20 \approx 0{,}97$ (hoặc $25{,}30 / 26{,}40 \approx 0{,}96$ nếu tính thêm 2 giờ hoàn tất).
+
+\heading{Đối chiếu với cách tính theo giờ}
+
+Báo cáo đóng dự án~\cite{pcr} và Mục~\ref{sec:planned-vs-actual} tính CPI theo giờ cho các sprint đã đóng, với EV
+bằng giờ kế hoạch của sprint hoàn thành trọn vẹn. Bảng~\ref{tab:ch5-eva-hours} cho thấy hai cách tính cùng một kết
+luận: Sprint 2--4 có \textbf{CPI 0,93}, tức vượt 14 giờ (1,40 triệu VND) so với 177 giờ kế hoạch. Sprint 2 vượt
+nhiều nhất, chủ yếu ở các task dựng dịch vụ speech-to-text (8 giờ so với 5 giờ ước lượng) và đo độ trễ live (8 giờ
+so với 6 giờ).
+
+\begin{table}[htbp]
+  \centering
+  \caption{CPI theo giờ cho từng sprint (giờ)}
+  \label{tab:ch5-eva-hours}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l*{4}{>{\raggedleft\arraybackslash}X}L@{}}
+    \toprule
+    \thead{Sprint} & \thead{Kế hoạch} & \thead{Thực tế} & \thead{Chênh lệch} & \thead{CPI} & \thead{Ghi chú} \\
+    \midrule
+    Sprint 2 & 67 & 76 & $+$9 & \textbf{0,88} & Dưới ngưỡng 0,9 \\
+    Sprint 3 & 61 & 64,5 & $+$3,5 & 0,95 & \\
+    Sprint 4 & 49 & 50,5 & $+$1,5 & 0,97 & \\
+    \midrule
+    Sprint 2--4 & 177 & 191 & $+$14 & 0,93 & Khớp Mục~\ref{sec:planned-vs-actual} \\
+    Sprint 5 & 38 & 43 & $+$5 & -- & Chưa đóng, chưa tính EV \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Xu hướng ở Bảng~\ref{tab:ch5-eva-hours} là tích cực: CPI từng sprint tăng dần từ 0,88 lên 0,97, cho thấy nhóm ước
+lượng sát hơn qua mỗi sprint. Tuy vậy, khi Sprint 2 xuống dưới ngưỡng 0,9, không có hành động khắc phục nào được ghi
+lại vì chỉ số chưa được tính trong lúc dự án đang chạy.
+
+\heading{Hạn chế của số liệu}
+
+\begin{itemize}
+  \item \textbf{AC thiếu phần việc ngoài board:} bốn yêu cầu thay đổi CR-03 đến CR-06 (29 SP, khoảng 68 giờ quy đổi)
+        không có task trên board (Mục~\ref{sec:change-control}). Nếu tính phần này, CPI thật thấp hơn đáng kể.
+        Tương tự, EV không gồm 29 SP đó, nên kết luận ``đúng kế hoạch đến Sprint 4'' chỉ đúng với phạm vi trên board.
+  \item \textbf{Rủi ro về bằng chứng Done của Sprint 4 (P7):} nếu ba story đăng nhập, dịch trực tiếp và sửa
+        transcript (18 SP) không chứng minh được bằng sản phẩm (Mục~\ref{sec:change-control}), tổng SP Done chỉ còn
+        74/102 và CPI giảm xuống \textbf{0,70}.
+  \item \textbf{SP không có cùng giá trị:} EV giả định mỗi SP đáng giá như nhau, trong khi chi phí thực tế mỗi SP dao
+        động từ 1,47 đến 4,03 giờ. Đây là lý do CPI của Sprint 1--2 bị phóng đại.
+  \item \textbf{Sprint 1 không có ước lượng} trên board: giờ kế hoạch 38 giờ lấy từ dự toán, không phải từ
+        Original Estimate.
+\end{itemize}
+
+\textbf{Bài học:} EVA chỉ hữu ích khi được tính \emph{trong lúc} sprint đang chạy. Nhóm nên nhập Original Estimate
+khi lập sprint, đưa mọi thay đổi phạm vi vào board, và tính CPI, SPI ở mỗi Sprint Review. Khi đó, mức CPI 0,88 của
+Sprint 2 đã có thể được phát hiện và xử lý ngay ở Sprint 3.

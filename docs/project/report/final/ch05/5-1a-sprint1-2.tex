@@ -3,11 +3,134 @@
 %  Người viết: Nguyễn Anh Duy (Dev)
 %  Lưu ý: Tiêu đề \section{Tóm tắt thực thi theo từng sprint} nằm ở final-report.tex;
 %         file này chỉ chứa \subsection Sprint 1 và Sprint 2.
-%  Nguồn tham khảo: docs/project/report/05-monitoring-and-control-report.tex (Chương 2),
-%                   docs/project/data/azure-devops-2026-11-30.tsv
+%  Nguồn tham khảo: docs/project/report/05-monitoring-and-control-report.tex (Chương 2, Mục lưu trữ biên bản),
+%                   docs/project/data/azure-devops-2026-11-30.tsv,
+%                   Azure Boards (Sprint Backlog, Analytics) đối chiếu và chụp lại ngày 02/12/2026,
+%                   lịch sử git của repo
+%  Ảnh: final/figures/ch05-s1-board.png, final/figures/ch05-s2-burndown.png
 %  Quy ước label: subsec:sprint1-2, tab:ch5-s12-..., fig:ch5-s12-...
 % =============================================================================
 \subsection{Sprint 1 và Sprint 2}
 \label{subsec:sprint1-2}
 
-\canDien[Mục 5.1a (Duy - Dev): Mục tiêu sprint, các increment bàn giao (POC kỹ thuật, benchmark AI, ghi âm, upload, phiên âm và transcript live v1), ảnh chụp Azure Boards và nhận xét thực thi của Sprint 1 và Sprint 2]
+\textbf{Kết luận:} hai sprint đầu hoàn thành \textbf{100\% cam kết với 53 SP}, tức 52\% tổng số 102 SP trên board.
+Sprint 1 đặt nền tảng (yêu cầu, UI/UX, benchmark AI, môi trường). Sprint 2 bàn giao toàn bộ luồng lõi từ ghi âm
+hoặc tải tệp đến transcript gốc và transcript trực tiếp. Về sản phẩm, đây là hai sprint hiệu quả nhất dự án. Về quy
+trình, board được nhập \emph{sau} khi việc đã làm, chưa có acceptance criteria, và task đo độ chính xác (WER) bị
+gỡ khỏi sprint. Đây là các vấn đề P1, P2 được phân tích ở Mục~\ref{sec:problems-pitfalls}.
+
+Bảng~\ref{tab:ch5-s12-summary} tổng hợp hai sprint theo số liệu Azure Boards, đã được đối chiếu trực tiếp trên board
+ngày 02/12/2026~\cite{azureboards-snapshot}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp thực thi Sprint 1 và Sprint 2}
+  \label{tab:ch5-s12-summary}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{3.6cm}LL@{}}
+    \toprule
+    \thead{Chỉ tiêu} & \thead{Sprint 1} & \thead{Sprint 2} \\
+    \midrule
+    Thời gian & 11/09--25/09/2026 (11 ngày làm việc) & 25/09--09/10/2026 (11 ngày làm việc) \\
+    Mục tiêu sprint & Có mô phỏng giao diện và chọn được mô hình AI phù hợp yêu cầu
+      & Người dùng ghi âm hoặc tải tệp lên và nhận transcript gốc, cả khi đang ghi \\
+    Story / SP & 3 story, 19 SP, Done 3/3 & 5 story, 34 SP, Done 5/5 \\
+    Task & 12 task, Done 12/12 & 22 task: 21 Done, 1 Removed (\#36 đo WER) \\
+    Giờ kế hoạch / thực tế & 38 giờ (dự toán, không có Original Estimate) / 28 giờ & 67 giờ / 76 giờ (+13\%) \\
+    Giờ trên mỗi SP & 1,47 & 2,24 \\
+    Phân bố giờ theo Activity & Testing 13, Requirements 7, Documentation 5, Development 3
+      & Development 66, Testing 10 \\
+    Phiên bản & v0.1 (25/09) & v0.2 (09/10) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\heading{Sprint 1 -- Nền tảng và benchmark AI}
+
+Sprint Planning ngày 11/09 đặt mục tiêu có bản mô phỏng giao diện và chọn được mô hình AI cho phiên âm, dịch và tóm
+tắt. Ba story được cam kết (Hình~\ref{fig:ch5-s12-board}):
+
+\begin{itemize}
+  \item \textbf{\#15 Phân tích yêu cầu và thiết kế luồng UI/UX (8 SP):} phân tích yêu cầu kỹ thuật và phi kỹ thuật,
+        thiết kế luồng màn hình tổng thể, viết user flow chi tiết. Kết quả là đầu vào cho Đặc tả yêu cầu~\cite{srs}
+        và bộ UI spec dùng ở Mục~\ref{sec:nfr-uiux}.
+  \item \textbf{\#9 Nghiên cứu và benchmark mô hình AI (8 SP):} khảo sát mô hình, chuẩn bị bộ dữ liệu âm thanh, định
+        nghĩa tiêu chí, chạy benchmark và so sánh. Đây là story tốn giờ nhất sprint (18/28 giờ), trong đó riêng việc
+        chuẩn bị dữ liệu benchmark (\#11) mất 8 giờ. Kết quả là quyết định dùng Whisper chạy trên
+        \texttt{faster-whisper} cho phiên âm, nền tảng của kiến trúc ở Mục~\ref{sec:architecture-techstack}.
+  \item \textbf{\#5 Thiết lập nền tảng kỹ thuật (3 SP):} tạo repo, chọn và cấu hình stack công nghệ, dựng môi
+        trường phát triển và triển khai.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\includegraphics[width=0.8\linewidth]{ch05-s1-board.png}}
+  \caption{Sprint Backlog của Sprint 1 trên Azure Boards: 3 story và 12 task đều Done (chụp ngày 02/12/2026)}
+  \label{fig:ch5-s12-board}
+\end{figure}
+
+\textbf{Nhận xét thực thi.} Sprint 1 đạt đủ 19/19 SP, nhưng dữ liệu trên board cho thấy ba điểm yếu.
+\textbf{Thứ nhất}, cả 12 task được tạo cùng ngày 18/09, tức ngày thứ 8 của sprint, và 11/12 task được đóng ngày
+08/10, \textbf{13 ngày sau khi sprint kết thúc}. Vì vậy, biểu đồ burndown của Sprint 1 không phản ánh tiến độ thật.
+\textbf{Thứ hai}, không task nào có Original Estimate, và ba task \#7, \#8, \#18 không ghi giờ thực tế, nên 28 giờ
+trên board thấp hơn khoảng 5,5 giờ so với bảng kế hoạch chi tiết. Đây là lý do CPI của Sprint 1 bị phóng đại ở
+Mục~\ref{sec:eva}. \textbf{Thứ ba}, Planning không ghi tổng SP cam kết, nên Retrospective đưa ra hành động: Scrum
+Master ghi danh sách story và tổng SP vào biên bản Planning của sprint sau.
+
+\heading{Sprint 2 -- Luồng lõi: ghi âm, tải tệp và phiên âm}
+
+Mục tiêu của Sprint 2 là bàn giao luồng đầu tiên chạy được từ đầu đến cuối, tương ứng epic E1 (ghi lại cuộc họp)
+và E2 (transcript). Năm story được cam kết, tổng 34 SP:
+
+\begin{itemize}
+  \item \textbf{\#20 Ghi âm cuộc họp trên trình duyệt (8 SP):} thu micro bằng AudioWorklet (PCM 16\,kHz), gửi chunk có
+        thử lại, lưu thành cuộc họp khi dừng, kiểm thử trên Chrome, Edge và Firefox.
+  \item \textbf{\#26 Tải lên tệp âm thanh có sẵn (5 SP):} màn hình kéo thả, kiểm tra loại và dung lượng tệp, tải lên
+        theo phần có khôi phục, chuyển về WAV 16\,kHz mono.
+  \item \textbf{\#32 Phiên âm đúng ngôn ngữ gốc (8 SP):} dựng dịch vụ \texttt{faster-whisper} trên GPU/CPU, nhận
+        diện ngôn ngữ theo từng câu (Anh, Việt, trộn), pipeline phiên âm cuối có tiến độ.
+  \item \textbf{\#37 Xem transcript trực tiếp khi đang ghi (8 SP):} phiên âm các chunk đang tới, chốt theo câu, đo và
+        sửa độ trễ live.
+  \item \textbf{\#42 Xem và xuất transcript (5 SP):} danh sách cuộc họp có trạng thái, trang chi tiết phát audio đồng bộ
+        với transcript, xuất TXT, SRT, VTT, đổi tên và xoá cuộc họp.
+\end{itemize}
+
+Increment v0.2 cho phép ghi âm hoặc tải tệp lên và xem transcript trực tiếp với độ trễ khoảng 3\,s (chunk 3\,s),
+cùng kết quả benchmark LLM chọn \texttt{gemma4:26b-a4b} chạy local và \texttt{gpt-4o-mini} trên cloud
+(Mục~\ref{sec:acceptance-release-notes}). Phần việc của Nguyễn Anh Duy (Dev) trong sprint gồm màn hình tải tệp kéo thả
+(\#27), pipeline phiên âm cuối có tiến độ (\#35) và danh sách cuộc họp kèm trạng thái xử lý (\#43).
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\includegraphics[width=0.8\linewidth]{ch05-s2-burndown.png}}
+  \caption{Burndown Trend của Sprint 2 trên Azure Boards (đếm theo số task, 25/09--09/10/2026): đường lý tưởng màu
+    xám, phạm vi màu cam, số task còn lại màu xanh (chụp ngày 02/12/2026)}
+  \label{fig:ch5-s12-burndown}
+\end{figure}
+
+\textbf{Nhận xét thực thi.} Hình~\ref{fig:ch5-s12-burndown} là bằng chứng rõ nhất về cách board được dùng ở giai
+đoạn này. Trong 11 ngày đầu, phạm vi và số task còn lại đều bằng 0. Ngày 07/10, cả 22 task được tạo cùng lúc, nên
+phạm vi nhảy lên 22 (``Total Scope Increase 21''). Ngày 08/10, 21 task được đóng trong một ngày. Lịch sử git cho
+thấy cùng một quy luật: toàn bộ code của Sprint 1--2 vào repo trong commit đầu tiên ngày 07/10. Board vì vậy là
+\emph{báo cáo sau khi làm} chứ không phải công cụ điều phối hằng ngày (vấn đề P1).
+
+Về chi phí, Sprint 2 vượt 9 giờ (76 so với 67 giờ, CPI 0,88), là mức vượt cao nhất dự án
+(Bảng~\ref{tab:ch5-eva-hours}). Phần vượt tập trung ở các task kỹ thuật mới với nhóm: dựng dịch vụ speech-to-text
+(\#33: 8 so với 5 giờ), thu âm bằng AudioWorklet (\#22: 5 so với 3 giờ) và đo độ trễ live (\#41: 8 so với 6 giờ).
+Đáng chú ý hơn, task \#36 ``Đo độ chính xác trên audio tiếng Anh, tiếng Việt và trộn (WER)'', ước lượng 6 giờ, bị
+chuyển sang Removed thay vì chuyển sang sprint sau. Story \#32 vẫn được đóng (ngày 23/10, sau khi sprint kết thúc)
+mà không có số đo WER. Đây là lý do rủi ro R1 về độ chính xác STT vẫn còn mở đến cuối dự án
+(Mục~\ref{sec:risk-management}).
+
+\heading{Đánh giá chung hai sprint}
+
+\begin{itemize}
+  \item \textbf{Điểm tốt:} velocity tăng từ 19 lên 34 SP. Cả 8 story đều Done, và Sprint 2 bàn giao increment dùng
+        được thật sự (ghi âm, tải tệp, transcript live). Benchmark ở Sprint 1 giúp Sprint 2 chọn đúng công nghệ ngay
+        từ đầu, không phải đổi engine STT về sau.
+  \item \textbf{Điểm cần cải thiện:} 0/8 story có acceptance criteria, 3/8 story có task kiểm thử, board được nhập
+        sau khi làm, và hạng mục đo chất lượng (WER) bị cắt mà không ghi lý do.
+  \item \textbf{Hành động mang sang Sprint 3:} Scrum Master tạo work item theo dõi Planning, Daily và vướng mắc
+        (\#94), và 12/19 task của Sprint 3 được tạo kèm giờ ước lượng \emph{trước} ngày bắt đầu sprint, thay vì
+        nhập bù ở cuối sprint (Mục~\ref{subsec:sprint3-5}).
+\end{itemize}
